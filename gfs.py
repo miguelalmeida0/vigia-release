@@ -7,6 +7,7 @@ from array import array
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from functools import lru_cache
+from importlib.util import find_spec
 import math
 from pathlib import Path
 import shutil
@@ -43,6 +44,16 @@ def read_range(url, start, end):
 
 
 def decode(raw):
+    if not shutil.which("gdal_translate"):
+        # Native Python hosts can use the GDAL bundled with rasterio.
+        try:
+            from rasterio.io import MemoryFile
+            with MemoryFile(raw, ext=".grib2") as mem, mem.open(driver="GRIB") as ds:
+                if (ds.width, ds.height, ds.count) != (360, 181, 9) or tuple(ds.transform)[:6] != (1, 0, -180.5, 0, -1, 90.5):
+                    raise ValueError("Unexpected GFS grid")
+                return array('f', ds.read(out_dtype="float32").tobytes())
+        except (ImportError, OSError, RuntimeError) as exc:
+            raise ValueError("GFS decode failed") from exc
     with tempfile.TemporaryDirectory() as folder:
         path = Path(folder)/'fields'
         try:
@@ -129,7 +140,7 @@ def hourly(data,point,hours):
 
 @lru_cache(maxsize=2)
 def frames(hour):
-    if not shutil.which('gdal_translate'):
+    if not shutil.which('gdal_translate') and not find_spec('rasterio'):
         raise ValueError('Install GDAL for the optional GFS fallback')
     required=range((hour-23)//3*3,((hour+3)//3)*3+1,3)
     with ThreadPoolExecutor(5) as pool:
@@ -146,7 +157,7 @@ def forecast(points, hour):
 @lru_cache(maxsize=3)
 def forward_frames(hour, horizon):
     """Use one publication cutoff for the whole forward window."""
-    if not shutil.which("gdal_translate"):
+    if not shutil.which("gdal_translate") and not find_spec("rasterio"):
         raise ValueError("GDAL needed for NOAA wind")
     required = range(hour//3*3, ((hour+horizon+2)//3)*3+1, 3)
     with ThreadPoolExecutor(4) as pool:
