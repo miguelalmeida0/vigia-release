@@ -1,0 +1,12 @@
+{
+  "civil": "https://api.ptdata.org/v1/civil-protection/occurrences/active",
+  "seismic": "https://www.seismicportal.eu/fdsnws/event/1/query?format=json&minlat=34&maxlat=72&minlon=-25&maxlon=44&limit=500",
+  "noaa20": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/viirs-noaa20/csv/J1_VIIRS_C2_Europe_24h.csv",
+  "noaa21": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/viirs-noaa21/csv/J2_VIIRS_C2_Europe_24h.csv",
+  "modis": "https://firms.modaps.eosdis.nasa.gov/data/active_fire/modis-c6.1/csv/MODIS_C6_1_Europe_24h.csv",
+  "warnings": "https://api.ipma.pt/open-data/forecast/warnings/warnings_www.json",
+  "stations": "https://api.ipma.pt/open-data/observation/meteorology/stations/obs-surface.geojson",
+  "bc": "https://www.bleepingcomputer.com/feed/",
+  "record": "https://therecord.media/feed",
+  "hn": "https://feeds.feedburner.com/TheHackersNews"
+}

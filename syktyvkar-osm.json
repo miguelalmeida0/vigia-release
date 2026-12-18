@@ -1,0 +1,961 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-17T13:09:05Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 1280153046,
+  "lat": 61.6744720,
+  "lon": 50.8199768,
+  "tags": {
+    "amenity": "hospital",
+    "emergency": "no",
+    "healthcare": "hospital",
+    "name": "Госпиталь ветеранов войн",
+    "operator": "ГБУ Республиканский госпиталь ветеранов войн и участников боевых действий",
+    "operator:type": "government",
+    "phone": "+7 (8212) 310335",
+    "website": "https://hospital-komi.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 1345745239,
+  "lat": 61.6529812,
+  "lon": 50.8213571,
+  "tags": {
+    "alt_name": "КРБ",
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Клиническая больница",
+    "operator": "ГБУЗ РК «Коми республиканская клиническая больница»",
+    "operator:type": "government",
+    "phone": "+7(8212)229831",
+    "short_name": "КРКБ",
+    "website": "https://rkbkomi.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 1345767920,
+  "lat": 61.6668242,
+  "lon": 50.8397874,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Лечебно-диагностический корпус №2",
+    "operator": "Сыктывкарская городская поликлиника №3",
+    "operator:type": "public",
+    "phone": "+7 (8212) 409909",
+    "website": "polik3.ru"
+  }
+},
+{
+  "type": "node",
+  "id": 3749284371,
+  "lat": 61.7793598,
+  "lon": 50.7477646,
+  "tags": {
+    "addr:housenumber": "44",
+    "addr:street": "проспект Бумажников",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Гера"
+  }
+},
+{
+  "type": "node",
+  "id": 3755106479,
+  "lat": 61.8049966,
+  "lon": 50.7241067,
+  "tags": {
+    "addr:housenumber": "3",
+    "addr:street": "улица Островского",
+    "amenity": "clinic",
+    "name": "Амбулатория"
+  }
+},
+{
+  "type": "node",
+  "id": 4069350042,
+  "lat": 61.6536747,
+  "lon": 50.8128178,
+  "tags": {
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Кардиологический центр",
+    "operator": "ГУ Клинический кардиологический диспансер",
+    "operator:type": "government",
+    "website": "https://cardiork.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 4069350044,
+  "lat": 61.6555804,
+  "lon": 50.8196657,
+  "tags": {
+    "amenity": "clinic",
+    "contact:vk": "https://vk.com/mdgroup_stk",
+    "healthcare": "clinic",
+    "name": "MD Group",
+    "operator": "ООО РГС-Мед",
+    "operator:type": "private",
+    "phone": "+7 (8212) 409900",
+    "website": "https://syktyvkar.mamadeti.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 4069351058,
+  "lat": 61.6528277,
+  "lon": 50.8263515,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Перинатальный центр",
+    "operator": "ГБУЗ РК «Коми республиканский клинический перинатальный центр»",
+    "operator:type": "government",
+    "website": "https://perinatal11.gosuslugi.ru"
+  }
+},
+{
+  "type": "node",
+  "id": 4069351059,
+  "lat": 61.6526252,
+  "lon": 50.8264921,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Центр СПИД",
+    "official_name": "Республиканский центр по профилактике и борьбе со СПИДом и инфекционными заболеваниями"
+  }
+},
+{
+  "type": "node",
+  "id": 4069880161,
+  "lat": 61.6504728,
+  "lon": 50.8224738,
+  "tags": {
+    "amenity": "hospital",
+    "emergency": "no",
+    "healthcare": "hospital",
+    "name": "Протезно-ортопедическое предприятие",
+    "website": "www.komiprop.ru"
+  }
+},
+{
+  "type": "node",
+  "id": 4069880162,
+  "lat": 61.6564702,
+  "lon": 50.8082580,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Противотуберкулезный диспансер",
+    "official_name": "ГБУЗ Республиканский противотуберкулезный диспансер",
+    "operator": "ГБУЗ Республиканский противотуберкулезный диспансер",
+    "operator:type": "government",
+    "phone": "+7(8212)311062",
+    "website": "https://rptd.ucoz.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 4462248789,
+  "lat": 61.6742464,
+  "lon": 50.8217887,
+  "tags": {
+    "addr:city": "Сыктывкар",
+    "addr:housenumber": "80",
+    "addr:postcode": "167000",
+    "addr:street": "улица Клары Цеткин",
+    "amenity": "clinic",
+    "email": "medkomi@mail.ru",
+    "healthcare": "clinic",
+    "name": "МЦ Да Винчи",
+    "opening_hours": "Mo-Sa 08:00-20:00",
+    "phone": "+7 (8212) 40‒00‒35",
+    "website": "https://syk.davinchi-rk.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 6957048473,
+  "lat": 61.6726922,
+  "lon": 50.8279156,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Отделение охраны репродуктивного здоровья граждан",
+    "phone": "+7 (8212) 229801",
+    "website": "perinatal-komi.ru"
+  }
+},
+{
+  "type": "node",
+  "id": 7110963762,
+  "lat": 61.6608373,
+  "lon": 50.8044022,
+  "tags": {
+    "amenity": "hospital",
+    "emergency": "no",
+    "healthcare": "hospital",
+    "name": "Детское поликлиническое отделение №2",
+    "operator": "ГБУЗ Сыктывкарская детская поликлиника №3",
+    "operator:type": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 7113280349,
+  "lat": 61.6738247,
+  "lon": 50.8327170,
+  "tags": {
+    "amenity": "hospital",
+    "emergency": "no",
+    "name": "Дневной стационар женской консультации",
+    "phone": "+7 (8212) 409‒909",
+    "website": "polik3.ru"
+  }
+},
+{
+  "type": "node",
+  "id": 8396930656,
+  "lat": 61.6500514,
+  "lon": 50.8262575,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Психиатрическая больница",
+    "official_name": "ГУ \"Коми республиканская психиатрическая больница\"",
+    "website": "https://xn--90arpd.xn--p1ai/"
+  }
+},
+{
+  "type": "node",
+  "id": 8396930657,
+  "lat": 61.6500645,
+  "lon": 50.8276310,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Психоневрологический диспансер",
+    "official_name": "ГУ Коми республиканская психиатрическая больница",
+    "phone": "+7 (8212) 229036",
+    "website": "https://xn--90arpd.xn--p1ai/"
+  }
+},
+{
+  "type": "node",
+  "id": 8401628620,
+  "lat": 61.6510118,
+  "lon": 50.8183455,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Консультативная поликлиника",
+    "operator": "ГУ Республиканская детская клиническая больница",
+    "operator:type": "government",
+    "phone": "+7(8212)721280",
+    "website": "http://rdkbrk.ru"
+  }
+},
+{
+  "type": "node",
+  "id": 8401628622,
+  "lat": 61.6519089,
+  "lon": 50.8190720,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Детская больница",
+    "opening_hours": "24/7",
+    "operator": "ГУ Республиканская детская клиническая больница",
+    "operator:type": "government",
+    "short_name": "ДРБ",
+    "website": "http://rdkbrk.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 9022499540,
+  "lat": 61.6501307,
+  "lon": 50.8207783,
+  "tags": {
+    "amenity": "hospital",
+    "emergency": "no",
+    "healthcare": "hospital",
+    "healthcare:speciality": "dermatology;dermatovenereology",
+    "name": "Кожно-венерологический диспансер",
+    "opening_hours": "24/7",
+    "operator": "ГБУЗ Республиканский кожно-венерологический диспансер",
+    "operator:type": "government",
+    "phone": "+7(8212)211046",
+    "short_name": "Кожвен",
+    "website": "rkvdkomi.ru"
+  }
+},
+{
+  "type": "node",
+  "id": 9022499541,
+  "lat": 61.6536989,
+  "lon": 50.8153839,
+  "tags": {
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "Родильный дом",
+    "operator": "ГУ РК «Клинический кардиологический диспансер»",
+    "operator:type": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 9023567974,
+  "lat": 61.6545779,
+  "lon": 50.8219520,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Республиканская инфекционная больница",
+    "phone": "+7 (8212) 446207",
+    "website": "https://ribkomi.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 9023638971,
+  "lat": 61.6549316,
+  "lon": 50.8209622,
+  "tags": {
+    "amenity": "hospital",
+    "name": "Республиканская инфекционная больница"
+  }
+},
+{
+  "type": "node",
+  "id": 9125071566,
+  "lat": 61.6678761,
+  "lon": 50.8403532,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Консультативно-диагностический центр",
+    "phone": "+7 (8212) 250180",
+    "website": "https://cdcrk.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 11446050674,
+  "lat": 61.6888030,
+  "lon": 50.8088815,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Институт движения",
+    "phone": "+7 (8212) 23‒91‒69",
+    "website": "https://indvigo.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 11462458403,
+  "lat": 61.7042556,
+  "lon": 50.8047776,
+  "tags": {
+    "amenity": "clinic",
+    "contact:vk": "https://vk.com/club224681056",
+    "healthcare": "clinic",
+    "mobile": "+7‒912‒503‒55‒55",
+    "name": "Альфа-Мед",
+    "opening_hours": "Mo-Fr 07:30-19:00; Sa 07:30-15:00"
+  }
+},
+{
+  "type": "node",
+  "id": 11847290565,
+  "lat": 61.6663301,
+  "lon": 50.8118241,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Наркологический диспансер"
+  }
+},
+{
+  "type": "node",
+  "id": 11966718430,
+  "lat": 61.6644722,
+  "lon": 50.8304076,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "АстроМед",
+    "phone": "+78212400103",
+    "website": "астромед-лкп.рф"
+  }
+},
+{
+  "type": "node",
+  "id": 11969258647,
+  "lat": 61.6626553,
+  "lon": 50.8319127,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Институт движения",
+    "phone": "+78212239079",
+    "website": "https://indvigo.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 11984924613,
+  "lat": 61.6621999,
+  "lon": 50.8106522,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Сыктывкарская городская поликлиника №3",
+    "phone": "+7 8212 409909",
+    "website": "polik3.ru"
+  }
+},
+{
+  "type": "node",
+  "id": 11989863850,
+  "lat": 61.6813822,
+  "lon": 50.8254129,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Сыктывкарская детская поликлиника №3",
+    "phone": "+7 8212 720120",
+    "website": "https://sdp3.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 11991864690,
+  "lat": 61.6785353,
+  "lon": 50.8198203,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Красивые люди",
+    "phone": "+7 912 8640090",
+    "website": "https://syktyvkarclinic.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 11992034916,
+  "lat": 61.6777336,
+  "lon": 50.8255150,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Грант-плюс",
+    "phone": "+7 8212 202330",
+    "website": "grant-plus.ru"
+  }
+},
+{
+  "type": "node",
+  "id": 12006389485,
+  "lat": 61.6672878,
+  "lon": 50.8388548,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Лечебно-диагностический корпус №1",
+    "operator": "Сыктывкарская городская поликлиника №3",
+    "phone": "+7 (8212) 409909",
+    "website": "polik3.ru"
+  }
+},
+{
+  "type": "node",
+  "id": 12035913129,
+  "lat": 61.7425719,
+  "lon": 50.7131033,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "​Амбулатория",
+    "operator": "Сыктывкарская городская поликлиника №3",
+    "operator:type": "government",
+    "phone": "+7 (8212) 409909",
+    "website": "https://polik3.ru"
+  }
+},
+{
+  "type": "node",
+  "id": 12041677004,
+  "lat": 61.6547454,
+  "lon": 50.8099841,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Клиника Энергии",
+    "opening_hours": "Mo-Su 08:00-20:00",
+    "website": "https://klinik-energy11.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 12201427329,
+  "lat": 61.6587106,
+  "lon": 50.8286573,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Паритет",
+    "phone": "+7 (8212) 310252",
+    "website": "http://paritet-med.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 12247737620,
+  "lat": 61.6668566,
+  "lon": 50.8299363,
+  "tags": {
+    "amenity": "clinic",
+    "contact:vk": "https://vk.com/club226398330",
+    "healthcare": "clinic",
+    "healthcare:speciality": "urology;cardiology;general;blood_check;oncology",
+    "name": "Классика Медицины",
+    "opening_hours": "Mo-Sa 08:00-20:00",
+    "phone": "+7 904 8671919",
+    "website": "https://klassikamed11.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 12250337739,
+  "lat": 61.6721484,
+  "lon": 50.8264473,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "ЛадаМед",
+    "opening_hours": "Mo-Fr 07:30-19:00; Sa-Su 07:30-17:00",
+    "phone": "+7 (8212) 391356",
+    "website": "https://ladamed.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 12250343122,
+  "lat": 61.6721421,
+  "lon": 50.8273007,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Гера",
+    "phone": "+7 (8212) 241808",
+    "website": "https://lkcgera.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 12399608263,
+  "lat": 61.6967788,
+  "lon": 50.8161315,
+  "tags": {
+    "amenity": "hospital",
+    "emergency": "no",
+    "healthcare": "hospital",
+    "name": "Физиотерапевтический кабинет",
+    "operator": "Сыктывкарская городская поликлиника №3",
+    "operator:type": "government",
+    "phone": "+7 (8212) 409909",
+    "website": "https://polik3.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 12444404534,
+  "lat": 61.6660753,
+  "lon": 50.8211436,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Гера",
+    "phone": "+7 (8212) 302450",
+    "website": "https://lkcgera.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 12450000901,
+  "lat": 61.6713739,
+  "lon": 50.8242414,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Гера",
+    "phone": "+79042706014",
+    "website": "https://lkcgera.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 12458819269,
+  "lat": 61.6714800,
+  "lon": 50.8173572,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Афло-центр",
+    "opening_hours": "Mo-Fr 08:00-17:00",
+    "phone": "+7 (8212) 291613",
+    "website": "https://syktyvkar.afflow.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 12497742996,
+  "lat": 61.6679118,
+  "lon": 50.8400540,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "healthcare:speciality": "oncology",
+    "name": "Онкологический диспансер",
+    "operator": "ГУ Коми республиканский клинический онкологический диспансер",
+    "operator:type": "government",
+    "phone": "+7 (8212) 236501",
+    "website": "https://www.gukrod.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 12526766899,
+  "lat": 61.6686502,
+  "lon": 50.7928522,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "dialysis",
+    "healthcare:speciality": "nephrology",
+    "name": "Нефросовет",
+    "phone": "+7 (8212) 302023",
+    "website": "https://nefrosovet.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 12574511461,
+  "lat": 61.6733210,
+  "lon": 50.8339918,
+  "tags": {
+    "alt_name": "Меркури Мед",
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "МеркуриМед",
+    "phone": "+7 (8212) 400075",
+    "website": "https://www.mercury-mc.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 12574549958,
+  "lat": 61.6734897,
+  "lon": 50.8337954,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Аничков мост",
+    "phone": "+7 (8212) 400277",
+    "website": "https://anichkovmost.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 13096791107,
+  "lat": 61.6514250,
+  "lon": 50.8217990,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Перинатальный центр",
+    "official_name": "Коми республиканский перинатальный центр",
+    "opening_hours": "24/7",
+    "operator": "ГБУЗ Коми республиканский перинатальный центр",
+    "operator:type": "government",
+    "phone": "+7(8212)229801",
+    "website": "http://perinatal-komi.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 13156073339,
+  "lat": 61.6501462,
+  "lon": 50.7977884,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Сапфир",
+    "phone": "+79041040101",
+    "website": "https://sapfir-medcosmo.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 13257128700,
+  "lat": 61.6548862,
+  "lon": 50.8101853,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "ЮниКлиник",
+    "phone": "88002343055",
+    "website": "https://uniclinic11.ru/"
+  }
+},
+{
+  "type": "node",
+  "id": 13851707939,
+  "lat": 61.6660537,
+  "lon": 50.8443099,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Детское поликлиническое отделение № 1",
+    "operator": "Сыктывкарская поликлиника №3",
+    "operator:type": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 13951708420,
+  "lat": 61.6536474,
+  "lon": 50.8141978,
+  "tags": {
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Приемный покой",
+    "operator": "ГУ Клинический кардиологический диспансер",
+    "operator:type": "government"
+  }
+},
+{
+  "type": "node",
+  "id": 13955132418,
+  "lat": 61.6628030,
+  "lon": 50.8069949,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Фесфарм-Коми"
+  }
+},
+{
+  "type": "node",
+  "id": 14398875649,
+  "lat": 61.6501955,
+  "lon": 50.8197008,
+  "tags": {
+    "amenity": "clinic",
+    "healthcare": "clinic",
+    "name": "Первый медицинский"
+  }
+},
+{
+  "type": "way",
+  "id": 56435291,
+  "center": {
+    "lat": 61.6881383,
+    "lon": 50.8155122
+  },
+  "tags": {
+    "amenity": "hospital",
+    "barrier": "fence",
+    "emergency": "no",
+    "healthcare": "hospital",
+    "name": "Детский противо-туберкулезный диспансер",
+    "was:amenity": "kindergarten"
+  }
+},
+{
+  "type": "way",
+  "id": 152980743,
+  "center": {
+    "lat": 61.6658582,
+    "lon": 50.9751738
+  },
+  "tags": {
+    "addr:housenumber": "24",
+    "addr:street": "Нювчимское шоссе",
+    "amenity": "hospital",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 322885435,
+  "center": {
+    "lat": 61.7978612,
+    "lon": 50.7292459
+  },
+  "tags": {
+    "amenity": "hospital",
+    "barrier": "fence",
+    "check_date": "2024-09-19",
+    "name": "Коми Республиканская Психиатрическая Больница",
+    "official_short_name": "РКПБ"
+  }
+},
+{
+  "type": "way",
+  "id": 372101106,
+  "center": {
+    "lat": 61.7957506,
+    "lon": 50.7264050
+  },
+  "tags": {
+    "amenity": "hospital",
+    "emergency": "no",
+    "name": "Психоневрологический Интернат"
+  }
+},
+{
+  "type": "way",
+  "id": 492622292,
+  "center": {
+    "lat": 61.6354923,
+    "lon": 50.8686979
+  },
+  "tags": {
+    "addr:housenumber": "9/1",
+    "addr:street": "Набережная улица",
+    "amenity": "hospital",
+    "building": "hospital",
+    "building:levels": "2",
+    "building:underground:levels": "1",
+    "healthcare": "hospital",
+    "start_date": "2005"
+  }
+},
+{
+  "type": "way",
+  "id": 671949089,
+  "center": {
+    "lat": 61.6825418,
+    "lon": 50.8141299
+  },
+  "tags": {
+    "amenity": "hospital",
+    "emergency": "no",
+    "healthcare": "hospital",
+    "healthcare:speciality": "general",
+    "name": "Поликлиника №3",
+    "operator": "ГБУЗ РК \"Сыктывкарская городская поликлиника № 3\"",
+    "operator:type": "government",
+    "phone": "8-800-100-65-25",
+    "website": "https://polik3.gosuslugi.ru/"
+  }
+},
+{
+  "type": "way",
+  "id": 693238608,
+  "center": {
+    "lat": 61.6633164,
+    "lon": 50.9743433
+  },
+  "tags": {
+    "amenity": "hospital",
+    "name": "Коми Республиканский Онкологический Диспансер"
+  }
+},
+{
+  "type": "way",
+  "id": 693846387,
+  "center": {
+    "lat": 61.6660054,
+    "lon": 50.9758464
+  },
+  "tags": {
+    "amenity": "hospital",
+    "emergency": "yes",
+    "healthcare": "hospital",
+    "name": "ГБУЗ Сыктывкарская городская больница",
+    "phone": "+7 821 2237252",
+    "website": "http://syktgorhosp.rk03.ru/"
+  }
+},
+{
+  "type": "way",
+  "id": 693847609,
+  "center": {
+    "lat": 61.6467988,
+    "lon": 50.9670828
+  },
+  "tags": {
+    "amenity": "hospital",
+    "name": "Республиканский социально-оздоровительный центр"
+  }
+},
+{
+  "type": "way",
+  "id": 705262245,
+  "center": {
+    "lat": 61.6457807,
+    "lon": 50.8783504
+  },
+  "tags": {
+    "alt_name": "Кочпонский психоневрологический интернат",
+    "amenity": "hospital",
+    "healthcare": "hospital",
+    "name": "Кочпонский дом социального обслуживания"
+  }
+},
+{
+  "type": "way",
+  "id": 973889368,
+  "center": {
+    "lat": 61.6276112,
+    "lon": 50.7722933
+  },
+  "tags": {
+    "amenity": "hospital",
+    "name": "Центральная районная больница"
+  }
+},
+{
+  "type": "way",
+  "id": 1343763236,
+  "center": {
+    "lat": 61.6515593,
+    "lon": 50.7994622
+  },
+  "tags": {
+    "addr:city": "Сыктывкар",
+    "addr:housenumber": "112/1",
+    "addr:postcode": "167023",
+    "addr:street": "улица Морозова",
+    "amenity": "clinic",
+    "building": "yes",
+    "building:levels": "4",
+    "contact:vk": "https://vk.com/public154151524",
+    "healthcare": "clinic",
+    "name": "Кожно-венерологический диспансер",
+    "official_name": "Республиканский кожно-венерологический диспансер",
+    "phone": "+7 (8212) 316577",
+    "short_name": "РКВД",
+    "website": "rkvdkomi.ru"
+  }
+}
+
+  ]
+}

@@ -1,0 +1,62 @@
+Vigia Sensors · 18 December 2026 UTC
+
+Live checks
+A Playwright browser opened the running app at #sensors and selected all five products at 40.3300 N, 7.5500 W in Portugal. Each product was checked at desktop width and the lab was measured at a viewport width of 390 pixels. The run logged no page exceptions or horizontal lab overflow.
+• The sky clock returned predicted passes with cloud forecasts. These are geometric opportunities. A pass does not imply a scheduled acquisition.
+• Copernicus GFM supplied six of the seven requested dates in the last browser check. None of the available samples showed flooding at this point. A missing day is unknown.
+• EUMETSAT supplied six flash-area layers. No illuminated cells appeared in this sample. The live check did not establish a positive ignition match. The Finnish ground source has regional coverage only.
+• The aircraft feed returned 89 position reports including one below NIC 7. A previous request encountered HTTP 503. The adapter now retries transient upstream HTTP errors once, respects rate limits and bounds the hourly cache to 64 points. Samples accumulate while a point is open.
+• The Sentinel-1 RTC comparison used relative orbit 147 ascending on 6 and 12 December. The 81 cells compare VV backscatter. Damage and its cause require independent evidence.
+See GLOBE.md for provider details and interpretation limits.
+
+Automated verification
+Run python package_release.py then python -m pytest -q -p button_audit tests --tb=short --durations=8 -rs with VIGIA_AUDIT set to the destination JSON. Inspect with python tests/button_inventory.py followed by the JSON path.
+Tests use controlled responses for repeatability including outages and numerical checks. The browser checks above used actual providers. The model tests used downloaded weights, HF_HUB_OFFLINE=1, VIGIA_STAC=earth-search and the SHA-256 verified Evia image capture described in README.md.
+Browser environment was Linux Chromium headless shell with software rendering, WebGL enabled and shared memory enabled. The wrapper used --in-process-gpu --disable-accelerated-2d-canvas --disable-gpu-compositing --disable-gpu-rasterization --num-raster-threads=1 and omitted --disable-dev-shm-usage. The timing limits remained unchanged. Different hardware can produce different timings. Control inventory counts cover the enumerated controls only.
+
+Weather, navigation and planning checks
+Checked the 3D weather surface with actual reports, including temperature, rain, wind and mobile layout. Interpolated areas are estimates. Care coverage measures road distance and Operations distinguishes assumed closures from live incidents. Neither confirms medical services or admissions.
+Checked navigation at nine widths from 320 to 1500 CSS pixels. In nine sampled views, no enabled control text tested below 4.5 to 1 in the computed solid-background hover check. Gradients, graphics, other dynamic states and full WCAG compliance are outside the scope of that check.
+
+Prior Sensors release · historical run
+275 passed in 453.89 seconds with no retries or skips. One deprecation warning from the AnyIO pytest plugin. Performance limits were unchanged. Earlier runs had intermittent timing failures on this software renderer. The passing run used one raster thread and the standard session browser fixture.
+The audit recorded 99/99 named controls, 44/44 data attribute families and no page exceptions.
+
+Intelligence audit and Iberian Daily extremes · 18 December 2026 UTC
+
+The last full run executed 279 tests in 499.03 s. 276 passed, 3 failed and the AnyIO plugin issued one deprecation warning. The release did not clear the performance gate. Command after packaging
+python -m pytest -q -p button_audit tests/test_*.py tests/engine_tests --tb=short --durations=8 -rs
+
+• test_startup_has_no_long_main_thread_block measured 309 ms against a limit below 150 ms.
+• test_timeline_playback_is_smooth recorded a long task of 89 ms against 50 ms.
+• test_globe_startup_has_no_long_task measured 195 ms against 150 ms.
+• A focused rerun still missed those limits. Individual tests varied across full runs, including wheel zoom, hotspot flights, panning, projection playback and globe rendering. No performance threshold was relaxed. No run passed all 279 together.
+• The button audit recorded 107 of 107 named controls and all 44 data attribute families without page exceptions. It does not enumerate every possible state or sequence.
+• The app now reuses a padded camera surface during eligible high-density software flights, limits rendering work during globe motion and at rest, and yields during renderer setup. The downwind check exposed partly built plume fields. The published layer now waits for the full initial integration and invalidates obsolete work on source changes. The plume drift, wind, city labels and source filtering tests passed after the change.
+
+Separate live-provider verification at 14:28 UTC
+Chromium checked the audit navigation and mobile width, Daily extremes and its evidence download, the return to Weather and five filtered searches. No page exceptions. Madrid Retiro exported 24.1 °C against 21.6 °C for 23 June 2026. Nine of eleven classifiable stations met the warm rule, with one missing. On 13 December only two of twelve stations could be classified. This is a retrospective archive. The current report monitor separately indicated incomplete coverage. Fogos.pt was backing up PTData and the MODIS feed was marked stale.
+
+Warm nights • 18 December 2026 UTC
+The running server captured the 00 UTC cycle at 15:58 UTC. It stored 36 station-horizons. 30 were scored and six lack a valid seasonal threshold. There were no prospective observations to grade yet. The evidence download held 36 issue records and 1,455 replay records across all lead times. The independent evidence reader checked timing and IDs. See FORECAST.md for paired benchmarks and archive limits.
+
+Live Chromium opened /#forecast, selected forecast days and stations, inspected a model breakdown, switched verification sets and geography, downloaded and decompressed the evidence, and exercised browser history, Escape and Weather navigation. No page exceptions. Desktop and 390-pixel layouts fit. Confirmed the Zaragoza data lag, Castelo Branco abstention and the matched 464-day comparison in the final interface.
+All five forecast tests and three Daily extremes tests passed together. Outage recovery used a test-only HTTP failure against the API followed by a response from the real handler with an isolated database.
+
+Full application suite, Chromium with software rendering, 517.45 seconds
+280 passed, 4 failed. Map panning took a 67 ms task, wheel zoom 63 ms, timeline playback 58 and 53 ms and Consequences playback 64 ms against a 50 ms long-task budget. The focused run passed Consequences but exceeded the limit in the three map checks. Additional Chrome tracing passed pan and timeline but reproduced a 72 ms task on wheel zoom. Performance limits remain unchanged. The full suite was not green.
+The button audit recorded 111 of 111 named controls and all 47 control families with no uncaught page exceptions. This does not exhaust every possible sequence.
+
+European observations, Consequences and Imagery • 18 December 2026 UTC
+
+• The local server returned 41 stations in 30 countries. Chromium verified 34 recent airport readings during the live check, inspected Amsterdam, checked the external summer test down to Bergen, exported 123 issue records, 3,115 provisional METAR samples and 2,427 summer replay rows, and returned to Weather. Counts reflect the check time. The 2026 external summer replay caught 113/167 at Day 1, with 56 false positives. See FORECAST.md for source, denominator and delay rules. No prospective results are claimed.
+• Checked the Consequences component using Norrköping airport coordinates and live provider requests. The overlay grouped care sites into 15 selectable markers at the tested size. Separate browser tests exercise crowded positions, resize, keyboard dismissal, playback and area selection. The projected spread uses assumptions. It is not a verified fire perimeter.
+• NASA GIBS provided NOAA-21 true-colour, M11/I2/I1 and M3/I3/M11 satellite mosaics for 10 and 17 December at Serra da Estrela. Confirmed the difference layer on paired pixels, histogram, adjustable threshold, ruler and exported JSON with real satellite images. Dark and missing pixels can bias comparisons. The overlay measures displayed brightness and does not infer a hazard. Local uploads never go to an image-reading service. See GLOBE.md.
+• During development an indexing request from the monitor was misclassified by the image privacy test. The browser check now permits only the known same-origin heat report schema for that fixture. Another run registered a 76 ms task during Consequences playback while additional browser checks ran. Late tiles no longer rebuild interactive overlays. Performance limits were left unchanged.
+• One further playback run recorded 58 ms. After closing outstanding imagery test sessions and fixing header overflow at 640 px, the focused suite passed in one run. 64 passed in 42.42 s with one dependency deprecation warning. The sample includes forecast, European forecast, daily extremes, imagery, consequences, foresight server, routes, engine package and analysis tests. Previous full-suite limitations above remain unverified. No universal frame-time guarantee is implied.
+
+Satellite location inspection • 18 December 2026 UTC
+
+• The Earth Search check for 40.3300, −7.5500 returned Sentinel-2 scenes from 6 and 14 December with 89.3% paired pixels. The Rome check at 41.9028, 12.4964 returned 5 and 12 December with 99.2%. Checked grid centres for both locations. These are sample observations and archive results can change.
+• Chromium verified location selection, scene swipe, spectral views, saved PNG and JSON files, radius controls, zoom and reset with real requests. At 1440 and 390 CSS pixels the same drag gesture selected a 7 by 6 block rectangle and preserved its bounds when changing the index.
+• 82 focused tests passed together in 56.52 seconds across forecast, European forecast, extremes, imagery, Consequences, foresight server, routes, engine packaging, analysis, location inspection and engine imagery. Browser test fixtures cover archive failure, retry, stale polls, local preview isolation and keyboard rectangle selection. One previous run during live checks detected a 54 ms Consequences playback task. The unchanged 50 ms assertion passed on the final isolated run. The test runner warned about an upcoming pytest API removal in AnyIO.

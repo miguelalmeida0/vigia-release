@@ -1,0 +1,3008 @@
+{
+  "generated": "2026-12-17T20:08:01.686Z",
+  "area": "London · United Kingdom",
+  "origin": [
+    -0.12574,
+    51.50853
+  ],
+  "mode": "served",
+  "roadLimitKm": 5,
+  "excludedIds": [],
+  "roadSnapshot": "2026-12-17T19:41:43Z",
+  "careSources": "CQC England",
+  "careDate": "2026-12-16",
+  "population": "GHSL 2025",
+  "emergencyTagOnly": false,
+  "checkpointSimulation": null,
+  "pairs": 1128,
+  "matched": 2184004,
+  "unmatched": 0,
+  "missingCells": 0,
+  "fixedSite": null,
+  "assumptions": "7 km study radius. Road sample only. Connectors up to 500 m for population and 300 m for sites. No service, intake or clearance verified.",
+  "comparison": {
+    "baseline": "Closest eligible sites by straight-line distance to the search point",
+    "target": "At least one site within 5 km by sampled road distance",
+    "unit": "estimated residents per 1 km² area",
+    "change": {
+      "gained": "Selected sites meet the target, nearest sites do not",
+      "lost": "Nearest sites meet the target, selected sites do not",
+      "same": "Both selections meet the target",
+      "outside": "Neither selection meets the target"
+    },
+    "unknown": "A null distance means no sampled path was found. It does not establish an actual loss of access."
+  },
+  "chosen": {
+    "ids": [
+      22,
+      25
+    ],
+    "served": 1104265,
+    "backup": 17922,
+    "lost": 182372,
+    "mean": 3.4300641010496253
+  },
+  "nearest": {
+    "ids": [
+      0,
+      1
+    ],
+    "served": 497245,
+    "backup": 0,
+    "lost": 0,
+    "mean": 3.7747355446665214
+  },
+  "tradeoffs": [
+    {
+      "ids": [
+        22,
+        25
+      ],
+      "served": 1104265,
+      "backup": 17922,
+      "lost": 182372,
+      "mean": 3.4300641010496253
+    },
+    {
+      "ids": [
+        19,
+        20
+      ],
+      "served": 1060077,
+      "backup": 61921,
+      "lost": 104858,
+      "mean": 3.467269883885278
+    },
+    {
+      "ids": [
+        17,
+        20
+      ],
+      "served": 1050303,
+      "backup": 70130,
+      "lost": 55729,
+      "mean": 3.4087726745697013
+    },
+    {
+      "ids": [
+        17,
+        25
+      ],
+      "served": 1009626,
+      "backup": 56044,
+      "lost": 52250,
+      "mean": 3.3957722240762482
+    },
+    {
+      "ids": [
+        1,
+        22
+      ],
+      "served": 918000,
+      "backup": 181856,
+      "lost": 0,
+      "mean": 3.4971530791042604
+    }
+  ],
+  "alternatives": [
+    {
+      "ids": [
+        22,
+        25
+      ],
+      "served": 1104265,
+      "backup": 17922,
+      "lost": 182372,
+      "mean": 3.4300641010496253
+    },
+    {
+      "ids": [
+        19,
+        20
+      ],
+      "served": 1060077,
+      "backup": 61921,
+      "lost": 104858,
+      "mean": 3.467269883885278
+    },
+    {
+      "ids": [
+        22,
+        26
+      ],
+      "served": 1052954,
+      "backup": 17922,
+      "lost": 182372,
+      "mean": 3.404198925882734
+    },
+    {
+      "ids": [
+        17,
+        20
+      ],
+      "served": 1050303,
+      "backup": 70130,
+      "lost": 55729,
+      "mean": 3.4087726745697013
+    },
+    {
+      "ids": [
+        20,
+        22
+      ],
+      "served": 1047906,
+      "backup": 129044,
+      "lost": 242333,
+      "mean": 3.3763656988155173
+    },
+    {
+      "ids": [
+        22,
+        32
+      ],
+      "served": 1045472,
+      "backup": 3065,
+      "lost": 236104,
+      "mean": 3.3188556675052405
+    },
+    {
+      "ids": [
+        21,
+        22
+      ],
+      "served": 1041901,
+      "backup": 49419,
+      "lost": 113278,
+      "mean": 3.423530040570698
+    },
+    {
+      "ids": [
+        19,
+        25
+      ],
+      "served": 1041730,
+      "backup": 25505,
+      "lost": 79049,
+      "mean": 3.476188701179121
+    },
+    {
+      "ids": [
+        22,
+        30
+      ],
+      "served": 1036199,
+      "backup": 3065,
+      "lost": 188757,
+      "mean": 3.389528500562367
+    },
+    {
+      "ids": [
+        22,
+        37
+      ],
+      "served": 1018888,
+      "backup": 10757,
+      "lost": 315389,
+      "mean": 3.2720684873198658
+    }
+  ],
+  "sites": [
+    {
+      "index": 0,
+      "id": "cqc/RYX02",
+      "original": "Soho NHS Walk-in Centre",
+      "english": "Soho NHS Walk-in Centre",
+      "coordinates": [
+        -0.1319,
+        51.5145
+      ],
+      "offsetKm": 0.10474841201806544,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RYX02"
+    },
+    {
+      "index": 1,
+      "id": "cqc/RJ122",
+      "original": "St Thomas' Hospital",
+      "english": "St Thomas' Hospital",
+      "coordinates": [
+        -0.1189,
+        51.498
+      ],
+      "offsetKm": 0.030841391149766275,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RJ122"
+    },
+    {
+      "index": 2,
+      "id": "cqc/1-27297207781",
+      "original": "Emergency Doctors",
+      "english": "Emergency Doctors",
+      "coordinates": [
+        -0.1446,
+        51.5061
+      ],
+      "offsetKm": 0.01718002748452919,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-27297207781"
+    },
+    {
+      "index": 3,
+      "id": "cqc/RRV60",
+      "original": "The Royal London Hospital for Integrated Medicine",
+      "english": "The Royal London Hospital for Integrated Medicine",
+      "coordinates": [
+        -0.1214,
+        51.5217
+      ],
+      "offsetKm": 0.035296030088590294,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RRV60"
+    },
+    {
+      "index": 4,
+      "id": "cqc/RRVCR",
+      "original": "Clinical Research Facility",
+      "english": "Clinical Research Facility",
+      "coordinates": [
+        -0.136,
+        51.5227
+      ],
+      "offsetKm": 0.018571742085213165,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RRVCR"
+    },
+    {
+      "index": 5,
+      "id": "cqc/1-6609351911",
+      "original": "Harley Street Dr",
+      "english": "Harley Street Dr",
+      "coordinates": [
+        -0.1466,
+        51.5176
+      ],
+      "offsetKm": 0.060848268486953225,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-6609351911"
+    },
+    {
+      "index": 6,
+      "id": "cqc/1-17429112856",
+      "original": "The Private Clinic - Fitzroy Square",
+      "english": "The Private Clinic - Fitzroy Square",
+      "coordinates": [
+        -0.139,
+        51.5231
+      ],
+      "offsetKm": 0.01933911698411051,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-17429112856"
+    },
+    {
+      "index": 7,
+      "id": "cqc/1-12816317745",
+      "original": "Cleveland Clinic London Hospital",
+      "english": "Cleveland Clinic London Hospital",
+      "coordinates": [
+        -0.1489,
+        51.4993
+      ],
+      "offsetKm": 0.05403472508914223,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-12816317745"
+    },
+    {
+      "index": 8,
+      "id": "cqc/1-114202293",
+      "original": "The London Welbeck Hospital",
+      "english": "The London Welbeck Hospital",
+      "coordinates": [
+        -0.1495,
+        51.5182
+      ],
+      "offsetKm": 0.07877995573569145,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-114202293"
+    },
+    {
+      "index": 9,
+      "id": "cqc/RRV03",
+      "original": "University College Hospital & Elizabeth Garrett Anderson Wing",
+      "english": "University College Hospital & Elizabeth Garrett Anderson Wing",
+      "coordinates": [
+        -0.1369,
+        51.5249
+      ],
+      "offsetKm": 0.02843679475978904,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RRV03"
+    },
+    {
+      "index": 10,
+      "id": "cqc/R1HM0",
+      "original": "St Bartholomew's Hospital",
+      "english": "St Bartholomew's Hospital",
+      "coordinates": [
+        -0.1004,
+        51.5177
+      ],
+      "offsetKm": 0.09934094359980523,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/R1HM0"
+    },
+    {
+      "index": 11,
+      "id": "cqc/1-126955771",
+      "original": "HCA Healthcare UK The Harley Street Clinic",
+      "english": "HCA Healthcare UK The Harley Street Clinic",
+      "coordinates": [
+        -0.1482,
+        51.5204
+      ],
+      "offsetKm": 0.018083856716873445,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-126955771"
+    },
+    {
+      "index": 12,
+      "id": "cqc/RAN02",
+      "original": "Royal National Orthopaedic Hospital (Bolsover Street)",
+      "english": "Royal National Orthopaedic Hospital (Bolsover Street)",
+      "coordinates": [
+        -0.1433,
+        51.5233
+      ],
+      "offsetKm": 0.04046689326756656,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RAN02"
+    },
+    {
+      "index": 13,
+      "id": "cqc/1-129508000",
+      "original": "Weymouth Hospital",
+      "english": "Weymouth Hospital",
+      "coordinates": [
+        -0.1507,
+        51.5202
+      ],
+      "offsetKm": 0.015917762272059665,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-129508000"
+    },
+    {
+      "index": 14,
+      "id": "cqc/1-14222067630",
+      "original": "Doctors Tatiana & Rishi Advanced Aesthetics",
+      "english": "Doctors Tatiana & Rishi Advanced Aesthetics",
+      "coordinates": [
+        -0.1495,
+        51.5217
+      ],
+      "offsetKm": 0.029190970254999664,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-14222067630"
+    },
+    {
+      "index": 15,
+      "id": "cqc/1-114617347",
+      "original": "The London Clinic",
+      "english": "The London Clinic",
+      "coordinates": [
+        -0.1501,
+        51.523
+      ],
+      "offsetKm": 0.016605206403223813,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-114617347"
+    },
+    {
+      "index": 16,
+      "id": "cqc/1-126955732",
+      "original": "HCA Healthcare UK The Princess Grace Hospital",
+      "english": "HCA Healthcare UK The Princess Grace Hospital",
+      "coordinates": [
+        -0.1529,
+        51.5224
+      ],
+      "offsetKm": 0.0168122956641396,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-126955732"
+    },
+    {
+      "index": 17,
+      "id": "cqc/RJ1A0",
+      "original": "Borough Kidney Treatment Centre",
+      "english": "Borough Kidney Treatment Centre",
+      "coordinates": [
+        -0.0909,
+        51.5009
+      ],
+      "offsetKm": 0.021398923207128648,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RJ1A0"
+    },
+    {
+      "index": 18,
+      "id": "cqc/RJ121",
+      "original": "Guy's Hospital",
+      "english": "Guy's Hospital",
+      "coordinates": [
+        -0.0868,
+        51.5033
+      ],
+      "offsetKm": 0.07762599449266157,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RJ121"
+    },
+    {
+      "index": 19,
+      "id": "cqc/1-126955902",
+      "original": "HCA Healthcare UK London Bridge Hospital",
+      "english": "HCA Healthcare UK London Bridge Hospital",
+      "coordinates": [
+        -0.0859,
+        51.5064
+      ],
+      "offsetKm": 0.06895998578557841,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-126955902"
+    },
+    {
+      "index": 20,
+      "id": "cqc/RYJ07",
+      "original": "Western Eye Hospital",
+      "english": "Western Eye Hospital",
+      "coordinates": [
+        -0.1633,
+        51.5207
+      ],
+      "offsetKm": 0.03905887804899426,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RYJ07"
+    },
+    {
+      "index": 21,
+      "id": "cqc/1-126955884",
+      "original": "HCA Healthcare UK The Lister Hospital",
+      "english": "HCA Healthcare UK The Lister Hospital",
+      "coordinates": [
+        -0.1505,
+        51.4865
+      ],
+      "offsetKm": 0.01684602773014526,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-126955884"
+    },
+    {
+      "index": 22,
+      "id": "cqc/RP601",
+      "original": "Moorfields Eye Hospital",
+      "english": "Moorfields Eye Hospital",
+      "coordinates": [
+        -0.0899,
+        51.5272
+      ],
+      "offsetKm": 0.026029644923061382,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RP601"
+    },
+    {
+      "index": 23,
+      "id": "cqc/1-19680665038",
+      "original": "LIPS Healthcare",
+      "english": "LIPS Healthcare",
+      "coordinates": [
+        -0.1455,
+        51.4815
+      ],
+      "offsetKm": 0.07901828000817387,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-19680665038"
+    },
+    {
+      "index": 24,
+      "id": "cqc/RYJ01",
+      "original": "St Mary's Hospital",
+      "english": "St Mary's Hospital",
+      "coordinates": [
+        -0.1736,
+        51.517
+      ],
+      "offsetKm": 0.03568724345940279,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RYJ01"
+    },
+    {
+      "index": 25,
+      "id": "cqc/1-23637683651",
+      "original": "Chelsea Hospital Limited",
+      "english": "Chelsea Hospital Limited",
+      "coordinates": [
+        -0.1715,
+        51.4917
+      ],
+      "offsetKm": 0.02366674724344699,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-23637683651"
+    },
+    {
+      "index": 26,
+      "id": "cqc/RJ182",
+      "original": "Royal Brompton Hospital",
+      "english": "Royal Brompton Hospital",
+      "coordinates": [
+        -0.1709,
+        51.4897
+      ],
+      "offsetKm": 0.046528923636447714,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RJ182"
+    },
+    {
+      "index": 27,
+      "id": "cqc/1-126955711",
+      "original": "HCA Healthcare UK The Wellington Hospital",
+      "english": "HCA Healthcare UK The Wellington Hospital",
+      "coordinates": [
+        -0.1715,
+        51.5315
+      ],
+      "offsetKm": 0.04276435120679895,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-126955711"
+    },
+    {
+      "index": 28,
+      "id": "cqc/RJ1A1",
+      "original": "Camberwell Dialysis Unit",
+      "english": "Camberwell Dialysis Unit",
+      "coordinates": [
+        -0.1011,
+        51.4726
+      ],
+      "offsetKm": 0.061898224976262045,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RJ1A1"
+    },
+    {
+      "index": 29,
+      "id": "cqc/1-115480780",
+      "original": "Hospital of St John & St Elizabeth",
+      "english": "Hospital of St John & St Elizabeth",
+      "coordinates": [
+        -0.1755,
+        51.5335
+      ],
+      "offsetKm": 0.025105036355078054,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-115480780"
+    },
+    {
+      "index": 30,
+      "id": "cqc/RQM01",
+      "original": "Chelsea and Westminster Hospital",
+      "english": "Chelsea and Westminster Hospital",
+      "coordinates": [
+        -0.1816,
+        51.4843
+      ],
+      "offsetKm": 0.05689731695068996,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RQM01"
+    },
+    {
+      "index": 31,
+      "id": "cqc/1-29292144738",
+      "original": "Camden Health Partners HQ Base",
+      "english": "Camden Health Partners HQ Base",
+      "coordinates": [
+        -0.1377,
+        51.5503
+      ],
+      "offsetKm": 0.06173958843811318,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-29292144738"
+    },
+    {
+      "index": 32,
+      "id": "cqc/1-130440888",
+      "original": "Cromwell Hospital",
+      "english": "Cromwell Hospital",
+      "coordinates": [
+        -0.1914,
+        51.4951
+      ],
+      "offsetKm": 0.04032468394763913,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-130440888"
+    },
+    {
+      "index": 33,
+      "id": "cqc/R1H12",
+      "original": "The Royal London Hospital",
+      "english": "The Royal London Hospital",
+      "coordinates": [
+        -0.0581,
+        51.519
+      ],
+      "offsetKm": 0.029817787814709763,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/R1H12"
+    },
+    {
+      "index": 34,
+      "id": "cqc/1-25403207707",
+      "original": "Holloway Surgical Centre London",
+      "english": "Holloway Surgical Centre London",
+      "coordinates": [
+        -0.1137,
+        51.5513
+      ],
+      "offsetKm": 0.16764463951713293,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-25403207707"
+    },
+    {
+      "index": 35,
+      "id": "cqc/1-25071626522",
+      "original": "Kings College Hospital Urgent Treatment Centre",
+      "english": "Kings College Hospital Urgent Treatment Centre",
+      "coordinates": [
+        -0.0939,
+        51.4681
+      ],
+      "offsetKm": 0.13076169594751974,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-25071626522"
+    },
+    {
+      "index": 36,
+      "id": "cqc/RV504",
+      "original": "Maudsley Hospital",
+      "english": "Maudsley Hospital",
+      "coordinates": [
+        -0.0915,
+        51.4688
+      ],
+      "offsetKm": 0.03521744236420785,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RV504"
+    },
+    {
+      "index": 37,
+      "id": "cqc/1-14622158186",
+      "original": "Maida Vale Urgent Care 365",
+      "english": "Maida Vale Urgent Care 365",
+      "coordinates": [
+        -0.201,
+        51.5243
+      ],
+      "offsetKm": 0.01697382597931308,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-14622158186"
+    },
+    {
+      "index": 38,
+      "id": "cqc/1-128766965",
+      "original": "The London Independent Hospital",
+      "english": "The London Independent Hospital",
+      "coordinates": [
+        -0.0467,
+        51.5204
+      ],
+      "offsetKm": 0.12047433265518459,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-128766965"
+    },
+    {
+      "index": 39,
+      "id": "cqc/RAL01",
+      "original": "The Royal Free Hospital",
+      "english": "The Royal Free Hospital",
+      "coordinates": [
+        -0.1653,
+        51.5532
+      ],
+      "offsetKm": 0.09568799575867833,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RAL01"
+    },
+    {
+      "index": 40,
+      "id": "cqc/R1H13",
+      "original": "Mile End Hospital",
+      "english": "Mile End Hospital",
+      "coordinates": [
+        -0.0422,
+        51.525
+      ],
+      "offsetKm": 0.2652827177386316,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/R1H13"
+    },
+    {
+      "index": 41,
+      "id": "cqc/1-130902888",
+      "original": "MSI Reproductive Choices District Treatment Centre - South London",
+      "english": "MSI Reproductive Choices District Treatment Centre - South London",
+      "coordinates": [
+        -0.1194,
+        51.4537
+      ],
+      "offsetKm": 0.06020611326347121,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-130902888"
+    },
+    {
+      "index": 42,
+      "id": "cqc/1-8930113630",
+      "original": "Improving Health Limited Extended Primary Care",
+      "english": "Improving Health Limited Extended Primary Care",
+      "coordinates": [
+        -0.0805,
+        51.4592
+      ],
+      "offsetKm": 0.056912374191550937,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/1-8930113630"
+    },
+    {
+      "index": 43,
+      "id": "cqc/RYXX3",
+      "original": "Parsons Green Walk-in Centre",
+      "english": "Parsons Green Walk-in Centre",
+      "coordinates": [
+        -0.1992,
+        51.4738
+      ],
+      "offsetKm": 0.030442349778280326,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RYXX3"
+    },
+    {
+      "index": 44,
+      "id": "cqc/RKEQ4",
+      "original": "The Whittington Hospital",
+      "english": "The Whittington Hospital",
+      "coordinates": [
+        -0.1391,
+        51.5665
+      ],
+      "offsetKm": 0.08204488342273719,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RKEQ4"
+    },
+    {
+      "index": 45,
+      "id": "cqc/RYX01",
+      "original": "St Charles Walk-in Centre",
+      "english": "St Charles Walk-in Centre",
+      "coordinates": [
+        -0.2172,
+        51.5224
+      ],
+      "offsetKm": 0.14252128521046295,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RYX01"
+    },
+    {
+      "index": 46,
+      "id": "cqc/RJ760",
+      "original": "St John's Therapy Centre",
+      "english": "St John's Therapy Centre",
+      "coordinates": [
+        -0.1794,
+        51.46
+      ],
+      "offsetKm": 0.02834414853027486,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RJ760"
+    },
+    {
+      "index": 47,
+      "id": "cqc/RKL79",
+      "original": "Hammersmith & Fulham Mental Health Unit",
+      "english": "Hammersmith & Fulham Mental Health Unit",
+      "coordinates": [
+        -0.2174,
+        51.4864
+      ],
+      "offsetKm": 0.21347643951875292,
+      "tag": "unknown",
+      "source": "https://www.cqc.org.uk/location/RKL79"
+    }
+  ],
+  "cells": [
+    {
+      "lon": -0.15417,
+      "lat": 51.45037,
+      "residents": 14265,
+      "change": "outside",
+      "chosenKm": [
+        10.665481056644847,
+        5.939407971767881
+      ],
+      "nearestKm": [
+        null,
+        6.560150053029379
+      ]
+    },
+    {
+      "lon": -0.14077,
+      "lat": 51.45037,
+      "residents": 15926,
+      "change": "outside",
+      "chosenKm": [
+        10.321709221943708,
+        6.202501913864912
+      ],
+      "nearestKm": [
+        null,
+        6.397514613245502
+      ]
+    },
+    {
+      "lon": -0.12736,
+      "lat": 51.45037,
+      "residents": 17184,
+      "change": "outside",
+      "chosenKm": [
+        9.977858679756405,
+        7.492340985408647
+      ],
+      "nearestKm": [
+        null,
+        6.0536640710582
+      ]
+    },
+    {
+      "lon": -0.11396,
+      "lat": 51.45037,
+      "residents": 14188,
+      "change": "outside",
+      "chosenKm": [
+        9.635894339556229,
+        8.786636396455112
+      ],
+      "nearestKm": [
+        null,
+        6.0917534325588365
+      ]
+    },
+    {
+      "lon": -0.10055,
+      "lat": 51.45037,
+      "residents": 7491,
+      "change": "outside",
+      "chosenKm": [
+        9.683845678453856,
+        9.348688201998517
+      ],
+      "nearestKm": [
+        null,
+        6.653805238102244
+      ]
+    },
+    {
+      "lon": -0.08714,
+      "lat": 51.45037,
+      "residents": 4381,
+      "change": "outside",
+      "chosenKm": [
+        9.738532009122366,
+        10.268410645366624
+      ],
+      "nearestKm": [
+        null,
+        7.228146186583297
+      ]
+    },
+    {
+      "lon": -0.18101,
+      "lat": 51.46003,
+      "residents": 13431,
+      "change": "gained",
+      "chosenKm": [
+        11.685373868759863,
+        4.735509826897015
+      ],
+      "nearestKm": [
+        null,
+        6.753383390280769
+      ]
+    },
+    {
+      "lon": -0.1676,
+      "lat": 51.46003,
+      "residents": 14605,
+      "change": "gained",
+      "chosenKm": [
+        10.988783786876464,
+        4.512893674948392
+      ],
+      "nearestKm": [
+        null,
+        6.21644252660735
+      ]
+    },
+    {
+      "lon": -0.1542,
+      "lat": 51.46003,
+      "residents": 11062,
+      "change": "gained",
+      "chosenKm": [
+        10.095520260473839,
+        4.935059110164202
+      ],
+      "nearestKm": [
+        null,
+        5.480275162537811
+      ]
+    },
+    {
+      "lon": -0.14079,
+      "lat": 51.46003,
+      "residents": 9563,
+      "change": "outside",
+      "chosenKm": [
+        9.128538827860192,
+        5.605099557444024
+      ],
+      "nearestKm": [
+        null,
+        5.14057881663422
+      ]
+    },
+    {
+      "lon": -0.12738,
+      "lat": 51.46003,
+      "residents": 19240,
+      "change": "lost",
+      "chosenKm": [
+        8.883461379051543,
+        6.622413619926212
+      ],
+      "nearestKm": [
+        null,
+        4.959266770353335
+      ]
+    },
+    {
+      "lon": -0.11397,
+      "lat": 51.46003,
+      "residents": 16070,
+      "change": "outside",
+      "chosenKm": [
+        8.736542929914977,
+        7.887284986813857
+      ],
+      "nearestKm": [
+        null,
+        5.192402022917581
+      ]
+    },
+    {
+      "lon": -0.10056,
+      "lat": 51.46003,
+      "residents": 12629,
+      "change": "outside",
+      "chosenKm": [
+        8.708666921127037,
+        8.602786349439068
+      ],
+      "nearestKm": [
+        null,
+        5.6283982407429045
+      ]
+    },
+    {
+      "lon": -0.08715,
+      "lat": 51.46003,
+      "residents": 9906,
+      "change": "outside",
+      "chosenKm": [
+        8.780501596006435,
+        9.320650594645198
+      ],
+      "nearestKm": [
+        null,
+        6.270115773467368
+      ]
+    },
+    {
+      "lon": -0.07375,
+      "lat": 51.46003,
+      "residents": 15774,
+      "change": "outside",
+      "chosenKm": [
+        9.1579857003647,
+        9.698134699003457
+      ],
+      "nearestKm": [
+        null,
+        6.647599877825631
+      ]
+    },
+    {
+      "lon": -0.19445,
+      "lat": 51.46969,
+      "residents": 12312,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": -0.18104,
+      "lat": 51.46969,
+      "residents": 13835,
+      "change": "gained",
+      "chosenKm": [
+        10.981611911145324,
+        3.522866848447566
+      ],
+      "nearestKm": [
+        null,
+        6.049621432666229
+      ]
+    },
+    {
+      "lon": -0.16763,
+      "lat": 51.46969,
+      "residents": 16258,
+      "change": "gained",
+      "chosenKm": [
+        10.158737922737897,
+        3.0935776447035086
+      ],
+      "nearestKm": [
+        null,
+        5.2267474442588
+      ]
+    },
+    {
+      "lon": -0.15422,
+      "lat": 51.46969,
+      "residents": 16888,
+      "change": "same",
+      "chosenKm": [
+        9.659693221676482,
+        4.522191485001312
+      ],
+      "nearestKm": [
+        null,
+        4.7277027431973755
+      ]
+    },
+    {
+      "lon": -0.14081,
+      "lat": 51.46969,
+      "residents": 13372,
+      "change": "same",
+      "chosenKm": [
+        8.5792789728592,
+        4.709446313607112
+      ],
+      "nearestKm": [
+        null,
+        3.6472884943800947
+      ]
+    },
+    {
+      "lon": -0.1274,
+      "lat": 51.46969,
+      "residents": 19496,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": -0.11399,
+      "lat": 51.46969,
+      "residents": 16800,
+      "change": "lost",
+      "chosenKm": [
+        7.381227652305738,
+        7.201963051725193
+      ],
+      "nearestKm": [
+        null,
+        4.227574943029036
+      ]
+    },
+    {
+      "lon": -0.10058,
+      "lat": 51.46969,
+      "residents": 15330,
+      "change": "lost",
+      "chosenKm": [
+        7.760661749344634,
+        7.738095281773198
+      ],
+      "nearestKm": [
+        null,
+        4.76370717307704
+      ]
+    },
+    {
+      "lon": -0.08717,
+      "lat": 51.46969,
+      "residents": 11867,
+      "change": "lost",
+      "chosenKm": [
+        7.435341596789616,
+        7.975490595428376
+      ],
+      "nearestKm": [
+        null,
+        4.924955774250551
+      ]
+    },
+    {
+      "lon": -0.07376,
+      "lat": 51.46969,
+      "residents": 12304,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": -0.06035,
+      "lat": 51.46969,
+      "residents": 15743,
+      "change": "outside",
+      "chosenKm": [
+        7.957836459149926,
+        10.01034205916058
+      ],
+      "nearestKm": [
+        null,
+        6.515032389574802
+      ]
+    },
+    {
+      "lon": -0.04694,
+      "lat": 51.46969,
+      "residents": 13126,
+      "change": "outside",
+      "chosenKm": [
+        8.538663546055128,
+        11.277081309603528
+      ],
+      "nearestKm": [
+        null,
+        7.095859476480006
+      ]
+    },
+    {
+      "lon": -0.20788,
+      "lat": 51.47935,
+      "residents": 23519,
+      "change": "gained",
+      "chosenKm": [
+        11.198268162428967,
+        3.331114878002135
+      ],
+      "nearestKm": [
+        null,
+        7.961684554366899
+      ]
+    },
+    {
+      "lon": -0.19447,
+      "lat": 51.47935,
+      "residents": 14165,
+      "change": "gained",
+      "chosenKm": [
+        10.233108242333511,
+        2.3659549579066828
+      ],
+      "nearestKm": [
+        null,
+        6.801981712006272
+      ]
+    },
+    {
+      "lon": -0.18106,
+      "lat": 51.47935,
+      "residents": 12715,
+      "change": "gained",
+      "chosenKm": [
+        9.700385418659353,
+        2.083896779777215
+      ],
+      "nearestKm": [
+        null,
+        5.547202207243183
+      ]
+    },
+    {
+      "lon": -0.16765,
+      "lat": 51.47935,
+      "residents": 10612,
+      "change": "gained",
+      "chosenKm": [
+        9.730369021089714,
+        2.1138803822075745
+      ],
+      "nearestKm": [
+        null,
+        5.300565336817924
+      ]
+    },
+    {
+      "lon": -0.15424,
+      "lat": 51.47935,
+      "residents": 6229,
+      "change": "same",
+      "chosenKm": [
+        8.720905196926592,
+        3.2281308035914646
+      ],
+      "nearestKm": [
+        null,
+        4.2002399390788305
+      ]
+    },
+    {
+      "lon": -0.14082,
+      "lat": 51.47935,
+      "residents": 5132,
+      "change": "same",
+      "chosenKm": [
+        7.827317718497989,
+        3.7854117389172464
+      ],
+      "nearestKm": [
+        null,
+        2.895327240018885
+      ]
+    },
+    {
+      "lon": -0.12741,
+      "lat": 51.47935,
+      "residents": 14002,
+      "change": "lost",
+      "chosenKm": [
+        7.228782095549208,
+        5.060324813161438
+      ],
+      "nearestKm": [
+        null,
+        2.296791617070109
+      ]
+    },
+    {
+      "lon": -0.114,
+      "lat": 51.47935,
+      "residents": 18120,
+      "change": "lost",
+      "chosenKm": [
+        6.251647146216508,
+        6.013955663552352
+      ],
+      "nearestKm": [
+        null,
+        3.0979944369398074
+      ]
+    },
+    {
+      "lon": -0.10059,
+      "lat": 51.47935,
+      "residents": 17732,
+      "change": "lost",
+      "chosenKm": [
+        6.70141696090559,
+        6.8333846810659296
+      ],
+      "nearestKm": [
+        null,
+        3.8589965723697714
+      ]
+    },
+    {
+      "lon": -0.08718,
+      "lat": 51.47935,
+      "residents": 16255,
+      "change": "lost",
+      "chosenKm": [
+        6.744039123067896,
+        7.689870842787769
+      ],
+      "nearestKm": [
+        null,
+        4.2336533005288315
+      ]
+    },
+    {
+      "lon": -0.07377,
+      "lat": 51.47935,
+      "residents": 17305,
+      "change": "lost",
+      "chosenKm": [
+        6.311296032075185,
+        9.092948734773017
+      ],
+      "nearestKm": [
+        null,
+        4.868491962500061
+      ]
+    },
+    {
+      "lon": -0.06035,
+      "lat": 51.47935,
+      "residents": 14058,
+      "change": "outside",
+      "chosenKm": [
+        6.761291661617829,
+        9.542944364315675
+      ],
+      "nearestKm": [
+        null,
+        5.318487592042707
+      ]
+    },
+    {
+      "lon": -0.04694,
+      "lat": 51.47935,
+      "residents": 11991,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": -0.22133,
+      "lat": 51.48901,
+      "residents": 12682,
+      "change": "gained",
+      "chosenKm": [
+        11.79219192873512,
+        4.532299780269781
+      ],
+      "nearestKm": [
+        null,
+        9.130208477050857
+      ]
+    },
+    {
+      "lon": -0.20791,
+      "lat": 51.48901,
+      "residents": 23229,
+      "change": "gained",
+      "chosenKm": [
+        10.325003620102164,
+        3.171051236145181
+      ],
+      "nearestKm": [
+        null,
+        7.768959932926257
+      ]
+    },
+    {
+      "lon": -0.1945,
+      "lat": 51.48901,
+      "residents": 19874,
+      "change": "gained",
+      "chosenKm": [
+        10.1215614307039,
+        2.986178967635954
+      ],
+      "nearestKm": [
+        null,
+        7.584087664417029
+      ]
+    },
+    {
+      "lon": -0.18108,
+      "lat": 51.48901,
+      "residents": 17626,
+      "change": "gained",
+      "chosenKm": [
+        8.827898409830416,
+        1.0200027052671061
+      ],
+      "nearestKm": [
+        null,
+        5.784828371129913
+      ]
+    },
+    {
+      "lon": -0.16767,
+      "lat": 51.48901,
+      "residents": 16103,
+      "change": "same",
+      "chosenKm": [
+        8.03113062791284,
+        0.8539525147557587
+      ],
+      "nearestKm": [
+        null,
+        4.483707378535945
+      ]
+    },
+    {
+      "lon": -0.15426,
+      "lat": 51.48901,
+      "residents": 10454,
+      "change": "same",
+      "chosenKm": [
+        7.713306115101056,
+        1.803464147932771
+      ],
+      "nearestKm": [
+        null,
+        3.6214022731453728
+      ]
+    },
+    {
+      "lon": -0.14084,
+      "lat": 51.48901,
+      "residents": 25407,
+      "change": "same",
+      "chosenKm": [
+        7.440722260521742,
+        2.8663847676528897
+      ],
+      "nearestKm": [
+        null,
+        2.470323223790669
+      ]
+    },
+    {
+      "lon": -0.12743,
+      "lat": 51.48901,
+      "residents": 11955,
+      "change": "same",
+      "chosenKm": [
+        6.8081580234630925,
+        3.9137469049936984
+      ],
+      "nearestKm": [
+        null,
+        1.769241084701802
+      ]
+    },
+    {
+      "lon": -0.11402,
+      "lat": 51.48901,
+      "residents": 16193,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": -0.1006,
+      "lat": 51.48901,
+      "residents": 19033,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": -0.08719,
+      "lat": 51.48901,
+      "residents": 21434,
+      "change": "lost",
+      "chosenKm": [
+        5.336012339163893,
+        7.389737316906753
+      ],
+      "nearestKm": [
+        null,
+        3.1652805446337875
+      ]
+    },
+    {
+      "lon": -0.07378,
+      "lat": 51.48901,
+      "residents": 14287,
+      "change": "lost",
+      "chosenKm": [
+        5.435328475090786,
+        8.247952360700692
+      ],
+      "nearestKm": [
+        null,
+        4.023495588427734
+      ]
+    },
+    {
+      "lon": -0.06036,
+      "lat": 51.48901,
+      "residents": 11936,
+      "change": "outside",
+      "chosenKm": [
+        5.972572003430699,
+        9.564409793563557
+      ],
+      "nearestKm": [
+        null,
+        5.339953021290599
+      ]
+    },
+    {
+      "lon": -0.04695,
+      "lat": 51.48901,
+      "residents": 10578,
+      "change": "outside",
+      "chosenKm": [
+        6.876742975294947,
+        10.704109418246327
+      ],
+      "nearestKm": [
+        null,
+        6.479652645973372
+      ]
+    },
+    {
+      "lon": -0.03353,
+      "lat": 51.48901,
+      "residents": 10635,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": -0.22136,
+      "lat": 51.49867,
+      "residents": 18087,
+      "change": "gained",
+      "chosenKm": [
+        11.503230665160977,
+        4.913687749662496
+      ],
+      "nearestKm": [
+        null,
+        9.483834892217576
+      ]
+    },
+    {
+      "lon": -0.20794,
+      "lat": 51.49867,
+      "residents": 12495,
+      "change": "gained",
+      "chosenKm": [
+        10.020693639713237,
+        3.1615992061668146
+      ],
+      "nearestKm": [
+        null,
+        7.693278060015251
+      ]
+    },
+    {
+      "lon": -0.19452,
+      "lat": 51.49867,
+      "residents": 17010,
+      "change": "gained",
+      "chosenKm": [
+        9.18197999453507,
+        2.2731127916508007
+      ],
+      "nearestKm": [
+        null,
+        6.854564414837073
+      ]
+    },
+    {
+      "lon": -0.18111,
+      "lat": 51.49867,
+      "residents": 11884,
+      "change": "gained",
+      "chosenKm": [
+        8.177549793034501,
+        1.593447330196953
+      ],
+      "nearestKm": [
+        null,
+        5.85013421333651
+      ]
+    },
+    {
+      "lon": -0.16769,
+      "lat": 51.49867,
+      "residents": 10084,
+      "change": "same",
+      "chosenKm": [
+        7.13754060203222,
+        1.0760046826249536
+      ],
+      "nearestKm": [
+        null,
+        4.799603363676144
+      ]
+    },
+    {
+      "lon": -0.15428,
+      "lat": 51.49867,
+      "residents": 7638,
+      "change": "same",
+      "chosenKm": [
+        6.400067063849129,
+        2.406924315482764
+      ],
+      "nearestKm": [
+        null,
+        4.072651484151138
+      ]
+    },
+    {
+      "lon": -0.14086,
+      "lat": 51.49867,
+      "residents": 6266,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": -0.12745,
+      "lat": 51.49867,
+      "residents": 6385,
+      "change": "same",
+      "chosenKm": [
+        5.573949577161299,
+        4.108092683991357
+      ],
+      "nearestKm": [
+        null,
+        1.310634257676407
+      ]
+    },
+    {
+      "lon": -0.11403,
+      "lat": 51.49867,
+      "residents": 9091,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": -0.10062,
+      "lat": 51.49867,
+      "residents": 16402,
+      "change": "same",
+      "chosenKm": [
+        3.9053578159594564,
+        6.252485064983085
+      ],
+      "nearestKm": [
+        null,
+        2.0280282927101276
+      ]
+    },
+    {
+      "lon": -0.0872,
+      "lat": 51.49867,
+      "residents": 20065,
+      "change": "same",
+      "chosenKm": [
+        3.972828865252737,
+        7.5066387490164
+      ],
+      "nearestKm": [
+        null,
+        3.2821819767434364
+      ]
+    },
+    {
+      "lon": -0.07379,
+      "lat": 51.49867,
+      "residents": 18549,
+      "change": "same",
+      "chosenKm": [
+        4.044505120314132,
+        8.507825718648638
+      ],
+      "nearestKm": [
+        null,
+        4.283368946375661
+      ]
+    },
+    {
+      "lon": -0.06037,
+      "lat": 51.49867,
+      "residents": 9723,
+      "change": "outside",
+      "chosenKm": [
+        5.780896928436657,
+        9.842198789358223
+      ],
+      "nearestKm": [
+        null,
+        5.617742017085252
+      ]
+    },
+    {
+      "lon": -0.04695,
+      "lat": 51.49867,
+      "residents": 9821,
+      "change": "outside",
+      "chosenKm": [
+        6.193402274312564,
+        10.25470413523413
+      ],
+      "nearestKm": [
+        null,
+        6.030247362961159
+      ]
+    },
+    {
+      "lon": -0.03354,
+      "lat": 51.49867,
+      "residents": 7681,
+      "change": "outside",
+      "chosenKm": [
+        7.8222131086188025,
+        11.883514969540363
+      ],
+      "nearestKm": [
+        null,
+        7.659058197267398
+      ]
+    },
+    {
+      "lon": -0.22138,
+      "lat": 51.50833,
+      "residents": 9478,
+      "change": "gained",
+      "chosenKm": [
+        10.83616476785939,
+        4.861297394871733
+      ],
+      "nearestKm": [
+        null,
+        9.392976248720172
+      ]
+    },
+    {
+      "lon": -0.20797,
+      "lat": 51.50833,
+      "residents": 11934,
+      "change": "gained",
+      "chosenKm": [
+        9.54075037614686,
+        4.236657765810103
+      ],
+      "nearestKm": [
+        null,
+        8.185685096295874
+      ]
+    },
+    {
+      "lon": -0.19455,
+      "lat": 51.50833,
+      "residents": 15617,
+      "change": "gained",
+      "chosenKm": [
+        8.65055442856717,
+        3.0954861512517913
+      ],
+      "nearestKm": [
+        null,
+        7.044513481737563
+      ]
+    },
+    {
+      "lon": -0.18113,
+      "lat": 51.50833,
+      "residents": 5929,
+      "change": "gained",
+      "chosenKm": [
+        7.820729711930002,
+        4.248955384401624
+      ],
+      "nearestKm": [
+        null,
+        6.601104893441025
+      ]
+    },
+    {
+      "lon": -0.16772,
+      "lat": 51.50833,
+      "residents": 909,
+      "change": "gained",
+      "chosenKm": [
+        7.547283442958562,
+        2.9742406080038837
+      ],
+      "nearestKm": [
+        null,
+        6.106216237185533
+      ]
+    },
+    {
+      "lon": -0.1543,
+      "lat": 51.50833,
+      "residents": 3370,
+      "change": "same",
+      "chosenKm": [
+        6.373219195763218,
+        3.124084771046558
+      ],
+      "nearestKm": [
+        null,
+        4.045803616065225
+      ]
+    },
+    {
+      "lon": -0.14088,
+      "lat": 51.50833,
+      "residents": 3065,
+      "change": "same",
+      "chosenKm": [
+        4.878886094600802,
+        3.3260782444751658
+      ],
+      "nearestKm": [
+        null,
+        3.060995732733394
+      ]
+    },
+    {
+      "lon": -0.12746,
+      "lat": 51.50833,
+      "residents": 4100,
+      "change": "same",
+      "chosenKm": [
+        4.219045813434273,
+        4.452087766305691
+      ],
+      "nearestKm": [
+        null,
+        1.9549181570624687
+      ]
+    },
+    {
+      "lon": -0.11405,
+      "lat": 51.50833,
+      "residents": 3671,
+      "change": "same",
+      "chosenKm": [
+        4.444066471489199,
+        5.787104035397693
+      ],
+      "nearestKm": [
+        null,
+        1.562647263124732
+      ]
+    },
+    {
+      "lon": -0.10063,
+      "lat": 51.50833,
+      "residents": 4500,
+      "change": "same",
+      "chosenKm": [
+        3.807550021449533,
+        6.470532159076408
+      ],
+      "nearestKm": [
+        null,
+        2.2460753868034486
+      ]
+    },
+    {
+      "lon": -0.08721,
+      "lat": 51.50833,
+      "residents": 1711,
+      "change": "same",
+      "chosenKm": [
+        2.9839491704817993,
+        7.636052491879872
+      ],
+      "nearestKm": [
+        null,
+        3.41159571960691
+      ]
+    },
+    {
+      "lon": -0.07379,
+      "lat": 51.50833,
+      "residents": 6102,
+      "change": "same",
+      "chosenKm": [
+        3.097209410834833,
+        8.436817811883204
+      ],
+      "nearestKm": [
+        null,
+        4.659178928249413
+      ]
+    },
+    {
+      "lon": -0.06038,
+      "lat": 51.50833,
+      "residents": 20033,
+      "change": "gained",
+      "chosenKm": [
+        3.802655177130458,
+        9.385763582659083
+      ],
+      "nearestKm": [
+        null,
+        5.608124699025294
+      ]
+    },
+    {
+      "lon": -0.04696,
+      "lat": 51.50833,
+      "residents": 11606,
+      "change": "outside",
+      "chosenKm": [
+        5.3755798651980795,
+        10.803002589901595
+      ],
+      "nearestKm": [
+        null,
+        6.578545817628623
+      ]
+    },
+    {
+      "lon": -0.03354,
+      "lat": 51.50833,
+      "residents": 12160,
+      "change": "outside",
+      "chosenKm": [
+        5.252778025186938,
+        11.739927658871125
+      ],
+      "nearestKm": [
+        null,
+        7.946592435038022
+      ]
+    },
+    {
+      "lon": -0.22141,
+      "lat": 51.518,
+      "residents": 12667,
+      "change": "outside",
+      "chosenKm": [
+        10.714283579023324,
+        5.93613308061605
+      ],
+      "nearestKm": [
+        null,
+        9.979789211883633
+      ]
+    },
+    {
+      "lon": -0.208,
+      "lat": 51.518,
+      "residents": 21370,
+      "change": "outside",
+      "chosenKm": [
+        11.173091281727945,
+        6.214058741961882
+      ],
+      "nearestKm": [
+        null,
+        10.745737595810327
+      ]
+    },
+    {
+      "lon": -0.19458,
+      "lat": 51.518,
+      "residents": 23746,
+      "change": "gained",
+      "chosenKm": [
+        8.324885332312336,
+        4.927621993779579
+      ],
+      "nearestKm": [
+        null,
+        7.714697545339267
+      ]
+    },
+    {
+      "lon": -0.18116,
+      "lat": 51.518,
+      "residents": 18141,
+      "change": "gained",
+      "chosenKm": [
+        7.205516082048593,
+        4.411984882282263
+      ],
+      "nearestKm": [
+        null,
+        6.672922523136703
+      ]
+    },
+    {
+      "lon": -0.16774,
+      "lat": 51.518,
+      "residents": 19794,
+      "change": "gained",
+      "chosenKm": [
+        6.261293246077212,
+        4.361773949431527
+      ],
+      "nearestKm": [
+        null,
+        5.567094535318011
+      ]
+    },
+    {
+      "lon": -0.15432,
+      "lat": 51.518,
+      "residents": 14882,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": -0.1409,
+      "lat": 51.518,
+      "residents": 10757,
+      "change": "same",
+      "chosenKm": [
+        4.757450562940799,
+        4.636433204458065
+      ],
+      "nearestKm": [
+        null,
+        3.9677926401928314
+      ]
+    },
+    {
+      "lon": -0.12748,
+      "lat": 51.518,
+      "residents": 11424,
+      "change": "same",
+      "chosenKm": [
+        3.4576380672574296,
+        5.1479271430664015
+      ],
+      "nearestKm": [
+        null,
+        3.09041415455146
+      ]
+    },
+    {
+      "lon": -0.11406,
+      "lat": 51.518,
+      "residents": 8557,
+      "change": "same",
+      "chosenKm": [
+        2.7091839363890573,
+        5.937491231268188
+      ],
+      "nearestKm": [
+        null,
+        3.2366404491143963
+      ]
+    },
+    {
+      "lon": -0.10064,
+      "lat": 51.518,
+      "residents": 7090,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": -0.08722,
+      "lat": 51.518,
+      "residents": 3122,
+      "change": "same",
+      "chosenKm": [
+        1.7382572448810343,
+        8.203597330731418
+      ],
+      "nearestKm": [
+        null,
+        4.437977206861023
+      ]
+    },
+    {
+      "lon": -0.0738,
+      "lat": 51.518,
+      "residents": 13785,
+      "change": "gained",
+      "chosenKm": [
+        1.7633491123372669,
+        9.003532910302567
+      ],
+      "nearestKm": [
+        null,
+        5.146273699644354
+      ]
+    },
+    {
+      "lon": -0.06039,
+      "lat": 51.518,
+      "residents": 20332,
+      "change": "gained",
+      "chosenKm": [
+        3.086615970940921,
+        9.637689591450222
+      ],
+      "nearestKm": [
+        null,
+        5.780430380791998
+      ]
+    },
+    {
+      "lon": -0.04697,
+      "lat": 51.518,
+      "residents": 20508,
+      "change": "gained",
+      "chosenKm": [
+        4.157838363778866,
+        10.777274589390458
+      ],
+      "nearestKm": [
+        null,
+        6.920015378732231
+      ]
+    },
+    {
+      "lon": -0.03355,
+      "lat": 51.518,
+      "residents": 18062,
+      "change": "gained",
+      "chosenKm": [
+        4.996026085779032,
+        11.615462311390626
+      ],
+      "nearestKm": [
+        null,
+        7.7582031007323975
+      ]
+    },
+    {
+      "lon": -0.22144,
+      "lat": 51.52766,
+      "residents": 10387,
+      "change": "outside",
+      "chosenKm": [
+        10.297740436018723,
+        6.719068929628453
+      ],
+      "nearestKm": [
+        null,
+        9.891792194792693
+      ]
+    },
+    {
+      "lon": -0.20802,
+      "lat": 51.52766,
+      "residents": 24943,
+      "change": "outside",
+      "chosenKm": [
+        10.442910888562771,
+        7.820643864908568
+      ],
+      "nearestKm": [
+        null,
+        10.036962647336743
+      ]
+    },
+    {
+      "lon": -0.1946,
+      "lat": 51.52766,
+      "residents": 23760,
+      "change": "outside",
+      "chosenKm": [
+        8.376745525374258,
+        6.310751276777552
+      ],
+      "nearestKm": [
+        null,
+        7.97079728414823
+      ]
+    },
+    {
+      "lon": -0.18118,
+      "lat": 51.52766,
+      "residents": 20743,
+      "change": "outside",
+      "chosenKm": [
+        7.409564454742313,
+        5.867325645462785
+      ],
+      "nearestKm": [
+        null,
+        7.003616213516285
+      ]
+    },
+    {
+      "lon": -0.16776,
+      "lat": 51.52766,
+      "residents": 17030,
+      "change": "outside",
+      "chosenKm": [
+        6.398573370950205,
+        5.971573628778989
+      ],
+      "nearestKm": [
+        null,
+        6.238670814935112
+      ]
+    },
+    {
+      "lon": -0.15434,
+      "lat": 51.52766,
+      "residents": 2726,
+      "change": "outside",
+      "chosenKm": [
+        5.941721075680101,
+        6.633917353126895
+      ],
+      "nearestKm": [
+        null,
+        5.9652767888616625
+      ]
+    },
+    {
+      "lon": -0.14092,
+      "lat": 51.52766,
+      "residents": 15812,
+      "change": "same",
+      "chosenKm": [
+        4.315959573667008,
+        5.996788265311549
+      ],
+      "nearestKm": [
+        null,
+        4.709763727610516
+      ]
+    },
+    {
+      "lon": -0.1275,
+      "lat": 51.52766,
+      "residents": 17198,
+      "change": "same",
+      "chosenKm": [
+        3.205528659596817,
+        6.414898827663353
+      ],
+      "nearestKm": [
+        null,
+        4.358769968613215
+      ]
+    },
+    {
+      "lon": -0.11408,
+      "lat": 51.52766,
+      "residents": 17577,
+      "change": "same",
+      "chosenKm": [
+        2.380317302256903,
+        7.063407566380436
+      ],
+      "nearestKm": [
+        null,
+        4.332141437773296
+      ]
+    },
+    {
+      "lon": -0.10066,
+      "lat": 51.52766,
+      "residents": 19244,
+      "change": "same",
+      "chosenKm": [
+        1.235109153915481,
+        7.7241354612178865
+      ],
+      "nearestKm": [
+        null,
+        4.553209815450671
+      ]
+    },
+    {
+      "lon": -0.08724,
+      "lat": 51.52766,
+      "residents": 19933,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": -0.07381,
+      "lat": 51.52766,
+      "residents": 18649,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": -0.06039,
+      "lat": 51.52766,
+      "residents": 19874,
+      "change": "gained",
+      "chosenKm": [
+        2.520167540687955,
+        10.238754451104358
+      ],
+      "nearestKm": [
+        null,
+        6.691546945323056
+      ]
+    },
+    {
+      "lon": -0.04697,
+      "lat": 51.52766,
+      "residents": 20960,
+      "change": "gained",
+      "chosenKm": [
+        3.5232196589306857,
+        11.241806569347093
+      ],
+      "nearestKm": [
+        null,
+        7.557820665374761
+      ]
+    },
+    {
+      "lon": -0.03355,
+      "lat": 51.52766,
+      "residents": 17143,
+      "change": "outside",
+      "chosenKm": [
+        5.308807760000791,
+        12.06752179018387
+      ],
+      "nearestKm": [
+        null,
+        8.210262579525638
+      ]
+    },
+    {
+      "lon": -0.20805,
+      "lat": 51.53733,
+      "residents": 9436,
+      "change": "outside",
+      "chosenKm": [
+        9.965636483906147,
+        7.5784288803456
+      ],
+      "nearestKm": [
+        null,
+        9.559688242680119
+      ]
+    },
+    {
+      "lon": -0.19463,
+      "lat": 51.53733,
+      "residents": 20652,
+      "change": "outside",
+      "chosenKm": [
+        9.0568454300395,
+        7.514606620759976
+      ],
+      "nearestKm": [
+        null,
+        8.650897188813468
+      ]
+    },
+    {
+      "lon": -0.18121,
+      "lat": 51.53733,
+      "residents": 15987,
+      "change": "outside",
+      "chosenKm": [
+        8.141766117808627,
+        7.152178184899125
+      ],
+      "nearestKm": [
+        null,
+        7.981863561793533
+      ]
+    },
+    {
+      "lon": -0.16778,
+      "lat": 51.53733,
+      "residents": 9260,
+      "change": "outside",
+      "chosenKm": [
+        6.832467528655154,
+        6.9691115614348185
+      ],
+      "nearestKm": [
+        null,
+        7.0941445864103185
+      ]
+    },
+    {
+      "lon": -0.15436,
+      "lat": 51.53733,
+      "residents": 6387,
+      "change": "outside",
+      "chosenKm": [
+        5.7350002052187445,
+        7.1229618124185965
+      ],
+      "nearestKm": [
+        null,
+        6.454321248153364
+      ]
+    },
+    {
+      "lon": -0.14094,
+      "lat": 51.53733,
+      "residents": 15633,
+      "change": "gained",
+      "chosenKm": [
+        4.992055796196833,
+        7.7082640450017825
+      ],
+      "nearestKm": [
+        null,
+        5.989035025688358
+      ]
+    },
+    {
+      "lon": -0.12752,
+      "lat": 51.53733,
+      "residents": 7160,
+      "change": "gained",
+      "chosenKm": [
+        3.495435813849537,
+        8.11172554416818
+      ],
+      "nearestKm": [
+        null,
+        6.055596685118041
+      ]
+    },
+    {
+      "lon": -0.11409,
+      "lat": 51.53733,
+      "residents": 17761,
+      "change": "gained",
+      "chosenKm": [
+        2.5763082336142964,
+        7.99285537788803
+      ],
+      "nearestKm": [
+        null,
+        5.538904025123766
+      ]
+    },
+    {
+      "lon": -0.10067,
+      "lat": 51.53733,
+      "residents": 17595,
+      "change": "gained",
+      "chosenKm": [
+        2.2484904184782333,
+        8.351165775998567
+      ],
+      "nearestKm": [
+        null,
+        5.558886407904108
+      ]
+    },
+    {
+      "lon": -0.08725,
+      "lat": 51.53733,
+      "residents": 17997,
+      "change": "gained",
+      "chosenKm": [
+        1.5350672899416746,
+        9.647097216122772
+      ],
+      "nearestKm": [
+        null,
+        6.382913869895062
+      ]
+    },
+    {
+      "lon": -0.07382,
+      "lat": 51.53733,
+      "residents": 18029,
+      "change": "gained",
+      "chosenKm": [
+        2.3050314754048067,
+        10.178097579329425
+      ],
+      "nearestKm": [
+        null,
+        6.913914233101725
+      ]
+    },
+    {
+      "lon": -0.0604,
+      "lat": 51.53733,
+      "residents": 15981,
+      "change": "gained",
+      "chosenKm": [
+        3.527671820027754,
+        11.400737923952377
+      ],
+      "nearestKm": [
+        null,
+        8.136554577724677
+      ]
+    },
+    {
+      "lon": -0.04698,
+      "lat": 51.53733,
+      "residents": 13388,
+      "change": "gained",
+      "chosenKm": [
+        3.7896253569975054,
+        11.662691460922128
+      ],
+      "nearestKm": [
+        null,
+        8.398508114694435
+      ]
+    },
+    {
+      "lon": -0.19465,
+      "lat": 51.54699,
+      "residents": 17732,
+      "change": "outside",
+      "chosenKm": [
+        9.306314823101205,
+        8.935608278286933
+      ],
+      "nearestKm": [
+        null,
+        9.810789162015718
+      ]
+    },
+    {
+      "lon": -0.18123,
+      "lat": 51.54699,
+      "residents": 14151,
+      "change": "outside",
+      "chosenKm": [
+        8.111318801416012,
+        8.490760115355023
+      ],
+      "nearestKm": [
+        null,
+        8.615793140330524
+      ]
+    },
+    {
+      "lon": -0.16781,
+      "lat": 51.54699,
+      "residents": 17430,
+      "change": "outside",
+      "chosenKm": [
+        7.7362518214639815,
+        8.787716151843966
+      ],
+      "nearestKm": [
+        null,
+        8.886815695012162
+      ]
+    },
+    {
+      "lon": -0.15438,
+      "lat": 51.54699,
+      "residents": 19925,
+      "change": "outside",
+      "chosenKm": [
+        6.239910219817905,
+        9.10970311267951
+      ],
+      "nearestKm": [
+        null,
+        7.390474093366082
+      ]
+    },
+    {
+      "lon": -0.14096,
+      "lat": 51.54699,
+      "residents": 16726,
+      "change": "outside",
+      "chosenKm": [
+        5.38443013963313,
+        8.336139317010357
+      ],
+      "nearestKm": [
+        null,
+        6.616910297696933
+      ]
+    },
+    {
+      "lon": -0.12753,
+      "lat": 51.54699,
+      "residents": 15781,
+      "change": "gained",
+      "chosenKm": [
+        4.3050211510268355,
+        8.92131088134547
+      ],
+      "nearestKm": [
+        null,
+        6.865182022295347
+      ]
+    },
+    {
+      "lon": -0.11411,
+      "lat": 51.54699,
+      "residents": 18305,
+      "change": "gained",
+      "chosenKm": [
+        3.6571696409474055,
+        9.27849923344595
+      ],
+      "nearestKm": [
+        null,
+        6.655297730924137
+      ]
+    },
+    {
+      "lon": -0.10068,
+      "lat": 51.54699,
+      "residents": 12523,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": -0.08726,
+      "lat": 51.54699,
+      "residents": 19866,
+      "change": "gained",
+      "chosenKm": [
+        2.894674053901692,
+        9.804668848971422
+      ],
+      "nearestKm": [
+        null,
+        7.012389480876957
+      ]
+    },
+    {
+      "lon": -0.07383,
+      "lat": 51.54699,
+      "residents": 17954,
+      "change": "gained",
+      "chosenKm": [
+        3.336822022450411,
+        10.79397970082165
+      ],
+      "nearestKm": [
+        null,
+        7.945704780147331
+      ]
+    },
+    {
+      "lon": -0.06041,
+      "lat": 51.54699,
+      "residents": 18149,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": -0.04699,
+      "lat": 51.54699,
+      "residents": 19739,
+      "change": "gained",
+      "chosenKm": [
+        4.812270150281681,
+        12.685336254206309
+      ],
+      "nearestKm": [
+        null,
+        9.421152907978609
+      ]
+    },
+    {
+      "lon": -0.18125,
+      "lat": 51.55666,
+      "residents": 9318,
+      "change": "outside",
+      "chosenKm": [
+        9.290519931628912,
+        9.76744600488627
+      ],
+      "nearestKm": [
+        null,
+        9.892479029861772
+      ]
+    },
+    {
+      "lon": -0.16783,
+      "lat": 51.55666,
+      "residents": 9266,
+      "change": "outside",
+      "chosenKm": [
+        7.815810347860754,
+        9.936547424159565
+      ],
+      "nearestKm": [
+        null,
+        8.966374221408932
+      ]
+    },
+    {
+      "lon": -0.1544,
+      "lat": 51.55666,
+      "residents": 8742,
+      "change": "outside",
+      "chosenKm": [
+        6.952825684565225,
+        10.192946248119767
+      ],
+      "nearestKm": [
+        null,
+        8.47371722880635
+      ]
+    },
+    {
+      "lon": -0.14098,
+      "lat": 51.55666,
+      "residents": 16112,
+      "change": "outside",
+      "chosenKm": [
+        5.896123280739047,
+        9.460935751953324
+      ],
+      "nearestKm": [
+        null,
+        7.741706732639896
+      ]
+    },
+    {
+      "lon": -0.12755,
+      "lat": 51.55666,
+      "residents": 15822,
+      "change": "outside",
+      "chosenKm": [
+        5.327079242623549,
+        10.236953763124335
+      ],
+      "nearestKm": [
+        null,
+        8.517724743810907
+      ]
+    },
+    {
+      "lon": -0.11412,
+      "lat": 51.55666,
+      "residents": 15330,
+      "change": "gained",
+      "chosenKm": [
+        4.559484364540914,
+        10.1429210893377
+      ],
+      "nearestKm": [
+        null,
+        8.06610301308733
+      ]
+    },
+    {
+      "lon": -0.1007,
+      "lat": 51.55666,
+      "residents": 17825,
+      "change": "gained",
+      "chosenKm": [
+        4.264975377278956,
+        10.817421332195824
+      ],
+      "nearestKm": [
+        null,
+        8.025141964101355
+      ]
+    },
+    {
+      "lon": -0.08727,
+      "lat": 51.55666,
+      "residents": 17517,
+      "change": "gained",
+      "chosenKm": [
+        4.137141926298068,
+        11.282318541602061
+      ],
+      "nearestKm": [
+        null,
+        8.490039173507595
+      ]
+    },
+    {
+      "lon": -0.07384,
+      "lat": 51.55666,
+      "residents": 21340,
+      "change": "gained",
+      "chosenKm": [
+        4.321999393629369,
+        11.779157072000611
+      ],
+      "nearestKm": [
+        null,
+        8.930882151326287
+      ]
+    },
+    {
+      "lon": -0.15442,
+      "lat": 51.56633,
+      "residents": 3089,
+      "change": "outside",
+      "chosenKm": [
+        7.4835979418679175,
+        10.723718505422456
+      ],
+      "nearestKm": [
+        null,
+        9.004489486109042
+      ]
+    },
+    {
+      "lon": -0.14099,
+      "lat": 51.56633,
+      "residents": 10667,
+      "change": "outside",
+      "chosenKm": [
+        6.731372690981044,
+        10.516683586154981
+      ],
+      "nearestKm": [
+        null,
+        8.797454566841559
+      ]
+    },
+    {
+      "lon": -0.12757,
+      "lat": 51.56633,
+      "residents": 19156,
+      "change": "outside",
+      "chosenKm": [
+        5.870905379680661,
+        11.120670203063705
+      ],
+      "nearestKm": [
+        null,
+        9.377524028227073
+      ]
+    },
+    {
+      "lon": -0.11414,
+      "lat": 51.56633,
+      "residents": 20676,
+      "change": "outside",
+      "chosenKm": [
+        5.66289516487379,
+        11.4173653181511
+      ],
+      "nearestKm": [
+        null,
+        9.169513813420213
+      ]
+    },
+    {
+      "lon": -0.10071,
+      "lat": 51.56633,
+      "residents": 12639,
+      "change": "outside",
+      "chosenKm": [
+        5.557866722589655,
+        11.588108712120183
+      ],
+      "nearestKm": [
+        null,
+        9.318033309412046
+      ]
+    },
+    {
+      "lon": -0.08728,
+      "lat": 51.56633,
+      "residents": 11069,
+      "change": "outside",
+      "chosenKm": [
+        5.272466334798924,
+        12.326096623144029
+      ],
+      "nearestKm": [
+        null,
+        9.53381725504956
+      ]
+    }
+  ],
+  "recording": "Recorded London comparison. This audit export uses the same archived source responses as coverage.mp4. It does not update with the live app."
+}

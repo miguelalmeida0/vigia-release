@@ -1,0 +1,470 @@
+{
+  "version": "ghcnd-tmin-1991-2020-v1",
+  "first": "2021-01-01",
+  "last": "2025-12-31",
+  "inputs": {
+    "PO000008535": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/PO000008535.dly",
+      "sha256": "ab9b60e0c5ae81aa7470c442efd97fc4e1fe5470421fe7571af74730ff92a214",
+      "through": "2026-12-07",
+      "bytes": 1134540,
+      "seconds": 0.0655
+    },
+    "PO000008546": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/PO000008546.dly",
+      "sha256": "71fc44c1613f3eea96fd08d576fc8bdc8e285a571e8c1f9694d90e260f079b98",
+      "through": "2026-12-07",
+      "bytes": 731970,
+      "seconds": 0.0375
+    },
+    "POM00008570": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/POM00008570.dly",
+      "sha256": "7a636108e950a45e5fcdc2382f02250b4a373ff291321496e4a40442f6cc64a8",
+      "through": "2026-12-07",
+      "bytes": 343980,
+      "seconds": 0.0223
+    },
+    "SP000003195": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/SP000003195.dly",
+      "sha256": "8c0700b42b201ddc9eeb19f10b584ed2fab195b1684b8b46bae0864db5fff3ce",
+      "through": "2026-12-13",
+      "bytes": 1047600,
+      "seconds": 0.0458
+    },
+    "SP000004452": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/SP000004452.dly",
+      "sha256": "954d4559eabdae54733e6a02b238b5bd0ae559af7f66814df02c61a9cf74bb56",
+      "through": "2026-10-31",
+      "bytes": 875340,
+      "seconds": 0.0464
+    },
+    "SP000006155": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/SP000006155.dly",
+      "sha256": "78777ec940d698c92ec45a9c86237d6140c13ea5aa5cb52d98b1bdcc24612801",
+      "through": "2026-10-31",
+      "bytes": 990090,
+      "seconds": 0.0524
+    },
+    "SP000008027": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/SP000008027.dly",
+      "sha256": "a7a47b3382b2a140762658ee2cde63e2b4787a3c5e00251a296988957da8df6a",
+      "through": "2026-10-31",
+      "bytes": 1174500,
+      "seconds": 0.0598
+    },
+    "SP000008181": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/SP000008181.dly",
+      "sha256": "c889e9e11c64bf1d99fec2901a6b027e84bf5d07cf1a6213f30ac991fc98956d",
+      "through": "2026-10-31",
+      "bytes": 1045170,
+      "seconds": 0.077
+    },
+    "SP000008202": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/SP000008202.dly",
+      "sha256": "a946b804c83ab3a7a6c58de938f4a8d56f05c6cc40664b6ca3370d7d86bad46b",
+      "through": "2026-10-31",
+      "bytes": 970380,
+      "seconds": 0.0831
+    },
+    "SP000008410": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/SP000008410.dly",
+      "sha256": "494624fafcbf26ff7c06c08fc1c458f3d1991598ec5f46597205b5b39f96b473",
+      "through": "2026-10-31",
+      "bytes": 824040,
+      "seconds": 0.059
+    },
+    "SP000008416": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/SP000008416.dly",
+      "sha256": "7b63d4b5f59158a231fbddf1c3ce0f24d634653b80437c36bb5b04e0d9ce6f9a",
+      "through": "2026-12-13",
+      "bytes": 901530,
+      "seconds": 0.0733
+    },
+    "SP000009434": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/SP000009434.dly",
+      "sha256": "d7f6f1b6360b5f8dfa05e6e8eb33748ecfe07d2cc1561b2cbf0ffac691fb5625",
+      "through": "2026-10-31",
+      "bytes": 765450,
+      "seconds": 0.0495
+    },
+    "SPE00120278": {
+      "url": "https://www.ncei.noaa.gov/pub/data/ghcn/daily/all/SPE00120278.dly",
+      "sha256": "3f8fbf0378aaf6a974cc87cbba4407f74ac7f3ba4b990043c3a4d7c1f1df1d30",
+      "through": "2026-10-31",
+      "bytes": 855090,
+      "seconds": 0.0698
+    }
+  },
+  "results": {
+    "POcommon": {
+      "eligible": 251,
+      "positives": 25,
+      "legacy_fp": 28,
+      "fixed20_fp": 5,
+      "one_tp": 11,
+      "legacy_tp": 13,
+      "one_fp": 5,
+      "fixed20_tp": 6,
+      "three_fp": 1
+    },
+    "POwarm": {
+      "eligible": 403,
+      "positives": 47,
+      "fixed20_fp": 19,
+      "one_tp": 24,
+      "one_fp": 12,
+      "fixed20_tp": 18,
+      "three_fp": 4,
+      "three_tp": 4
+    },
+    "POcold": {
+      "eligible": 403,
+      "positives": 23,
+      "one_fp": 17,
+      "one_tp": 7,
+      "three_tp": 2,
+      "three_fp": 3
+    },
+    "SPcommon": {
+      "eligible": 15873,
+      "positives": 2862,
+      "one_tp": 1587,
+      "legacy_tp": 2066,
+      "three_tp": 600,
+      "one_fp": 1265,
+      "three_fp": 339,
+      "legacy_fp": 2799,
+      "fixed20_fp": 1294,
+      "fixed20_tp": 905
+    },
+    "SPwarm": {
+      "eligible": 16164,
+      "positives": 2894,
+      "one_tp": 1604,
+      "three_tp": 607,
+      "one_fp": 1282,
+      "three_fp": 345,
+      "fixed20_fp": 1294,
+      "fixed20_tp": 905
+    },
+    "MadridOtherStationSameDaywarm": {
+      "eligible": 1682,
+      "positives": 285,
+      "one_tp": 203,
+      "three_tp": 98,
+      "one_fp": 124,
+      "three_fp": 39,
+      "fixed20_tp": 120,
+      "fixed20_fp": 128
+    },
+    "SPcold": {
+      "eligible": 16164,
+      "positives": 865,
+      "one_tp": 402,
+      "one_fp": 464,
+      "three_tp": 119,
+      "three_fp": 87
+    },
+    "MadridOtherStationSameDaycold": {
+      "eligible": 1682,
+      "positives": 80,
+      "one_fp": 32,
+      "one_tp": 41,
+      "three_fp": 1,
+      "three_tp": 17
+    }
+  },
+  "widest": "2026-06-23",
+  "barajas": [
+    [
+      21.7,
+      11.2,
+      15.5,
+      19.2,
+      450,
+      30,
+      3
+    ],
+    [
+      22.4,
+      11.5,
+      15.7,
+      19.3,
+      450,
+      30,
+      4
+    ],
+    [
+      20.1,
+      11.8,
+      15.8,
+      19.4,
+      449,
+      30,
+      5
+    ]
+  ],
+  "runs": {
+    "PO000008535": [
+      [
+        20.8,
+        15.0,
+        17.1,
+        20.6,
+        446,
+        30,
+        1
+      ],
+      [
+        21.7,
+        15.0,
+        17.2,
+        20.6,
+        446,
+        30,
+        2
+      ],
+      [
+        20.6,
+        15.2,
+        17.2,
+        20.5,
+        445,
+        30,
+        3
+      ]
+    ],
+    "POM00008570": [
+      [
+        23.6,
+        11.6,
+        15.3,
+        20.8,
+        324,
+        24,
+        1
+      ],
+      [
+        22.1,
+        11.5,
+        15.5,
+        20.9,
+        329,
+        24,
+        2
+      ],
+      [
+        24.1,
+        11.6,
+        15.6,
+        21.0,
+        327,
+        24,
+        3
+      ]
+    ],
+    "SP000003195": [
+      [
+        24.0,
+        13.2,
+        17.8,
+        21.5,
+        450,
+        30,
+        5
+      ],
+      [
+        24.8,
+        13.3,
+        18.0,
+        21.6,
+        450,
+        30,
+        6
+      ],
+      [
+        24.1,
+        13.4,
+        18.2,
+        21.6,
+        450,
+        30,
+        7
+      ]
+    ],
+    "SP000004452": [
+      [
+        20.9,
+        13.2,
+        16.0,
+        20.2,
+        450,
+        30,
+        1
+      ],
+      [
+        24.1,
+        13.3,
+        16.2,
+        20.2,
+        450,
+        30,
+        2
+      ],
+      [
+        21.8,
+        13.4,
+        16.2,
+        20.2,
+        450,
+        30,
+        3
+      ]
+    ],
+    "SP000006155": [
+      [
+        22.2,
+        16.6,
+        19.2,
+        22.0,
+        449,
+        30,
+        2
+      ],
+      [
+        23.2,
+        16.6,
+        19.4,
+        22.0,
+        449,
+        30,
+        3
+      ],
+      [
+        22.4,
+        16.8,
+        19.4,
+        22.0,
+        450,
+        30,
+        4
+      ]
+    ],
+    "SP000008027": [
+      [
+        19.4,
+        11.8,
+        14.6,
+        17.2,
+        450,
+        30,
+        8
+      ],
+      [
+        27.2,
+        12.0,
+        14.7,
+        17.2,
+        450,
+        30,
+        9
+      ],
+      [
+        25.9,
+        12.0,
+        14.8,
+        17.4,
+        450,
+        30,
+        10
+      ]
+    ],
+    "SP000008181": [
+      [
+        23.8,
+        15.1,
+        18.9,
+        21.8,
+        448,
+        30,
+        1
+      ],
+      [
+        23.1,
+        15.2,
+        19.0,
+        21.9,
+        448,
+        30,
+        2
+      ],
+      [
+        23.1,
+        15.4,
+        19.1,
+        22.0,
+        448,
+        30,
+        3
+      ]
+    ],
+    "SP000008202": [
+      [
+        18.6,
+        8.1,
+        11.6,
+        15.2,
+        450,
+        30,
+        2
+      ],
+      [
+        18.8,
+        8.2,
+        11.8,
+        15.2,
+        450,
+        30,
+        3
+      ],
+      [
+        17.6,
+        8.2,
+        12.0,
+        15.2,
+        450,
+        30,
+        4
+      ]
+    ],
+    "SP000009434": [
+      [
+        21.6,
+        13.5,
+        17.2,
+        20.6,
+        450,
+        30,
+        7
+      ],
+      [
+        22.0,
+        13.5,
+        17.4,
+        20.6,
+        450,
+        30,
+        8
+      ],
+      [
+        23.8,
+        13.5,
+        17.5,
+        20.7,
+        450,
+        30,
+        9
+      ]
+    ]
+  }
+}

@@ -1,0 +1,2705 @@
+{
+  "generated": "2026-12-17T17:21:45.354Z",
+  "area": "Kyiv · Ukraine",
+  "origin": [
+    30.5238,
+    50.45466
+  ],
+  "mode": "served",
+  "roadLimitKm": 5,
+  "excludedIds": [],
+  "roadSnapshot": "2026-12-17T17:18:18Z",
+  "careSources": "OSM hospital tile · partial area",
+  "careDate": "2026-12-17T17:18:18Z",
+  "population": "GHSL 2025",
+  "emergencyTagOnly": false,
+  "checkpointSimulation": null,
+  "pairs": 1128,
+  "matched": 1136134,
+  "unmatched": 20404,
+  "missingCells": 0,
+  "fixedSite": null,
+  "assumptions": "7 km study radius. Road sample only. Connectors up to 500 m for population and 300 m for sites. No service, intake or clearance verified.",
+  "chosen": {
+    "ids": [
+      21,
+      32
+    ],
+    "served": 597881,
+    "backup": 35344,
+    "lost": 128635,
+    "mean": 3.3435292651152673
+  },
+  "nearest": {
+    "ids": [
+      0,
+      1
+    ],
+    "served": 426515,
+    "backup": 73146,
+    "lost": 0,
+    "mean": 3.4129330725537543
+  },
+  "tradeoffs": [
+    {
+      "ids": [
+        21,
+        32
+      ],
+      "served": 597881,
+      "backup": 35344,
+      "lost": 128635,
+      "mean": 3.3435292651152673
+    },
+    {
+      "ids": [
+        15,
+        22
+      ],
+      "served": 596813,
+      "backup": 53286,
+      "lost": 94238,
+      "mean": 3.3091412529000763
+    },
+    {
+      "ids": [
+        13,
+        22
+      ],
+      "served": 591687,
+      "backup": 99854,
+      "lost": 82719,
+      "mean": 3.3869890636855824
+    },
+    {
+      "ids": [
+        11,
+        15
+      ],
+      "served": 589045,
+      "backup": 90992,
+      "lost": 43684,
+      "mean": 3.4907430889489772
+    },
+    {
+      "ids": [
+        2,
+        13
+      ],
+      "served": 570706,
+      "backup": 81376,
+      "lost": 20117,
+      "mean": 3.5025861958148843
+    },
+    {
+      "ids": [
+        2,
+        9
+      ],
+      "served": 477076,
+      "backup": 158136,
+      "lost": 0,
+      "mean": 3.01783448790142
+    }
+  ],
+  "alternatives": [
+    {
+      "ids": [
+        21,
+        32
+      ],
+      "served": 597881,
+      "backup": 35344,
+      "lost": 128635,
+      "mean": 3.3435292651152673
+    },
+    {
+      "ids": [
+        15,
+        22
+      ],
+      "served": 596813,
+      "backup": 53286,
+      "lost": 94238,
+      "mean": 3.3091412529000763
+    },
+    {
+      "ids": [
+        15,
+        21
+      ],
+      "served": 591952,
+      "backup": 120032,
+      "lost": 115669,
+      "mean": 3.2456412349272084
+    },
+    {
+      "ids": [
+        13,
+        22
+      ],
+      "served": 591687,
+      "backup": 99854,
+      "lost": 82719,
+      "mean": 3.3869890636855824
+    },
+    {
+      "ids": [
+        11,
+        15
+      ],
+      "served": 589045,
+      "backup": 90992,
+      "lost": 43684,
+      "mean": 3.4907430889489772
+    },
+    {
+      "ids": [
+        15,
+        19
+      ],
+      "served": 588455,
+      "backup": 90992,
+      "lost": 77815,
+      "mean": 3.33870744926738
+    },
+    {
+      "ids": [
+        17,
+        22
+      ],
+      "served": 586476,
+      "backup": 89099,
+      "lost": 94238,
+      "mean": 3.481483347446079
+    },
+    {
+      "ids": [
+        15,
+        20
+      ],
+      "served": 586248,
+      "backup": 32597,
+      "lost": 97932,
+      "mean": 3.3842821933812655
+    },
+    {
+      "ids": [
+        13,
+        19
+      ],
+      "served": 583329,
+      "backup": 137560,
+      "lost": 66296,
+      "mean": 3.422482558307959
+    },
+    {
+      "ids": [
+        17,
+        21
+      ],
+      "served": 581615,
+      "backup": 155845,
+      "lost": 115669,
+      "mean": 3.4337201170451452
+    }
+  ],
+  "sites": [
+    {
+      "index": 0,
+      "id": "way/864495837",
+      "original": "Київський міський клінічний ендокринологічний центр",
+      "english": "Kyiv City Clinical Endocrinology Centre",
+      "coordinates": [
+        30.5106503,
+        50.4527032
+      ],
+      "offsetKm": 0.15399583969295333,
+      "tag": "unknown"
+    },
+    {
+      "index": 1,
+      "id": "relation/12017908",
+      "original": "Клінічна лікарня №15 Подільського району",
+      "english": "Clinical Hospital No. 15 Podilskoho District",
+      "coordinates": [
+        30.5216047,
+        50.4650716
+      ],
+      "offsetKm": 0.2249995346095011,
+      "tag": "unknown"
+    },
+    {
+      "index": 2,
+      "id": "way/742323496",
+      "original": "Центр інноваційних медичних технологій",
+      "english": "Innovative Medical Technologies Center",
+      "coordinates": [
+        30.5064643,
+        50.4603646
+      ],
+      "offsetKm": 0.24653073106081297,
+      "tag": "unknown"
+    },
+    {
+      "index": 3,
+      "id": "relation/5169612",
+      "original": "Центральний госпіталь СБУ",
+      "english": "Tsentralnyi Hospital SBU",
+      "coordinates": [
+        30.5360336,
+        50.4434584
+      ],
+      "offsetKm": 0.1433708838160099,
+      "tag": "unknown"
+    },
+    {
+      "index": 4,
+      "id": "way/594950526",
+      "original": "Київська міська клінічна лікарня №18",
+      "english": "Kiev City Clinical Hospital 18",
+      "coordinates": [
+        30.5100721,
+        50.4434084
+      ],
+      "offsetKm": 0.051006449721146645,
+      "tag": "unknown"
+    },
+    {
+      "index": 5,
+      "id": "relation/5147905",
+      "original": "Інститут травматології та ортопедії",
+      "english": "Institute of traumatology and orthopedy",
+      "coordinates": [
+        30.5005687,
+        50.4510427
+      ],
+      "offsetKm": 0.1033416302261806,
+      "tag": "unknown"
+    },
+    {
+      "index": 6,
+      "id": "way/684799980",
+      "original": "Дитяча клінічна лікарня № 6",
+      "english": "Children Clinical Hospital 6",
+      "coordinates": [
+        30.5143286,
+        50.4401788
+      ],
+      "offsetKm": 0.04259263801159257,
+      "tag": "unknown"
+    },
+    {
+      "index": 7,
+      "id": "relation/5147956",
+      "original": "Інститут урології",
+      "english": "Urology Institute",
+      "coordinates": [
+        30.4991675,
+        50.4535672
+      ],
+      "offsetKm": 0.18791619617075872,
+      "tag": "unknown"
+    },
+    {
+      "index": 8,
+      "id": "relation/4066837",
+      "original": "Свято-Михайлівська клінічна лікарня",
+      "english": "Saint Michael Clinical Hospital",
+      "coordinates": [
+        30.5290904,
+        50.438984
+      ],
+      "offsetKm": 0.1585379137912135,
+      "tag": "unknown"
+    },
+    {
+      "index": 9,
+      "id": "way/715548454",
+      "original": "Київська клінічна лікарня на залізничному транспорті №1",
+      "english": "Kyiv Clinical Hospital for Railway Workers No. 1",
+      "coordinates": [
+        30.5015401,
+        50.4469763
+      ],
+      "offsetKm": 0.10864437650817788,
+      "tag": "unknown"
+    },
+    {
+      "index": 10,
+      "id": "way/346966643",
+      "original": "Центр ендокринної хірургії",
+      "english": "Centre Endocrine Surgery",
+      "coordinates": [
+        30.5402523,
+        50.4379763
+      ],
+      "offsetKm": 0.1183994212374194,
+      "tag": "unknown"
+    },
+    {
+      "index": 11,
+      "id": "node/852766062",
+      "original": "Невідкладна допомога «Добробут»",
+      "english": "Dobrobut Urgent Care",
+      "coordinates": [
+        30.4923873,
+        50.4601679
+      ],
+      "offsetKm": 0.25432277670098713,
+      "tag": "yes"
+    },
+    {
+      "index": 12,
+      "id": "way/222566814",
+      "original": "Головний військовий клінічний госпіталь",
+      "english": "Main Military Clinical Hospital",
+      "coordinates": [
+        30.5308828,
+        50.4310167
+      ],
+      "offsetKm": 0.20358628359336683,
+      "tag": "unknown"
+    },
+    {
+      "index": 13,
+      "id": "node/5336883122",
+      "original": "Центр спортивної травматології",
+      "english": "Sport Traumatology Center",
+      "coordinates": [
+        30.5190822,
+        50.4305715
+      ],
+      "offsetKm": 0.2137205024851406,
+      "tag": "unknown"
+    },
+    {
+      "index": 14,
+      "id": "way/438649004",
+      "original": "Київський міський пологовий будинок №1",
+      "english": "Kyiv City Maternity Hospital 1",
+      "coordinates": [
+        30.5390029,
+        50.4294608
+      ],
+      "offsetKm": 0.10912114514098491,
+      "tag": "unknown"
+    },
+    {
+      "index": 15,
+      "id": "way/283707334",
+      "original": "Київська міська клінічна лікарня № 17",
+      "english": "Kyiv City Clinical Hospital 17",
+      "coordinates": [
+        30.5278714,
+        50.4274995
+      ],
+      "offsetKm": 0.0969862555715901,
+      "tag": "unknown"
+    },
+    {
+      "index": 16,
+      "id": "node/3190952939",
+      "original": "Травматологічний пункт",
+      "english": "Trauma Unit",
+      "coordinates": [
+        30.481414,
+        50.4503921
+      ],
+      "offsetKm": 0.11298153625964222,
+      "tag": "unknown"
+    },
+    {
+      "index": 17,
+      "id": "way/771131039",
+      "original": "Перинатальний центр м.Києва",
+      "english": "Perinatal Centre m.Kyiv",
+      "coordinates": [
+        30.5205343,
+        50.4270982
+      ],
+      "offsetKm": 0.25632724176236527,
+      "tag": "unknown"
+    },
+    {
+      "index": 18,
+      "id": "node/3190952937",
+      "original": "Медико-генетичний центр",
+      "english": "Medical Genetics Centre",
+      "coordinates": [
+        30.4788545,
+        50.4512316
+      ],
+      "offsetKm": 0.2210821982068142,
+      "tag": "unknown"
+    },
+    {
+      "index": 19,
+      "id": "relation/6949880",
+      "original": "Центральний госпіталь МВС України",
+      "english": "Central Hospital of the Ministry of Internal Affairs of Ukraine",
+      "coordinates": [
+        30.4786887,
+        50.4596617
+      ],
+      "offsetKm": 0.2321913468858145,
+      "tag": "unknown"
+    },
+    {
+      "index": 20,
+      "id": "relation/6879329",
+      "original": "Інститут нейрохірургії ім. А.П. Ромоданова",
+      "english": "Institute of Neurosurgery",
+      "coordinates": [
+        30.4793191,
+        50.4672686
+      ],
+      "offsetKm": 0.2820549910300726,
+      "tag": "unknown"
+    },
+    {
+      "index": 21,
+      "id": "relation/4001948",
+      "original": "Київська клінічна лікарня на залізничному транспорті №2",
+      "english": "Kyiv Clinical Hospital of Railroad Transport 2",
+      "coordinates": [
+        30.4802721,
+        50.4398756
+      ],
+      "offsetKm": 0.09857720442537717,
+      "tag": "unknown"
+    },
+    {
+      "index": 22,
+      "id": "way/816244375",
+      "original": "Дитяча клінічна лікарня №8",
+      "english": "Children’s Clinical Hospital No. 8",
+      "coordinates": [
+        30.4756738,
+        50.4661442
+      ],
+      "offsetKm": 0.034176110903910685,
+      "tag": "unknown"
+    },
+    {
+      "index": 23,
+      "id": "relation/6879330",
+      "original": "Територіальне медичне об'єднання МВС України по місту Києву",
+      "english": "Terytorialne medychne ob'yednannia MVS Ukraine po mistu Kyievu",
+      "coordinates": [
+        30.4772588,
+        50.4695549
+      ],
+      "offsetKm": 0.28094593201946483,
+      "tag": "unknown"
+    },
+    {
+      "index": 24,
+      "id": "way/739994039",
+      "original": "Науково-практичний центр профілактичної та клінічної медицини",
+      "english": "Research and Practice Centre profilaktychnoi ta klinichnoi medytsyny",
+      "coordinates": [
+        30.5510382,
+        50.4229229
+      ],
+      "offsetKm": 0.1297514390522333,
+      "tag": "unknown"
+    },
+    {
+      "index": 25,
+      "id": "way/746499709",
+      "original": "Клінічна лікарня нафтопереробної промисловості України",
+      "english": "Ukraine Oil Industry Hospital",
+      "coordinates": [
+        30.4997861,
+        50.4199239
+      ],
+      "offsetKm": 0.27735738716842756,
+      "tag": "unknown"
+    },
+    {
+      "index": 26,
+      "id": "node/13731192001",
+      "original": "Оксфорд Медікал",
+      "english": "Oxford Medical",
+      "coordinates": [
+        30.475073,
+        50.432462
+      ],
+      "offsetKm": 0.026100109532050136,
+      "tag": "unknown"
+    },
+    {
+      "index": 27,
+      "id": "way/725966127",
+      "original": "Національний Інститут серцево-судинної хірургії ім. М. М. Амосова",
+      "english": "National Institute of Cardiovascular Surgery",
+      "coordinates": [
+        30.4977442,
+        50.4195614
+      ],
+      "offsetKm": 0.21419430824451643,
+      "tag": "unknown"
+    },
+    {
+      "index": 28,
+      "id": "relation/2195889",
+      "original": "Київська міська клінічна лікарня № 4",
+      "english": "Kyiv City Clinical Hospital 4",
+      "coordinates": [
+        30.482794,
+        50.4252116
+      ],
+      "offsetKm": 0.2668116936875255,
+      "tag": "unknown"
+    },
+    {
+      "index": 29,
+      "id": "node/13985059228",
+      "original": "СІ ЕМ СІ МЕД",
+      "english": "SI EM SI MED",
+      "coordinates": [
+        30.476595,
+        50.4273629
+      ],
+      "offsetKm": 0.03731306442952785,
+      "tag": "unknown"
+    },
+    {
+      "index": 30,
+      "id": "relation/4268400",
+      "original": "Інститут отоларингології",
+      "english": "Institute otolarynholohii",
+      "coordinates": [
+        30.4592836,
+        50.4556779
+      ],
+      "offsetKm": 0.09504206541709122,
+      "tag": "unknown"
+    },
+    {
+      "index": 31,
+      "id": "relation/5328413",
+      "original": "Київська міська клінічна лікарня №14",
+      "english": "Kyiv City Clinical Hospital No. 14",
+      "coordinates": [
+        30.4584184,
+        50.4571114
+      ],
+      "offsetKm": 0.13941840040628523,
+      "tag": "unknown"
+    },
+    {
+      "index": 32,
+      "id": "way/281596930",
+      "original": "Київська міська клінічна лікарня №12",
+      "english": "Kyiv City Clinical Hospital 12",
+      "coordinates": [
+        30.5423653,
+        50.4144844
+      ],
+      "offsetKm": 0.17107681568191715,
+      "tag": "yes"
+    },
+    {
+      "index": 33,
+      "id": "node/11292740067",
+      "original": "Оберіг",
+      "english": "Oberih",
+      "coordinates": [
+        30.4582577,
+        50.4585159
+      ],
+      "offsetKm": 0.16574676689494675,
+      "tag": "unknown"
+    },
+    {
+      "index": 34,
+      "id": "way/428745226",
+      "original": "Київська міська дитяча клінічна інфекційна лікарня",
+      "english": "Kyiv City Clinical Children Infections Hospital",
+      "coordinates": [
+        30.4571082,
+        50.4622725
+      ],
+      "offsetKm": 0.08780691291702944,
+      "tag": "unknown"
+    },
+    {
+      "index": 35,
+      "id": "way/897947967",
+      "original": "Київська міська психіатрична лікарня № 1 імені І. П. Павлова",
+      "english": "Kyiv City Psychiatric Hospital No. 1 named after I. P. Pavlova",
+      "coordinates": [
+        30.4695398,
+        50.4821552
+      ],
+      "offsetKm": 0.14954955711621318,
+      "tag": "unknown"
+    },
+    {
+      "index": 36,
+      "id": "node/14124531801",
+      "original": "Лікую",
+      "english": "Likuiu",
+      "coordinates": [
+        30.4638941,
+        50.4291422
+      ],
+      "offsetKm": 0.14787372765654513,
+      "tag": "unknown"
+    },
+    {
+      "index": 37,
+      "id": "relation/3966732",
+      "original": "Дитяча клінічна лікарня № 9",
+      "english": "Children Clinical Hospital 9",
+      "coordinates": [
+        30.4694378,
+        50.4856378
+      ],
+      "offsetKm": 0.07586394296821714,
+      "tag": "unknown"
+    },
+    {
+      "index": 38,
+      "id": "way/1101705518",
+      "original": "Поліклініка №3",
+      "english": "Polyclinic No. 3",
+      "coordinates": [
+        30.4579481,
+        50.4334797
+      ],
+      "offsetKm": 0.24302788842759923,
+      "tag": "unknown"
+    },
+    {
+      "index": 39,
+      "id": "way/32952747",
+      "original": "Комунальне некомерційне підприємство «Міський заклад з надання психіатрічної допомоги»",
+      "english": "Komunalne nekomertsiine pidpryiemstvo City zaklad z Provision psykhiatrichnoi dopomohy",
+      "coordinates": [
+        30.4484096,
+        50.4511398
+      ],
+      "offsetKm": 0.2601945909039647,
+      "tag": "unknown"
+    },
+    {
+      "index": 40,
+      "id": "way/732950652",
+      "original": "Медичний центр МедБуд",
+      "english": "Medical Center MedBud",
+      "coordinates": [
+        30.4664069,
+        50.4233307
+      ],
+      "offsetKm": 0.06637538853348363,
+      "tag": "unknown"
+    },
+    {
+      "index": 41,
+      "id": "way/499727944",
+      "original": "Пологовий будинок №5",
+      "english": "Maternity Hospital No. 5",
+      "coordinates": [
+        30.4614207,
+        50.4238802
+      ],
+      "offsetKm": 0.07411381282086506,
+      "tag": "yes"
+    },
+    {
+      "index": 42,
+      "id": "relation/13765203",
+      "original": "Інститут кардіології імені академіка М.Д. Стражеска",
+      "english": "Strazhesko Cardiology Institution",
+      "coordinates": [
+        30.4604742,
+        50.420361
+      ],
+      "offsetKm": 0.22325346724764178,
+      "tag": "unknown"
+    },
+    {
+      "index": 43,
+      "id": "way/363631703",
+      "original": "Лікувально-діагностичний центр \"Добробут\"",
+      "english": "Treatment and Diagnostic Centre Dobrobut",
+      "coordinates": [
+        30.4557532,
+        50.4239354
+      ],
+      "offsetKm": 0.13669668701541296,
+      "tag": "unknown"
+    },
+    {
+      "index": 44,
+      "id": "way/744600877",
+      "original": "Київська міська дитяча клінічна лікарня №2",
+      "english": "Kyiv City Children Clinical Hospital 2",
+      "coordinates": [
+        30.6031073,
+        50.4743515
+      ],
+      "offsetKm": 0.28449645990715133,
+      "tag": "unknown"
+    },
+    {
+      "index": 45,
+      "id": "way/732753764",
+      "original": "Дитяча клінічна лікарня № 3 Солом'янського району м. Києва",
+      "english": "Children Clinical Hospital 3 of Solomyansky District",
+      "coordinates": [
+        30.4502014,
+        50.4264071
+      ],
+      "offsetKm": 0.10255464662252055,
+      "tag": "unknown"
+    },
+    {
+      "index": 46,
+      "id": "way/541896409",
+      "original": "Пологовий будинок №4",
+      "english": "Maternity Hospital No. 4",
+      "coordinates": [
+        30.5104502,
+        50.5088758
+      ],
+      "offsetKm": 0.1910660784388776,
+      "tag": "unknown"
+    },
+    {
+      "index": 47,
+      "id": "way/95857056",
+      "original": "Київська міська клінічна лікарня №10",
+      "english": "Kyiv City Clinical Hospital 10",
+      "coordinates": [
+        30.5137618,
+        50.3992465
+      ],
+      "offsetKm": 0.0881451228934352,
+      "tag": "unknown"
+    }
+  ],
+  "cells": [
+    {
+      "lon": 30.52076,
+      "lat": 50.39238,
+      "residents": 5497,
+      "change": "gained",
+      "chosenKm": [
+        9.62814700175273,
+        4.929569407367347
+      ],
+      "nearestKm": [
+        9.545528119405372,
+        12.526058210190389
+      ]
+    },
+    {
+      "lon": 30.53397,
+      "lat": 50.39238,
+      "residents": 4490,
+      "change": "gained",
+      "chosenKm": [
+        8.893131354610821,
+        4.328282295567919
+      ],
+      "nearestKm": [
+        9.137525594672445,
+        11.92477109839096
+      ]
+    },
+    {
+      "lon": 30.485,
+      "lat": 50.40195,
+      "residents": 5021,
+      "change": "outside",
+      "chosenKm": [
+        5.812441645412958,
+        5.770271310483453
+      ],
+      "nearestKm": [
+        8.70473779288541,
+        10.909365397267146
+      ]
+    },
+    {
+      "lon": 30.49822,
+      "lat": 50.40195,
+      "residents": 9782,
+      "change": "outside",
+      "chosenKm": [
+        7.4367164058770685,
+        5.089280290464616
+      ],
+      "nearestKm": [
+        10.042158737843273,
+        12.533640157731254
+      ]
+    },
+    {
+      "lon": 30.51143,
+      "lat": 50.40195,
+      "residents": 10489,
+      "change": "gained",
+      "chosenKm": [
+        7.080653004686439,
+        3.862797678791762
+      ],
+      "nearestKm": [
+        8.81567612617042,
+        11.459286481614795
+      ]
+    },
+    {
+      "lon": 30.52465,
+      "lat": 50.40195,
+      "residents": 10813,
+      "change": "gained",
+      "chosenKm": [
+        7.837285984044203,
+        3.2724369250013017
+      ],
+      "nearestKm": [
+        8.081680224105828,
+        10.868925727824342
+      ]
+    },
+    {
+      "lon": 30.53787,
+      "lat": 50.40195,
+      "residents": 6417,
+      "change": "gained",
+      "chosenKm": [
+        9.505224141280356,
+        3.5054189596085608
+      ],
+      "nearestKm": [
+        9.688466596152933,
+        11.959962990307579
+      ]
+    },
+    {
+      "lon": 30.55109,
+      "lat": 50.40195,
+      "residents": 3311,
+      "change": "gained",
+      "chosenKm": [
+        8.993120311145912,
+        4.643559435617197
+      ],
+      "nearestKm": [
+        8.671265007915562,
+        12.073219036979886
+      ]
+    },
+    {
+      "lon": 30.5643,
+      "lat": 50.40195,
+      "residents": 7093,
+      "change": "outside",
+      "chosenKm": [
+        13.219789202140225,
+        7.39261615736733
+      ],
+      "nearestKm": [
+        11.601317076983504,
+        12.403907007237914
+      ]
+    },
+    {
+      "lon": 30.57752,
+      "lat": 50.40195,
+      "residents": 8316,
+      "change": "outside",
+      "chosenKm": [
+        14.201679237286498,
+        8.374506192513605
+      ],
+      "nearestKm": [
+        12.583207112129777,
+        13.385797042384187
+      ]
+    },
+    {
+      "lon": 30.46245,
+      "lat": 50.41153,
+      "residents": 5385,
+      "change": "gained",
+      "chosenKm": [
+        4.455712369739652,
+        9.870523204439959
+      ],
+      "nearestKm": [
+        7.562641963158218,
+        9.552636121593839
+      ]
+    },
+    {
+      "lon": 30.47567,
+      "lat": 50.41153,
+      "residents": 4135,
+      "change": "outside",
+      "chosenKm": [
+        6.291111452114131,
+        6.248941117184626
+      ],
+      "nearestKm": [
+        9.183407599586584,
+        11.388035203968322
+      ]
+    },
+    {
+      "lon": 30.48889,
+      "lat": 50.41153,
+      "residents": 5114,
+      "change": "gained",
+      "chosenKm": [
+        4.527931688896697,
+        7.33807498697146
+      ],
+      "nearestKm": [
+        7.420227836369147,
+        9.624855440750885
+      ]
+    },
+    {
+      "lon": 30.50211,
+      "lat": 50.41153,
+      "residents": 3891,
+      "change": "outside",
+      "chosenKm": [
+        5.297960060275835,
+        5.404388550598619
+      ],
+      "nearestKm": [
+        7.1483428255415316,
+        10.394883812130024
+      ]
+    },
+    {
+      "lon": 30.51533,
+      "lat": 50.41153,
+      "residents": 10036,
+      "change": "gained",
+      "chosenKm": [
+        6.338104924522032,
+        4.448606398868604
+      ],
+      "nearestKm": [
+        6.192560673811516,
+        9.59451470287584
+      ]
+    },
+    {
+      "lon": 30.52855,
+      "lat": 50.41153,
+      "residents": 10508,
+      "change": "gained",
+      "chosenKm": [
+        9.276768026050526,
+        1.50135989920683
+      ],
+      "nearestKm": [
+        7.982128156183519,
+        10.253624550338166
+      ]
+    },
+    {
+      "lon": 30.54177,
+      "lat": 50.41153,
+      "residents": 14279,
+      "change": "gained",
+      "chosenKm": [
+        8.917466473131588,
+        1.1420583462878926
+      ],
+      "nearestKm": [
+        7.622826603264581,
+        9.894322997419229
+      ]
+    },
+    {
+      "lon": 30.55498,
+      "lat": 50.41153,
+      "residents": 7893,
+      "change": "gained",
+      "chosenKm": [
+        8.845609531990787,
+        1.8698257813432244
+      ],
+      "nearestKm": [
+        7.550969662123779,
+        9.822466056278424
+      ]
+    },
+    {
+      "lon": 30.5682,
+      "lat": 50.41153,
+      "residents": 3071,
+      "change": "gained",
+      "chosenKm": [
+        10.74893952799983,
+        3.681975423235643
+      ],
+      "nearestKm": [
+        9.454299658132824,
+        11.725796052287468
+      ]
+    },
+    {
+      "lon": 30.58142,
+      "lat": 50.41153,
+      "residents": 3051,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": 30.59464,
+      "lat": 50.41153,
+      "residents": 2104,
+      "change": "outside",
+      "chosenKm": [
+        13.788791224077427,
+        7.961618179304548
+      ],
+      "nearestKm": [
+        12.277429187311276,
+        13.080019117565685
+      ]
+    },
+    {
+      "lon": 30.45312,
+      "lat": 50.42111,
+      "residents": 10567,
+      "change": "gained",
+      "chosenKm": [
+        4.328249206526155,
+        9.74306004122646
+      ],
+      "nearestKm": [
+        7.43517879994472,
+        9.42517295838034
+      ]
+    },
+    {
+      "lon": 30.46634,
+      "lat": 50.42111,
+      "residents": 12456,
+      "change": "gained",
+      "chosenKm": [
+        2.9263076111548183,
+        7.237641179965699
+      ],
+      "nearestKm": [
+        5.818603758627274,
+        8.02323136300901
+      ]
+    },
+    {
+      "lon": 30.47956,
+      "lat": 50.42111,
+      "residents": 11383,
+      "change": "gained",
+      "chosenKm": [
+        3.1448458723144395,
+        6.744262960123827
+      ],
+      "nearestKm": [
+        6.0371420197868915,
+        8.241769624168626
+      ]
+    },
+    {
+      "lon": 30.49278,
+      "lat": 50.42111,
+      "residents": 4839,
+      "change": "gained",
+      "chosenKm": [
+        3.573383797508318,
+        6.010639098786468
+      ],
+      "nearestKm": [
+        5.664468968749058,
+        8.670307549362503
+      ]
+    },
+    {
+      "lon": 30.506,
+      "lat": 50.42111,
+      "residents": 4251,
+      "change": "gained",
+      "chosenKm": [
+        5.60589242516287,
+        4.4385115442756184
+      ],
+      "nearestKm": [
+        5.284037121932523,
+        8.685991150996843
+      ]
+    },
+    {
+      "lon": 30.51922,
+      "lat": 50.42111,
+      "residents": 19395,
+      "change": "gained",
+      "chosenKm": [
+        6.280067452178763,
+        3.465636709043295
+      ],
+      "nearestKm": [
+        5.958212148948415,
+        8.60182250439279
+      ]
+    },
+    {
+      "lon": 30.53244,
+      "lat": 50.42111,
+      "residents": 24095,
+      "change": "gained",
+      "chosenKm": [
+        8.254654765125057,
+        2.586259596986312
+      ],
+      "nearestKm": [
+        6.973792631555461,
+        9.245289025710113
+      ]
+    },
+    {
+      "lon": 30.54566,
+      "lat": 50.42111,
+      "residents": 14092,
+      "change": "gained",
+      "chosenKm": [
+        7.640174522021788,
+        1.2171153140460298
+      ],
+      "nearestKm": [
+        6.34553465215478,
+        8.617031046309423
+      ]
+    },
+    {
+      "lon": 30.55889,
+      "lat": 50.42111,
+      "residents": 3704,
+      "change": "gained",
+      "chosenKm": [
+        10.396143717928894,
+        4.56897067315601
+      ],
+      "nearestKm": [
+        8.892844726575056,
+        9.695434656829464
+      ]
+    },
+    {
+      "lon": 30.57211,
+      "lat": 50.42111,
+      "residents": 615,
+      "change": "gained",
+      "chosenKm": [
+        9.931178833761395,
+        4.104005788988506
+      ],
+      "nearestKm": [
+        8.312706708604676,
+        9.115296638859085
+      ]
+    },
+    {
+      "lon": 30.59855,
+      "lat": 50.42111,
+      "residents": 7294,
+      "change": "outside",
+      "chosenKm": [
+        12.506087492777397,
+        6.678914448004516
+      ],
+      "nearestKm": [
+        10.994725456011246,
+        11.797315386265655
+      ]
+    },
+    {
+      "lon": 30.44379,
+      "lat": 50.43069,
+      "residents": 9481,
+      "change": "gained",
+      "chosenKm": [
+        3.716146024182762,
+        9.497465985459163
+      ],
+      "nearestKm": [
+        6.823075617601326,
+        8.813069776036947
+      ]
+    },
+    {
+      "lon": 30.45701,
+      "lat": 50.43069,
+      "residents": 12750,
+      "change": "gained",
+      "chosenKm": [
+        3.51572748974725,
+        10.18772968903204
+      ],
+      "nearestKm": [
+        6.622657083165817,
+        8.612651241601439
+      ]
+    },
+    {
+      "lon": 30.47023,
+      "lat": 50.43069,
+      "residents": 10755,
+      "change": "same",
+      "chosenKm": [
+        1.4670277585796505,
+        8.392570175001019
+      ],
+      "nearestKm": [
+        4.5739573519982155,
+        6.563951510433841
+      ]
+    },
+    {
+      "lon": 30.48346,
+      "lat": 50.43069,
+      "residents": 11519,
+      "change": "same",
+      "chosenKm": [
+        2.7075101776186994,
+        7.870035881870948
+      ],
+      "nearestKm": [
+        4.350057009040346,
+        7.185807366834965
+      ]
+    },
+    {
+      "lon": 30.49668,
+      "lat": 50.43069,
+      "residents": 8047,
+      "change": "gained",
+      "chosenKm": [
+        4.153766297275382,
+        8.076183616726386
+      ],
+      "nearestKm": [
+        7.046062444747833,
+        9.25069004912957
+      ]
+    },
+    {
+      "lon": 30.5099,
+      "lat": 50.43069,
+      "residents": 14655,
+      "change": "same",
+      "chosenKm": [
+        3.96216790753931,
+        4.858505790948031
+      ],
+      "nearestKm": [
+        3.6403126043089613,
+        7.2863490937414594
+      ]
+    },
+    {
+      "lon": 30.52312,
+      "lat": 50.43069,
+      "residents": 11129,
+      "change": "same",
+      "chosenKm": [
+        4.754270088951641,
+        5.227273699873688
+      ],
+      "nearestKm": [
+        4.432414785721292,
+        6.829291495896686
+      ]
+    },
+    {
+      "lon": 30.53634,
+      "lat": 50.43069,
+      "residents": 17319,
+      "change": "same",
+      "chosenKm": [
+        6.099460047535799,
+        2.606582672492804
+      ],
+      "nearestKm": [
+        4.804820177668791,
+        7.076316571823432
+      ]
+    },
+    {
+      "lon": 30.54957,
+      "lat": 50.43069,
+      "residents": 11450,
+      "change": "gained",
+      "chosenKm": [
+        7.360659270897683,
+        3.122378709747927
+      ],
+      "nearestKm": [
+        6.066019401030675,
+        8.33751579518532
+      ]
+    },
+    {
+      "lon": 30.56279,
+      "lat": 50.43069,
+      "residents": 3331,
+      "change": "gained",
+      "chosenKm": [
+        8.37597043897852,
+        3.332673817811413
+      ],
+      "nearestKm": [
+        7.081330569111518,
+        8.506098577077129
+      ]
+    },
+    {
+      "lon": 30.58923,
+      "lat": 50.43069,
+      "residents": 2642,
+      "change": "outside",
+      "chosenKm": [
+        11.876694813120114,
+        6.0495217683472315
+      ],
+      "nearestKm": [
+        10.365332776353963,
+        11.167922706608373
+      ]
+    },
+    {
+      "lon": 30.60245,
+      "lat": 50.43069,
+      "residents": 12959,
+      "change": "outside",
+      "chosenKm": [
+        12.397988634327959,
+        6.570815589555073
+      ],
+      "nearestKm": [
+        10.886626597561808,
+        11.689216527816217
+      ]
+    },
+    {
+      "lon": 30.43446,
+      "lat": 50.44028,
+      "residents": 11306,
+      "change": "gained",
+      "chosenKm": [
+        4.568286793106094,
+        11.211777974327278
+      ],
+      "nearestKm": [
+        6.9672055173443,
+        8.957199675779925
+      ]
+    },
+    {
+      "lon": 30.44768,
+      "lat": 50.44028,
+      "residents": 10230,
+      "change": "gained",
+      "chosenKm": [
+        4.733968335289247,
+        10.960827419767558
+      ],
+      "nearestKm": [
+        6.683131544534146,
+        8.673125702969774
+      ]
+    },
+    {
+      "lon": 30.4609,
+      "lat": 50.44028,
+      "residents": 6881,
+      "change": "same",
+      "chosenKm": [
+        1.8540156007484423,
+        9.523129560406872
+      ],
+      "nearestKm": [
+        4.96094519416701,
+        6.9509393526026315
+      ]
+    },
+    {
+      "lon": 30.47413,
+      "lat": 50.44028,
+      "residents": 11824,
+      "change": "same",
+      "chosenKm": [
+        0.8733743898533752,
+        8.542488349511803
+      ],
+      "nearestKm": [
+        3.980303983271942,
+        5.970298141707564
+      ]
+    },
+    {
+      "lon": 30.48735,
+      "lat": 50.44028,
+      "residents": 13194,
+      "change": "same",
+      "chosenKm": [
+        1.2861663233208507,
+        7.466752284074407
+      ],
+      "nearestKm": [
+        3.733241897582764,
+        5.723236056018389
+      ]
+    },
+    {
+      "lon": 30.50057,
+      "lat": 50.44028,
+      "residents": 14981,
+      "change": "same",
+      "chosenKm": [
+        2.6071178624121916,
+        5.805241432012441
+      ],
+      "nearestKm": [
+        2.285262559181843,
+        5.9312990486143455
+      ]
+    },
+    {
+      "lon": 30.5138,
+      "lat": 50.44028,
+      "residents": 20689,
+      "change": "same",
+      "chosenKm": [
+        3.556339140821868,
+        4.678119621673701
+      ],
+      "nearestKm": [
+        3.0444265173705674,
+        6.009713488672128
+      ]
+    },
+    {
+      "lon": 30.52702,
+      "lat": 50.44028,
+      "residents": 19344,
+      "change": "same",
+      "chosenKm": [
+        5.071049082791894,
+        4.167640625350188
+      ],
+      "nearestKm": [
+        3.7764092129248863,
+        6.047905607079527
+      ]
+    },
+    {
+      "lon": 30.54025,
+      "lat": 50.44028,
+      "residents": 15869,
+      "change": "same",
+      "chosenKm": [
+        6.168856564570398,
+        4.2066425307687405
+      ],
+      "nearestKm": [
+        4.874216694703393,
+        7.145713088858032
+      ]
+    },
+    {
+      "lon": 30.55347,
+      "lat": 50.44028,
+      "residents": 5263,
+      "change": "gained",
+      "chosenKm": [
+        7.815362242389684,
+        4.6435213174094345
+      ],
+      "nearestKm": [
+        5.3039291753155196,
+        6.680638270445347
+      ]
+    },
+    {
+      "lon": 30.56669,
+      "lat": 50.44028,
+      "residents": 193,
+      "change": "outside",
+      "chosenKm": [
+        10.94879956839552,
+        7.906870375599107
+      ],
+      "nearestKm": [
+        9.645607673720713,
+        6.960805119316006
+      ]
+    },
+    {
+      "lon": 30.59314,
+      "lat": 50.44028,
+      "residents": 5133,
+      "change": "outside",
+      "chosenKm": [
+        11.9157843656325,
+        6.088611320859615
+      ],
+      "nearestKm": [
+        10.40442232886635,
+        11.20701225912076
+      ]
+    },
+    {
+      "lon": 30.60636,
+      "lat": 50.44028,
+      "residents": 11782,
+      "change": "outside",
+      "chosenKm": [
+        12.521951372308497,
+        6.694778327535611
+      ],
+      "nearestKm": [
+        11.010589335542345,
+        11.692585827643244
+      ]
+    },
+    {
+      "lon": 30.61959,
+      "lat": 50.44028,
+      "residents": 14075,
+      "change": "outside",
+      "chosenKm": [
+        14.01522604729038,
+        8.188053002517483
+      ],
+      "nearestKm": [
+        12.503864010524229,
+        13.270443438489922
+      ]
+    },
+    {
+      "lon": 30.43835,
+      "lat": 50.44986,
+      "residents": 14817,
+      "change": "gained",
+      "chosenKm": [
+        4.61178774490543,
+        10.807360313429276
+      ],
+      "nearestKm": [
+        6.0944122450517435,
+        7.87071861420882
+      ]
+    },
+    {
+      "lon": 30.45157,
+      "lat": 50.44986,
+      "residents": 13236,
+      "change": "same",
+      "chosenKm": [
+        3.8649345824242713,
+        9.671384965900051
+      ],
+      "nearestKm": [
+        4.958436897522529,
+        7.149503707976834
+      ]
+    },
+    {
+      "lon": 30.4648,
+      "lat": 50.44986,
+      "residents": 8860,
+      "change": "same",
+      "chosenKm": [
+        2.64146053852326,
+        8.447910921999044
+      ],
+      "nearestKm": [
+        3.734962853621518,
+        5.926029664075823
+      ]
+    },
+    {
+      "lon": 30.47802,
+      "lat": 50.44986,
+      "residents": 10626,
+      "change": "gained",
+      "chosenKm": [
+        4.364998438570358,
+        10.42185809980592
+      ],
+      "nearestKm": [
+        5.091133480107794,
+        6.010080179581995
+      ]
+    },
+    {
+      "lon": 30.49125,
+      "lat": 50.44986,
+      "residents": 17616,
+      "change": "same",
+      "chosenKm": [
+        2.547862288737197,
+        6.654502281111785
+      ],
+      "nearestKm": [
+        1.815345419381473,
+        5.183430564095139
+      ]
+    },
+    {
+      "lon": 30.50447,
+      "lat": 50.44986,
+      "residents": 22619,
+      "change": "same",
+      "chosenKm": [
+        3.3166137666873774,
+        6.502492100952665
+      ],
+      "nearestKm": [
+        0.6735652937118136,
+        5.95218204204532
+      ]
+    },
+    {
+      "lon": 30.5177,
+      "lat": 50.44986,
+      "residents": 24740,
+      "change": "same",
+      "chosenKm": [
+        4.5632541372326125,
+        5.453840659114446
+      ],
+      "nearestKm": [
+        2.826234233758813,
+        5.208403601672127
+      ]
+    },
+    {
+      "lon": 30.53092,
+      "lat": 50.44986,
+      "residents": 12966,
+      "change": "lost",
+      "chosenKm": [
+        5.843170025140657,
+        5.971014096066647
+      ],
+      "nearestKm": [
+        2.992004216972953,
+        4.368713312102783
+      ]
+    },
+    {
+      "lon": 30.54415,
+      "lat": 50.44986,
+      "residents": 1305,
+      "change": "outside",
+      "chosenKm": [
+        11.12223722831638,
+        6.530354777748449
+      ],
+      "nearestKm": [
+        8.271071420148683,
+        8.958972162298165
+      ]
+    },
+    {
+      "lon": 30.5706,
+      "lat": 50.44986,
+      "residents": 328,
+      "change": "outside",
+      "chosenKm": [
+        11.96063706267246,
+        7.370733956383162
+      ],
+      "nearestKm": [
+        9.109471254504763,
+        8.262164450297687
+      ]
+    },
+    {
+      "lon": 30.58383,
+      "lat": 50.44986,
+      "residents": 2996,
+      "change": "outside",
+      "chosenKm": [
+        12.225400973717795,
+        7.635497867428498
+      ],
+      "nearestKm": [
+        9.374235165550099,
+        8.526928361343023
+      ]
+    },
+    {
+      "lon": 30.59705,
+      "lat": 50.44986,
+      "residents": 10157,
+      "change": "outside",
+      "chosenKm": [
+        13.170831410258494,
+        7.343658365485602
+      ],
+      "nearestKm": [
+        10.858258951708764,
+        10.010952147501689
+      ]
+    },
+    {
+      "lon": 30.61028,
+      "lat": 50.44986,
+      "residents": 12933,
+      "change": "outside",
+      "chosenKm": [
+        15.068839287158445,
+        9.241666242385548
+      ],
+      "nearestKm": [
+        12.238438073638314,
+        11.391131269431238
+      ]
+    },
+    {
+      "lon": 30.42901,
+      "lat": 50.45944,
+      "residents": 9928,
+      "change": "outside",
+      "chosenKm": [
+        6.413086084196587,
+        12.219536467672366
+      ],
+      "nearestKm": [
+        6.683499610558523,
+        7.384926894878698
+      ]
+    },
+    {
+      "lon": 30.44224,
+      "lat": 50.45944,
+      "residents": 14417,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": 30.45547,
+      "lat": 50.45944,
+      "residents": 9954,
+      "change": "lost",
+      "chosenKm": [
+        5.09212625851794,
+        10.735014618790323
+      ],
+      "nearestKm": [
+        4.9060878115494715,
+        5.607515095869645
+      ]
+    },
+    {
+      "lon": 30.46869,
+      "lat": 50.45944,
+      "residents": 12051,
+      "change": "same",
+      "chosenKm": [
+        4.11500069993849,
+        9.757889060210873
+      ],
+      "nearestKm": [
+        3.9289622529700203,
+        4.630389537290195
+      ]
+    },
+    {
+      "lon": 30.48192,
+      "lat": 50.45944,
+      "residents": 16145,
+      "change": "same",
+      "chosenKm": [
+        3.0879212368813724,
+        8.63057702783334
+      ],
+      "nearestKm": [
+        2.801650220592483,
+        3.503077504912658
+      ]
+    },
+    {
+      "lon": 30.49515,
+      "lat": 50.45944,
+      "residents": 15403,
+      "change": "lost",
+      "chosenKm": [
+        6.859005477677232,
+        9.371706456623638
+      ],
+      "nearestKm": [
+        6.392696577529942,
+        2.4584278107344453
+      ]
+    },
+    {
+      "lon": 30.50837,
+      "lat": 50.45944,
+      "residents": 11886,
+      "change": "lost",
+      "chosenKm": [
+        6.115478457144541,
+        8.628179436090942
+      ],
+      "nearestKm": [
+        5.649169556997252,
+        1.714900790201755
+      ]
+    },
+    {
+      "lon": 30.5216,
+      "lat": 50.45944,
+      "residents": 13426,
+      "change": "lost",
+      "chosenKm": [
+        6.607701348588153,
+        6.735545419514143
+      ],
+      "nearestKm": [
+        3.756535540420452,
+        3.4933260871060994
+      ]
+    },
+    {
+      "lon": 30.53483,
+      "lat": 50.45944,
+      "residents": 203,
+      "change": "lost",
+      "chosenKm": [
+        8.004236173761939,
+        10.398290790569593
+      ],
+      "nearestKm": [
+        7.4192809114759,
+        4.016241724682427
+      ]
+    },
+    {
+      "lon": 30.58774,
+      "lat": 50.45944,
+      "residents": 9135,
+      "change": "outside",
+      "chosenKm": [
+        14.0361214891325,
+        8.858168969483675
+      ],
+      "nearestKm": [
+        11.184955680964803,
+        10.052996296119627
+      ]
+    },
+    {
+      "lon": 30.60096,
+      "lat": 50.45944,
+      "residents": 7635,
+      "change": "outside",
+      "chosenKm": [
+        14.575104043137687,
+        9.7348748491318
+      ],
+      "nearestKm": [
+        11.72393823496999,
+        10.876631430762915
+      ]
+    },
+    {
+      "lon": 30.61419,
+      "lat": 50.45944,
+      "residents": 10774,
+      "change": "outside",
+      "chosenKm": [
+        14.692006639313831,
+        9.851777445307944
+      ],
+      "nearestKm": [
+        11.840840831146135,
+        10.99353402693906
+      ]
+    },
+    {
+      "lon": 30.44613,
+      "lat": 50.46902,
+      "residents": 8131,
+      "change": "outside",
+      "chosenKm": [
+        6.271362401833345,
+        11.914250762105727
+      ],
+      "nearestKm": [
+        6.085323954864876,
+        6.78675123918505
+      ]
+    },
+    {
+      "lon": 30.45936,
+      "lat": 50.46902,
+      "residents": 9061,
+      "change": "lost",
+      "chosenKm": [
+        5.080952803865294,
+        10.623608594817265
+      ],
+      "nearestKm": [
+        4.794681787576405,
+        5.49610907189658
+      ]
+    },
+    {
+      "lon": 30.47259,
+      "lat": 50.46902,
+      "residents": 14454,
+      "change": "same",
+      "chosenKm": [
+        4.081468733221334,
+        9.624124524173304
+      ],
+      "nearestKm": [
+        3.7951977169324453,
+        4.496625001252619
+      ]
+    },
+    {
+      "lon": 30.49905,
+      "lat": 50.46902,
+      "residents": 6987,
+      "change": "lost",
+      "chosenKm": [
+        6.063879214927947,
+        8.989163411737616
+      ],
+      "nearestKm": [
+        5.777608198639059,
+        2.0758847658484334
+      ]
+    },
+    {
+      "lon": 30.51228,
+      "lat": 50.46902,
+      "residents": 20615,
+      "change": "lost",
+      "chosenKm": [
+        7.990221924708702,
+        10.424263514879103
+      ],
+      "nearestKm": [
+        7.4452536357854155,
+        4.002227475629189
+      ]
+    },
+    {
+      "lon": 30.52551,
+      "lat": 50.46902,
+      "residents": 7381,
+      "change": "lost",
+      "chosenKm": [
+        6.079680765362212,
+        8.473735382169867
+      ],
+      "nearestKm": [
+        5.4947255030761735,
+        2.0916863162827006
+      ]
+    },
+    {
+      "lon": 30.53874,
+      "lat": 50.46902,
+      "residents": 1509,
+      "change": "outside",
+      "chosenKm": [
+        13.894046875476752,
+        14.472157580488885
+      ],
+      "nearestKm": [
+        12.227250037467334,
+        9.906052426397242
+      ]
+    },
+    {
+      "lon": 30.55196,
+      "lat": 50.46902,
+      "residents": 199,
+      "change": "outside",
+      "chosenKm": [
+        13.164916192845856,
+        13.74302689785799
+      ],
+      "nearestKm": [
+        11.498119354836438,
+        9.176921743766346
+      ]
+    },
+    {
+      "lon": 30.57842,
+      "lat": 50.46902,
+      "residents": 2511,
+      "change": "outside",
+      "chosenKm": [
+        12.414994054555528,
+        10.661944803573814
+      ],
+      "nearestKm": [
+        10.74819721654611,
+        8.426999605476011
+      ]
+    },
+    {
+      "lon": 30.59165,
+      "lat": 50.46902,
+      "residents": 3211,
+      "change": "outside",
+      "chosenKm": [
+        16.677164034775345,
+        11.836934840769455
+      ],
+      "nearestKm": [
+        13.825998226607647,
+        12.978691422400571
+      ]
+    },
+    {
+      "lon": 30.60488,
+      "lat": 50.46902,
+      "residents": 4613,
+      "change": "outside",
+      "chosenKm": [
+        16.553746589024463,
+        11.713517395018576
+      ],
+      "nearestKm": [
+        13.702580780856767,
+        12.855273976649691
+      ]
+    },
+    {
+      "lon": 30.61811,
+      "lat": 50.46902,
+      "residents": 10335,
+      "change": "outside",
+      "chosenKm": [
+        16.690974734883756,
+        11.227117823422272
+      ],
+      "nearestKm": [
+        13.839808926716064,
+        12.992502122508988
+      ]
+    },
+    {
+      "lon": 30.4368,
+      "lat": 50.47861,
+      "residents": 6493,
+      "change": "outside",
+      "chosenKm": [
+        10.071065052369166,
+        15.613720843321126
+      ],
+      "nearestKm": [
+        9.784794036080275,
+        10.48622132040045
+      ]
+    },
+    {
+      "lon": 30.45003,
+      "lat": 50.47861,
+      "residents": 7855,
+      "change": "outside",
+      "chosenKm": [
+        6.48623950379148,
+        12.028895294743451
+      ],
+      "nearestKm": [
+        6.19996848750259,
+        6.901395771822766
+      ]
+    },
+    {
+      "lon": 30.46326,
+      "lat": 50.47861,
+      "residents": 1503,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": 30.47649,
+      "lat": 50.47861,
+      "residents": 4104,
+      "change": "lost",
+      "chosenKm": [
+        5.237835705102398,
+        10.78049149605437
+      ],
+      "nearestKm": [
+        4.951564688813508,
+        4.634882176406527
+      ]
+    },
+    {
+      "lon": 30.48972,
+      "lat": 50.47861,
+      "residents": 3694,
+      "change": "lost",
+      "chosenKm": [
+        7.07353337621028,
+        9.998817573019963
+      ],
+      "nearestKm": [
+        6.787262359921392,
+        3.08553892713077
+      ]
+    },
+    {
+      "lon": 30.50295,
+      "lat": 50.47861,
+      "residents": 3515,
+      "change": "lost",
+      "chosenKm": [
+        7.114134395806572,
+        10.03941859261625
+      ],
+      "nearestKm": [
+        6.827863379517685,
+        3.1261399467270605
+      ]
+    },
+    {
+      "lon": 30.51618,
+      "lat": 50.47861,
+      "residents": 3658,
+      "change": "lost",
+      "chosenKm": [
+        8.257430346525126,
+        11.182714543334813
+      ],
+      "nearestKm": [
+        7.971159330236238,
+        4.269435897445615
+      ]
+    },
+    {
+      "lon": 30.52941,
+      "lat": 50.47861,
+      "residents": 5592,
+      "change": "lost",
+      "chosenKm": [
+        7.868169938377057,
+        9.180382979461331
+      ],
+      "nearestKm": [
+        6.201373100367641,
+        3.8801754892975473
+      ]
+    },
+    {
+      "lon": 30.54264,
+      "lat": 50.47861,
+      "residents": 190,
+      "change": "lost",
+      "chosenKm": [
+        8.670820631688642,
+        9.983033672772919
+      ],
+      "nearestKm": [
+        7.004023793679226,
+        4.682826182609132
+      ]
+    },
+    {
+      "lon": 30.55587,
+      "lat": 50.47861,
+      "residents": 262,
+      "change": "outside",
+      "chosenKm": [
+        10.203083631903928,
+        11.5152966729882
+      ],
+      "nearestKm": [
+        8.53628679389451,
+        6.215089182824418
+      ]
+    },
+    {
+      "lon": 30.56911,
+      "lat": 50.47861,
+      "residents": 816,
+      "change": "outside",
+      "chosenKm": [
+        10.716343503800383,
+        12.028556544884655
+      ],
+      "nearestKm": [
+        9.049546665790965,
+        6.728349054720874
+      ]
+    },
+    {
+      "lon": 30.58234,
+      "lat": 50.47861,
+      "residents": 2493,
+      "change": "outside",
+      "chosenKm": [
+        15.497751354621924,
+        12.684831822685275
+      ],
+      "nearestKm": [
+        13.830954516612506,
+        11.509756905542416
+      ]
+    },
+    {
+      "lon": 30.59557,
+      "lat": 50.47861,
+      "residents": 11413,
+      "change": "outside",
+      "chosenKm": [
+        15.513675961345344,
+        13.878338309752465
+      ],
+      "nearestKm": [
+        13.846879123335926,
+        11.525681512265836
+      ]
+    },
+    {
+      "lon": 30.6088,
+      "lat": 50.47861,
+      "residents": 3965,
+      "change": "outside",
+      "chosenKm": [
+        16.744864422443484,
+        11.904635228437597
+      ],
+      "nearestKm": [
+        13.893698614275788,
+        13.046391810068712
+      ]
+    },
+    {
+      "lon": 30.4407,
+      "lat": 50.48819,
+      "residents": 4183,
+      "change": "outside",
+      "chosenKm": [
+        7.9915691682221714,
+        13.534224959174132
+      ],
+      "nearestKm": [
+        7.705298151933282,
+        7.248131042327234
+      ]
+    },
+    {
+      "lon": 30.45393,
+      "lat": 50.48819,
+      "residents": 6871,
+      "change": "outside",
+      "chosenKm": [
+        8.244449056824681,
+        13.482422709138811
+      ],
+      "nearestKm": [
+        7.958178040535791,
+        6.569144063249619
+      ]
+    },
+    {
+      "lon": 30.46716,
+      "lat": 50.48819,
+      "residents": 9275,
+      "change": "outside",
+      "chosenKm": [
+        6.707570127592674,
+        11.967508009643902
+      ],
+      "nearestKm": [
+        6.421299111303783,
+        5.054229363754725
+      ]
+    },
+    {
+      "lon": 30.48039,
+      "lat": 50.48819,
+      "residents": 8796,
+      "change": "outside",
+      "chosenKm": [
+        7.360410614247526,
+        12.147351734999111
+      ],
+      "nearestKm": [
+        7.074139597958634,
+        5.234073089109913
+      ]
+    },
+    {
+      "lon": 30.49363,
+      "lat": 50.48819,
+      "residents": 6422,
+      "change": "outside",
+      "chosenKm": [
+        8.60423570023932,
+        12.90943467138392
+      ],
+      "nearestKm": [
+        8.317964683950429,
+        6.477898175101707
+      ]
+    },
+    {
+      "lon": 30.50686,
+      "lat": 50.48819,
+      "residents": 3982,
+      "change": "outside",
+      "chosenKm": [
+        10.613022587081064,
+        11.92523562816534
+      ],
+      "nearestKm": [
+        8.946225749071651,
+        6.625028138001557
+      ]
+    },
+    {
+      "lon": 30.52009,
+      "lat": 50.48819,
+      "residents": 3023,
+      "change": "outside",
+      "chosenKm": [
+        9.618529436655287,
+        10.930742477739564
+      ],
+      "nearestKm": [
+        7.951732598645874,
+        5.63053498757578
+      ]
+    },
+    {
+      "lon": 30.53332,
+      "lat": 50.48819,
+      "residents": 940,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": 30.54655,
+      "lat": 50.48819,
+      "residents": 168,
+      "change": "outside",
+      "chosenKm": [
+        15.449367198632244,
+        16.249200690599345
+      ],
+      "nearestKm": [
+        13.782570360622826,
+        11.461372749552735
+      ]
+    },
+    {
+      "lon": 30.57302,
+      "lat": 50.48819,
+      "residents": 3386,
+      "change": "outside",
+      "chosenKm": [
+        12.412544092293007,
+        13.21237758426011
+      ],
+      "nearestKm": [
+        10.74574725428359,
+        8.4245496432135
+      ]
+    },
+    {
+      "lon": 30.58625,
+      "lat": 50.48819,
+      "residents": 9350,
+      "change": "outside",
+      "chosenKm": [
+        14.333265484053369,
+        13.229514538337
+      ],
+      "nearestKm": [
+        12.66646864604395,
+        10.34527103497386
+      ]
+    },
+    {
+      "lon": 30.59948,
+      "lat": 50.48819,
+      "residents": 12073,
+      "change": "outside",
+      "chosenKm": [
+        16.226031290632697,
+        13.195934158348985
+      ],
+      "nearestKm": [
+        14.55923445262328,
+        12.238036841553189
+      ]
+    },
+    {
+      "lon": 30.45783,
+      "lat": 50.49778,
+      "residents": 8223,
+      "change": "outside",
+      "chosenKm": [
+        8.000855105122135,
+        13.23882875743627
+      ],
+      "nearestKm": [
+        7.714584088833243,
+        6.325550111547072
+      ]
+    },
+    {
+      "lon": 30.47106,
+      "lat": 50.49778,
+      "residents": 5504,
+      "change": "outside",
+      "chosenKm": [
+        8.158513237114105,
+        12.875642338632835
+      ],
+      "nearestKm": [
+        7.872242220825214,
+        5.96236369274364
+      ]
+    },
+    {
+      "lon": 30.4843,
+      "lat": 50.49778,
+      "residents": 4361,
+      "change": "outside",
+      "chosenKm": [
+        9.65738755001775,
+        14.082493631890314
+      ],
+      "nearestKm": [
+        9.37111653372886,
+        7.531050024880138
+      ]
+    },
+    {
+      "lon": 30.49753,
+      "lat": 50.49778,
+      "residents": 4304,
+      "change": "outside",
+      "chosenKm": [
+        9.11569424302782,
+        13.568115433285959
+      ],
+      "nearestKm": [
+        8.82942322673893,
+        6.989356717890209
+      ]
+    },
+    {
+      "lon": 30.51077,
+      "lat": 50.49778,
+      "residents": 9910,
+      "change": "outside",
+      "chosenKm": [
+        10.04843820702397,
+        12.862990211387396
+      ],
+      "nearestKm": [
+        9.762167190735083,
+        7.562782721223615
+      ]
+    },
+    {
+      "lon": 30.524,
+      "lat": 50.49778,
+      "residents": 6793,
+      "change": "outside",
+      "chosenKm": [
+        10.953400259719423,
+        12.281635375115442
+      ],
+      "nearestKm": [
+        9.30262549602175,
+        6.981427884951654
+      ]
+    },
+    {
+      "lon": 30.53723,
+      "lat": 50.49778,
+      "residents": 267,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": 30.55047,
+      "lat": 50.49778,
+      "residents": 418,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    },
+    {
+      "lon": 30.5637,
+      "lat": 50.49778,
+      "residents": 299,
+      "change": "outside",
+      "chosenKm": [
+        17.607409388022322,
+        18.40724287998942
+      ],
+      "nearestKm": [
+        15.94061255001291,
+        13.61941493894282
+      ]
+    },
+    {
+      "lon": 30.57694,
+      "lat": 50.49778,
+      "residents": 8286,
+      "change": "outside",
+      "chosenKm": [
+        13.879464056286084,
+        14.679297548253187
+      ],
+      "nearestKm": [
+        12.212667218276666,
+        9.891469607206576
+      ]
+    },
+    {
+      "lon": 30.59017,
+      "lat": 50.49778,
+      "residents": 11473,
+      "change": "outside",
+      "chosenKm": [
+        15.461258667527567,
+        14.332423844986938
+      ],
+      "nearestKm": [
+        13.794461829518148,
+        11.473264218448058
+      ]
+    },
+    {
+      "lon": 30.47497,
+      "lat": 50.50737,
+      "residents": 4516,
+      "change": "outside",
+      "chosenKm": [
+        10.965787613951994,
+        15.390893695824557
+      ],
+      "nearestKm": [
+        10.679516597663104,
+        8.839450088814381
+      ]
+    },
+    {
+      "lon": 30.48821,
+      "lat": 50.50737,
+      "residents": 8364,
+      "change": "outside",
+      "chosenKm": [
+        11.027218945814418,
+        15.57609644194462
+      ],
+      "nearestKm": [
+        10.740947929525527,
+        8.83106940144396
+      ]
+    },
+    {
+      "lon": 30.50144,
+      "lat": 50.50737,
+      "residents": 12987,
+      "change": "outside",
+      "chosenKm": [
+        11.869608974810061,
+        14.997150086753898
+      ],
+      "nearestKm": [
+        11.583337958521172,
+        9.696942596590114
+      ]
+    },
+    {
+      "lon": 30.51468,
+      "lat": 50.50737,
+      "residents": 7238,
+      "change": "outside",
+      "chosenKm": [
+        11.046899121837562,
+        13.513935330563731
+      ],
+      "nearestKm": [
+        10.53492545147004,
+        8.213727840399944
+      ]
+    },
+    {
+      "lon": 30.51859,
+      "lat": 50.51695,
+      "residents": 5818,
+      "change": "outside",
+      "chosenKm": [
+        null,
+        null
+      ],
+      "nearestKm": [
+        null,
+        null
+      ]
+    }
+  ]
+}

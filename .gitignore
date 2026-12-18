@@ -1,0 +1,14 @@
+.tmp/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.pyc
+.env*
+Vigia.zip
+Vigia.html
+
+engine/data/
+.venv/
+.vigia-rooms.sqlite3*
+*.sqlite*
+*.log

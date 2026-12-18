@@ -1,0 +1,11 @@
+.git
+.env*
+.venv
+.tmp
+**/__pycache__
+*.sqlite*
+.vigia-rooms*
+engine/data
+Vigia.zip
+Vigia.html
+tests/

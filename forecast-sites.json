@@ -1,0 +1,412 @@
+{
+  "AU000006306": {
+    "point": [
+      47.8,
+      13.0,
+      437.0
+    ],
+    "country": "AT",
+    "name": "Salzburg",
+    "airport": "LOWS"
+  },
+  "BKM00014654": {
+    "point": [
+      43.8678,
+      18.4228,
+      630.0
+    ],
+    "country": "BA",
+    "name": "Sarajevo",
+    "airport": "LQSA"
+  },
+  "BE000006447": {
+    "point": [
+      50.8,
+      4.35,
+      104.0
+    ],
+    "country": "BE",
+    "name": "Brussels · Uccle",
+    "airport": "EBBR"
+  },
+  "SZ000008440": {
+    "point": [
+      46.25,
+      6.1331,
+      420.0
+    ],
+    "country": "CH",
+    "name": "Geneva",
+    "airport": "LSGG"
+  },
+  "EZM00011520": {
+    "point": [
+      50.0,
+      14.45,
+      303.7
+    ],
+    "country": "CZ",
+    "name": "Prague · Libuš",
+    "airport": "LKKB"
+  },
+  "GME00102244": {
+    "point": [
+      52.4656,
+      9.6794,
+      55.0
+    ],
+    "country": "DE",
+    "name": "Hanover",
+    "airport": "EDDV"
+  },
+  "ENE00175035": {
+    "point": [
+      58.4194,
+      24.4694,
+      12.0
+    ],
+    "country": "EE",
+    "name": "Pärnu",
+    "airport": "EEPU"
+  },
+  "FIE00142080": {
+    "point": [
+      60.3269,
+      24.9603,
+      51.0
+    ],
+    "country": "FI",
+    "name": "Helsinki · Vantaa",
+    "airport": "EFHK"
+  },
+  "FRM00007149": {
+    "point": [
+      48.7167,
+      2.3842,
+      89.0
+    ],
+    "country": "FR",
+    "name": "Paris · Orly",
+    "airport": "LFPO"
+  },
+  "FR000007630": {
+    "point": [
+      43.6208,
+      1.3789,
+      151.0
+    ],
+    "country": "FR",
+    "name": "Toulouse",
+    "airport": "LFBO"
+  },
+  "UKE00105881": {
+    "point": [
+      57.205,
+      -2.2039,
+      65.0
+    ],
+    "country": "GB",
+    "name": "Aberdeen",
+    "airport": "EGPD"
+  },
+  "HRE00105217": {
+    "point": [
+      43.5167,
+      16.4331,
+      122.0
+    ],
+    "country": "HR",
+    "name": "Split",
+    "airport": "LDSP"
+  },
+  "HUM00012843": {
+    "point": [
+      47.433,
+      19.183,
+      139.0
+    ],
+    "country": "HU",
+    "name": "Budapest",
+    "airport": "LHBP"
+  },
+  "EI000003969": {
+    "point": [
+      53.3639,
+      -6.3192,
+      49.0
+    ],
+    "country": "IE",
+    "name": "Dublin · Phoenix Park",
+    "airport": "EIDW"
+  },
+  "IC000004030": {
+    "point": [
+      64.1269,
+      -21.9025,
+      52.0
+    ],
+    "country": "IS",
+    "name": "Reykjavík",
+    "airport": "BIRK"
+  },
+  "ITW00033126": {
+    "point": [
+      37.4,
+      14.9167,
+      31.1
+    ],
+    "country": "IT",
+    "name": "Sigonella",
+    "airport": "LICZ"
+  },
+  "LH000026629": {
+    "point": [
+      54.8831,
+      23.8331,
+      77.0
+    ],
+    "country": "LT",
+    "name": "Kaunas",
+    "airport": "EYKA"
+  },
+  "LU000006590": {
+    "point": [
+      49.6258,
+      6.2033,
+      376.0
+    ],
+    "country": "LU",
+    "name": "Luxembourg",
+    "airport": "ELLX"
+  },
+  "MKM00013591": {
+    "point": [
+      41.75,
+      22.183,
+      327.0
+    ],
+    "country": "MK",
+    "name": "Štip",
+    "airport": null
+  },
+  "NLE00152485": {
+    "point": [
+      52.3156,
+      4.7903,
+      -3.0
+    ],
+    "country": "NL",
+    "name": "Amsterdam · Schiphol",
+    "airport": "EHAM"
+  },
+  "NOE00110653": {
+    "point": [
+      60.2892,
+      5.2264,
+      48.0
+    ],
+    "country": "NO",
+    "name": "Bergen",
+    "airport": "ENBR"
+  },
+  "PL000012385": {
+    "point": [
+      52.25,
+      22.25,
+      152.0
+    ],
+    "country": "PL",
+    "name": "Siedlce",
+    "airport": null
+  },
+  "ROE00108889": {
+    "point": [
+      44.5167,
+      26.0831,
+      90.0
+    ],
+    "country": "RO",
+    "name": "Bucharest · Băneasa",
+    "airport": "LRBS"
+  },
+  "RIE00100818": {
+    "point": [
+      44.8,
+      20.4667,
+      132.0
+    ],
+    "country": "RS",
+    "name": "Belgrade",
+    "airport": "LYBE"
+  },
+  "SWE00139172": {
+    "point": [
+      59.9,
+      17.59,
+      21.0
+    ],
+    "country": "SE",
+    "name": "Uppsala",
+    "airport": "ESCM"
+  },
+  "SIE00105938": {
+    "point": [
+      46.3792,
+      13.8539,
+      2514.0
+    ],
+    "country": "SI",
+    "name": "Kredarica",
+    "airport": null
+  },
+  "LOE00105562": {
+    "point": [
+      47.8667,
+      18.1831,
+      115.0
+    ],
+    "country": "SK",
+    "name": "Hurbanovo",
+    "airport": null
+  },
+  "TUM00017050": {
+    "point": [
+      41.667,
+      26.567,
+      51.0
+    ],
+    "country": "TR",
+    "name": "Edirne",
+    "airport": null
+  },
+  "UPM00033631": {
+    "point": [
+      48.6331,
+      22.2667,
+      124.0
+    ],
+    "country": "UA",
+    "name": "Uzhhorod",
+    "airport": null
+  },
+  "PO000008535": {
+    "point": [
+      38.7167,
+      -9.15,
+      77
+    ],
+    "country": "PT",
+    "name": "Lisbon · Geofísica",
+    "airport": "LPPT"
+  },
+  "PO000008546": {
+    "point": [
+      41.1331,
+      -8.6,
+      93
+    ],
+    "country": "PT",
+    "name": "Porto",
+    "airport": "LPPR"
+  },
+  "POM00008570": {
+    "point": [
+      39.833,
+      -7.483,
+      384
+    ],
+    "country": "PT",
+    "name": "Castelo Branco",
+    "airport": null
+  },
+  "SP000003195": {
+    "point": [
+      40.4117,
+      -3.6781,
+      667
+    ],
+    "country": "ES",
+    "name": "Madrid · Retiro",
+    "airport": "LEVS"
+  },
+  "SP000004452": {
+    "point": [
+      38.8831,
+      -6.8292,
+      185
+    ],
+    "country": "ES",
+    "name": "Badajoz · Talavera",
+    "airport": "LEBZ"
+  },
+  "SP000006155": {
+    "point": [
+      36.6667,
+      -4.4881,
+      7
+    ],
+    "country": "ES",
+    "name": "Málaga Airport",
+    "airport": "LEMG"
+  },
+  "SP000008027": {
+    "point": [
+      43.3075,
+      -2.0392,
+      251
+    ],
+    "country": "ES",
+    "name": "San Sebastián · Igueldo",
+    "airport": "LESO"
+  },
+  "SP000008181": {
+    "point": [
+      41.2928,
+      2.0697,
+      4
+    ],
+    "country": "ES",
+    "name": "Barcelona Airport",
+    "airport": "LEBL"
+  },
+  "SP000008202": {
+    "point": [
+      40.9592,
+      -5.4981,
+      790
+    ],
+    "country": "ES",
+    "name": "Salamanca Airport",
+    "airport": "LESA"
+  },
+  "SP000008410": {
+    "point": [
+      37.8442,
+      -4.8458,
+      90
+    ],
+    "country": "ES",
+    "name": "Córdoba Airport",
+    "airport": "LEBA"
+  },
+  "SPE00120278": {
+    "point": [
+      40.4667,
+      -3.5556,
+      609.0
+    ],
+    "country": "ES",
+    "name": "Madrid · Barajas",
+    "airport": "LEMD"
+  },
+  "SP000009434": {
+    "point": [
+      41.6617,
+      -1.0081,
+      247
+    ],
+    "country": "ES",
+    "name": "Zaragoza Airport",
+    "airport": "LEZG"
+  }
+}
