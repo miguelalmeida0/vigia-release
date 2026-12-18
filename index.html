@@ -54,8 +54,8 @@ kbd{font:11px ui-monospace,Menlo,monospace;color:var(--ink3);border:1px solid rg
   <button id="watches">Watches</button><div class="hgap"></div>
   <button class="kbtn" id="openK" aria-label="Search, press Command K"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search places, hazards</span><kbd>⌘K</kbd></button>
   <div class="status"><span id="mode">Connecting</span><span id="clock"></span></div>
-  <button id="sources" aria-label="Sources" title="Sources and feed health"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg><span>Sources</span></button>
-  <button id="more" aria-label="Workspace menu" title="Workspace menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <button id="sources" aria-label="Sources" title="Sources and feed health"><svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14a8 3 0 0 0 16 0V5M4 12a8 3 0 0 0 16 0"/></svg><span>Sources</span><b id="phoneStatus" class="phoneOnly"></b></button>
+  <button id="more" aria-label="Workspace menu" title="Workspace menu"><span class="phoneOnly" id="phoneView"></span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <output id="caseBadge" hidden>0</output>
 </header>
 
@@ -192,6 +192,20 @@ body:not([data-view=live]):not([data-view=thermal]) #mapMode{display:none}
   <canvas id="cBase"></canvas><canvas id="cGl"></canvas><canvas id="cTop"></canvas><div id="globe"></div>
   <div id="loading"><div class="lc"><span id="lmsg">Loading map data</span><div class="pb" role="progressbar" aria-label="Loading map data" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div></div>
   <div class="float card" id="recordStats"></div><div class="float card" id="externalTime"></div><div class="float card" id="levels" role="group" aria-label="Filter by warning level"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk" style="border:0"></div></div>
+  <div id="phoneBar" class="phoneOnly float">
+    <button id="phoneTime" aria-controls="externalTime" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h3m3-6v12m4-15v18m4-14v10m4-7v4"/></svg>
+      <span>Activity</span><i></i>
+    </button>
+    <button id="phoneMode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 6 6-3 8 3 6-3v15l-6 3-8-3-6 3zM8 3v15m8-12v15"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>
+      <span>Map</span>
+    </button>
+    <button id="phoneTools" aria-label="Map controls" aria-controls="ctrl" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h3m6 0h11M2 17h11m6 0h3"/><circle cx="8" cy="7" r="3"/><circle cx="16" cy="17" r="3"/></svg>
+    </button>
+  </div>
   <div class="float" id="ctrl">
     <div class="card stack">
       <button class="ib" id="zin" aria-label="Zoom in"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg></button>
@@ -270,6 +284,19 @@ dl.kv dt{color:var(--ink3)}dl.kv dd{margin:0}
 @media(max-width:900px){#panel{border-left:0;border-top:1px solid var(--line)}}
 </style>
 <aside id="panel" aria-label="Needs attention">
+  <div class="phoneOnly" id="reportHandle">
+    <button id="phoneReports" aria-expanded="false" aria-controls="records">
+      <strong>Current reports</strong><span id="phoneCount"></span>
+      <small id="phoneChecked"></small><small id="phoneEvent"></small>
+      <i></i>
+    </button>
+    <button id="phoneClear" aria-label="Clear selected report" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>
+    </button>
+    <button id="phoneSearch" aria-label="Search reports">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+    </button>
+  </div>
   <section class="view" id="records"></section><section class="view" id="ov">
     <div class="ph"><h2>Needs attention</h2><span id="ovsum"></span></div>
     <div id="lead"></div><div id="grid" class="boot"><div class="tile sk"></div><div class="tile sk"></div><div class="tile sk"></div><div class="tile sk"></div><div class="tile sk"></div><div class="tile sk"></div></div>

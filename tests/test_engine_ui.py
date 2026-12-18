@@ -235,6 +235,8 @@ def test_phone_ask_fits_390(browser, base_url):
     FakeEngine(page, jobs={})
     page.reload()
     page.wait_for_selector('#app[data-ready="1"]', timeout=15000)
+    page.tap("#phoneSearch")
+    expect(page.locator("#match")).to_be_focused()
     ask(page, "burn scars near Athens since yesterday")
     expect(page.locator("#ask .reading")).to_be_visible()
     expect(page.locator("#radarBtn")).to_be_visible()

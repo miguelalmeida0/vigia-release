@@ -198,7 +198,7 @@
     const fmtS = (s) => (s < 10 ? s.toFixed(1) : Math.round(s)) + ' s';
     return {
       landed() {
-        if (autoDone || c.rm()) return;
+        if (autoDone || c.rm() || document.body.classList.contains('phoneMap')) return;
         autoDone = true;
         const day = Date.now() - 24 * 3600e3;
         const best = c

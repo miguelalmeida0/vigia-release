@@ -402,8 +402,13 @@ def test_mobile_globe_layout_and_touch(browser, base_url):
     assert box["width"] >= 380 and box["height"] > 250, box
     panel = page.locator("#panel").bounding_box()
     assert panel["y"] >= box["y"] + box["height"] - 2, "panel sits below the globe"
+    expect(page.locator("#externalTime")).to_be_hidden()
+    expect(page.locator(".gorbit")).to_be_hidden()
+    page.tap("#phoneTools")
+    expect(page.locator(".gorbit")).to_be_in_viewport()
     rail = page.locator(".gorbit").bounding_box()
     assert rail["height"] < 60, f"orbit rail should be collapsed on a phone: {rail}"
+    page.tap("#phoneTools")
     before = page.evaluate("VigiaGlobe.probe().cam")
     cdp = page.context.new_cdp_session(page)
     x, y = box["x"] + box["width"] / 2, box["y"] + box["height"] * 0.6
@@ -505,5 +510,56 @@ def test_filtering_to_quakes_removes_the_entire_plume_layer(browser, base_url):
     assert page.evaluate('VigiaGlobe.probe().particles') == 0
     page.locator('#match').fill('')
     page.wait_for_function('VigiaGlobe.probe().particles>500', timeout=20000)
+    assert not page.errors
+    page.context.close()
+
+
+def test_phone_map_preview_and_drawer(browser, base_url):
+    page = open_globe(browser, base_url, width=390, height=670, touch=True, reduced=True)
+    wait_records(page, 50)
+    box = page.locator('#globe canvas').bounding_box()
+    x, y = page.evaluate('VigiaGlobe.screenOf(25.71,38.62)')
+    page.touchscreen.tap(box['x'] + x, box['y'] + y)
+    expect(page.locator('#phoneReports strong')).to_have_text('Aegean Sea')
+    expect(page.locator('#phoneEvent')).to_be_visible()
+    expect(page.locator('#phoneReports')).to_have_attribute('aria-expanded', 'false')
+    page.tap('#phoneReports')
+    expect(page.locator('#recordBack')).to_be_in_viewport()
+    expect(page.locator('#map')).to_have_attribute('inert','')
+    page.tap('#phoneReports')
+    page.tap('#phoneClear')
+    expect(page.locator('#phoneSearch')).to_be_visible()
+    expect(page.locator('#recordBack')).to_have_count(0)
+    page.tap('#phoneTime')
+    page.tap('#externalTime [data-span="6"]')
+    expect(page.locator('#phoneTime')).to_contain_text('6 h')
+    page.tap('#phoneTools')
+    expect(page.locator('#externalTime')).to_be_hidden()
+    page.tap('#phoneMode')
+    expect(page.locator('#map')).to_have_attribute('data-globe','off')
+    page.tap('#phoneTools')
+    page.tap('#layBtn')
+    expect(page.locator('#layers')).to_be_in_viewport()
+    page.set_viewport_size(dict(width=1280,height=800))
+    expect(page.locator('#phoneBar')).to_be_hidden()
+    expect(page.locator('#map > #world')).to_be_visible()
+    expect(page.locator('#match')).to_be_in_viewport()
+    assert not page.errors
+    page.context.close()
+
+
+@pytest.mark.parametrize('width,height',[(320,560),(844,390),(430,932)])
+def test_phone_map_control_bounds(browser, base_url, width, height):
+    page = open_globe(browser,base_url,width=width,height=height,touch=True,reduced=True)
+    for selector in ('#phoneTime','#phoneTools'):
+        page.tap(selector)
+        for control in ('#phoneReports','#phoneSearch','#phoneMode','#phoneTime','#phoneTools'):
+            b = page.locator(control).bounding_box()
+            assert 0 <= b['x'] and b['x'] + b['width'] <= width
+            assert 0 <= b['y'] and b['y'] + b['height'] <= height
+            assert b['height'] >= 44
+        panel = page.locator('#ctrl' if selector=='#phoneTools' else '#externalTime').bounding_box()
+        assert panel['y']+panel['height'] <= page.locator('#phoneBar').bounding_box()['y']
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert not page.errors
     page.context.close()

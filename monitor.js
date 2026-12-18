@@ -966,7 +966,7 @@
         my = e.clientY - r.top,
         [wx, wy] = s2w(mx, my),
         h = view === 'monitor' ? hit(mx, my, wx, wy) : recordHit(mx, my);
-      if (h) view === 'monitor' ? select(h, true) : focusRecord(h);
+      if (h) view === 'monitor' ? select(h, true) : focusRecord(h, true);
       return;
     }
     if (!RM.matches && Math.hypot(...vel) > 0.15) {
@@ -3744,7 +3744,16 @@
     if (page === 'core')
       h +=
         '<p>Read-only snapshots from the Portugal wildfire API. These records stay separate from the simulated map.</p><div class="acts"><button id="connect" class="btn">Read local API</button><label class="btn" for="file">Import snapshot</label></div><input hidden type="file" id="file" accept=".json,application/json"><div id="coreBody" aria-live="polite">Choose a VIGIA v10 events JSON file or connect to a local service.</div><button class="link" data-page="sources">Back to sources</button>';
+    if (page === 'menu') {
+      h += '<div class="tools phoneOnly" id="phoneWork"><button class="btn" data-launch="analyze">Explore maps</button><button class="btn" data-launch="openCoverage">Care coverage</button><button class="btn" data-launch="operations">Operations</button></div>';
+    }
     desk.innerHTML = '<div class="sheet">' + h + '</div>';
+    desk.querySelectorAll('[data-launch]').forEach((item) => {
+      item.onclick = () => {
+        desk.close();
+        document.getElementById(item.dataset.launch).click();
+      };
+    });
     if ($('#caseGraph')) $('#caseGraph').onclick = () => lab.open('connections', true);
     const fromMenu = desk.open && desk.dataset.page === 'menu';
     desk.dataset.page = page;
@@ -4067,14 +4076,14 @@
       }),
       onPick(id) {
         const r = pins.find((p) => p.id === id);
-        if (r) focusRecord(r);
+        if (r) focusRecord(r, true);
       },
       onHover(id, x, y) {
         const r = id && pins.find((p) => p.id === id);
         if (!r) return hideTip();
         tip.innerHTML = '<b>' + esc(r.title) + '</b><span>' + esc(r.status) + (view==='weather' ? ' · '+esc(r.subtitle.startsWith('Model')?'Model estimate':'Observation') : '') + '</span>';
         tip.style.left = Math.min(W - tip.offsetWidth - 6, x + 12) + 'px';
-        tip.style.top = y + 12 + 'px';
+        tip.style.top = y + $('#globe').offsetTop + 12 + 'px';
         tip.classList.add('on');
       },
       onLost() {
@@ -4571,7 +4580,8 @@
     }
     container.append(frag);
   }
-  function focusRecord(r) {
+  function focusRecord(r, mapPick = false) {
+    if (mapPick && document.body.classList.contains('phoneMap')) recordBox.dataset.preview = r.id;
     pauseSweep();
     stopArchive();
     if (!selection) listScroll = recordBox.scrollTop;
@@ -4725,6 +4735,7 @@
       '</small></div>';
     recordBox.scrollTop = 0;
     recordBox.dataset.openId = r.id;
+    $('#phoneEvent').textContent = [r.status,r.subtitle].filter(Boolean).join(' · ');
     recordBox.dataset.position = shown.findIndex(row => row.id === r.id) + '/' + shown.length;
     const globeDetail = isCurrent() && globeState === 'ready' ? VigiaGlobe.detail(r) : null;
     if (globeDetail) $('#records .assessment').after(globeDetail);
@@ -7043,6 +7054,20 @@
         );
       })
       .join('');
+    for (const button of $('#recordStats').children) {
+      const kind = button.dataset.kind;
+      const icon = {
+        station: 'M10 14V5a3 3 0 0 1 6 0v9a5 5 0 1 1-6 0M13 9v9',
+        warning: 'M10.4 4.5a1.8 1.8 0 0 1 3.2 0L22 19a1.5 1.5 0 0 1-1.3 2H3.3A1.5 1.5 0 0 1 2 19zM12 9v4m0 4h.01',
+        heat: 'M5 21c-6-6 6-9 0-17m7 17c-6-6 6-9 0-17m7 17c-6-6 6-9 0-17',
+        quake: 'M1 12h5l3-9 5 18 3-12 2 3h4',
+        civil: 'M12 22c-7 0-10-8-5-14 0 3 2 4 2 4s5-5 3-10c11 9 10 20 0 20z',
+      }[kind];
+      const label = kind === 'heat' && view === 'live' ? 'Heat' : choices.find(([key]) => key === kind)[1];
+      button.insertAdjacentHTML('beforeend', '<span aria-hidden="true" class="phoneOnly"><svg viewBox="0 0 24 24"><path d="' + icon + '"/></svg>' + label + '</span>');
+    }
+    $('#phoneChecked').textContent = checking ? 'Checking sources…' : check ? 'Checked ' + fmtT(check) + ' UTC' : 'Waiting for sources';
+    $('#phoneTime span').textContent = met ? metrics[metric].label + ' · ' + metrics[metric].units : binFocus ? 'Selected time' : 'Activity · ' + liveSpan + ' h';
     beginStream(all);
     const choose = (k) => {
       pauseSweep();
@@ -7234,6 +7259,7 @@
       };
     }
     $('#resetFilter').hidden = !binFocus && !query && filterMode === 'all' && !(met && wxArea);
+    $('#phoneCount').textContent = shown.length.toLocaleString('en-GB');
     $('#resultcount').textContent = engineSays
       ? (shown.length===30?'Top ':'') + shown.length + (shown.length === 1 ? ' answer' : ' answers') + (answer.ranking === 'words' ? ' · words and filters' : answer.ranking === 'indexing' ? ' · still indexing meaning' : ' · ranked by meaning and words')
       : shown.length +
@@ -7483,7 +7509,8 @@
       }
       if (e.key === '/' && $('#match') && document.activeElement !== $('#match')) {
         e.preventDefault();
-        $('#match').focus();
+        if (document.body.classList.contains('phoneMap')) $('#phoneSearch').click();
+        else $('#match').focus();
       }
       return;
     }
@@ -7517,4 +7544,166 @@
       togglePlay();
     } else if (e.key === 'l' || e.key === 'L') $('#layBtn').click();
   });
+}
+
+// On small screens the map stays mounted at a constant size while the report sheet moves.
+{
+  const $ = (s) => document.querySelector(s);
+  const body = document.body, map = $('#map'), records = $('#records');
+  const media = matchMedia('(max-width: 900px), (max-width: 1000px) and (max-height: 500px)');
+  const names = {live:'Monitor', thermal:'Fire & heat', weather:'Weather'};
+  const handle = $('#phoneReports');
+  let active = false, current, detail, startY;
+  const moved = new Map();
+
+  // Keep the original controls, bindings and state, including live satellite updates.
+  function extraControls() {
+    const tools = active && body.dataset.dock === 'tools';
+    const globe = map.dataset.globe === 'on';
+    for (const [node, marker] of moved) {
+      if (!tools || (node.id === 'world') === globe) {
+        marker.replaceWith(node);
+        moved.delete(node);
+      }
+    }
+    if (!tools) return;
+    for (const node of document.querySelectorAll(globe ? '#globe .gorbit,#globe .gsmoke' : '#world')) {
+      if (moved.has(node)) continue;
+      const marker = document.createComment('map control');
+      moved.set(node, marker);
+      node.before(marker);
+      $('#ctrl').append(node);
+    }
+  }
+  function dock(which) {
+    body.dataset.dock = which;
+    $('#phoneTime').setAttribute('aria-expanded', which === 'time');
+    $('#phoneTools').setAttribute('aria-expanded', which === 'tools');
+    extraControls();
+  }
+  function sheet(open) {
+    dock('');
+    body.dataset.sheet = open ? 'full' : 'peek';
+    handle.setAttribute('aria-expanded', open);
+    records.inert = active && !open;
+    map.inert = active && open;
+    if (active && detail) title();
+    if (!open && records.contains(document.activeElement)) handle.focus({preventScroll:true});
+  }
+  function title() {
+    const preview = detail && body.dataset.sheet === 'peek';
+    handle.querySelector('strong').textContent = preview
+      ? records.querySelector('.titleblock h2')?.textContent || 'Report details'
+      : detail ? 'Report details' : 'Current reports';
+    $('#phoneClear').hidden = !preview;
+    $('#phoneCount').hidden = !!detail;
+    $('#phoneSearch').hidden = !!detail;
+    $('#phoneEvent').hidden = !preview;
+    $('#phoneChecked').hidden = !!preview;
+  }
+  function report() {
+    if (!active) return;
+    const back = $('#recordBack');
+    const id = back && records.dataset.openId;
+    const picked = id && records.dataset.preview === id;
+    delete records.dataset.preview;
+    if (back && id !== detail && !picked) {
+      sheet(true);
+      back.focus({preventScroll:true});
+    }
+    detail = id;
+    title();
+  }
+  function layout() {
+    const route = body.dataset.view;
+    const enabled = media.matches && !!names[route] && !body.classList.contains('observing');
+    if (enabled === active && route === current) return;
+    current = route;
+    active = enabled;
+    body.classList.toggle('phoneMap', active);
+    $('#phoneView').textContent = names[route] || '';
+    $('#more').setAttribute('aria-label',active ? names[route] + ', workspace menu' : 'Workspace menu');
+    mode();
+    health();
+    detail = null;
+    sheet(false);
+    report();
+  }
+  function mode() {
+    if (current === 'weather') {
+      const tilted = $('#tilt').getAttribute('aria-pressed') === 'true';
+      $('#phoneMode span').textContent = tilted ? '2D' : '3D';
+      $('#phoneMode').disabled = false;
+      $('#phoneMode').setAttribute('aria-label', tilted ? 'Show weather points' : 'Show 3D weather surface');
+      return;
+    }
+    const btn = $('#mapMode');
+    $('#phoneMode span').textContent = btn.textContent;
+    $('#phoneMode').disabled = btn.disabled;
+    $('#phoneMode').setAttribute('aria-label',btn.title);
+    extraControls();
+  }
+  function health() {
+    const label = $('#mode').textContent;
+    $('#phoneStatus').textContent = label;
+    $('#phoneStatus').dataset.state = label;
+    $('#sources').setAttribute('aria-label',active ? 'Sources, ' + label : 'Sources');
+  }
+  new MutationObserver(layout).observe(body,{attributes:true,attributeFilter:['data-view','class']});
+  new MutationObserver(report).observe(records,{childList:true});
+  new MutationObserver(mode).observe($('#tilt'),{attributes:true,attributeFilter:['aria-pressed']});
+  new MutationObserver(mode).observe(map,{attributes:true,attributeFilter:['data-globe']});
+  new MutationObserver(mode).observe($('#mapMode'),{childList:true,attributes:true,attributeFilter:['disabled']});
+  new MutationObserver(health).observe($('#mode'),{childList:true});
+  media.addEventListener('change',layout);
+  layout();
+  mode();
+  health();
+  handle.onclick = () => sheet(body.dataset.sheet !== 'full');
+  handle.onpointerdown = (e) => {
+    startY = e.clientY;
+    handle.setPointerCapture(e.pointerId);
+  };
+  handle.onpointerup = (e) => {
+    const delta = e.clientY - startY;
+    if (Math.abs(delta) < 14) return;
+    sheet(delta < 0);
+    // Suppress only the synthetic click following this swipe.
+    const suppress = (click) => click.stopImmediatePropagation();
+    handle.addEventListener('click', suppress, {capture:true,once:true});
+    setTimeout(() => handle.removeEventListener('click',suppress,true),300);
+  };
+  $('#phoneClear').onclick = () => {
+    $('#recordBack')?.click();
+    handle.focus({preventScroll:true});
+  };
+  records.addEventListener('click',e => {
+    if (active && e.target.closest('.gwaves button')) sheet(false);
+  });
+  $('#phoneSearch').onclick = () => {
+    sheet(true);
+    records.scrollTop = 0;
+    $('#match')?.focus({preventScroll:true});
+  };
+  $('#phoneMode').onclick = () => {
+    dock('');
+    $(current === 'weather' ? '#tilt' : '#mapMode').click();
+  };
+  $('#phoneTime').onclick = () => dock(body.dataset.dock === 'time' ? '' : 'time');
+  $('#phoneTools').onclick = () => dock(body.dataset.dock === 'tools' ? '' : 'tools');
+  map.addEventListener('pointerdown',(e) => {
+    if (active && body.dataset.dock && !e.target.closest('#phoneBar,#externalTime,#ctrl')) dock('');
+  },true);
+  $('#ctrl').addEventListener('click',(e) => {
+    if (active && e.target.closest('#zfit,.gorbit ol button')) dock('');
+  });
+  document.addEventListener('keydown',(e) => {
+    if (!active || $('dialog[open]') || e.key !== 'Escape') return;
+    if (body.dataset.dock) {
+      $(body.dataset.dock === 'tools' ? '#phoneTools' : '#phoneTime').focus();
+      dock('');
+    } else if (body.dataset.sheet === 'full' && !$('#recordBack') && !$('#match')?.value) sheet(false);
+    else return;
+    e.stopImmediatePropagation();
+  },true);
 }

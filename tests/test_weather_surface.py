@@ -33,6 +33,7 @@ def test_weather_surface_controls(browser, base_url):
     expect(page.locator('.wxSurface')).to_be_hidden()
     page.locator('[data-metric=temperature]').click()
     page.set_viewport_size(dict(width=390,height=844))
+    page.click('#phoneTools')
     expect(page.locator('#wxMode')).to_be_in_viewport()
     page.locator('#tilt').click()
     expect(page.locator('#wxLayer')).to_be_hidden()

@@ -467,6 +467,8 @@
   let sized = '';
   function resize() {
     if (!renderer) return;
+    const previous = W && H && homeView();
+    const atHome = previous && !drag && !flight && !selected && ['lon','lat','h','tilt'].every(k => Math.abs(cam[k] - previous[k]) < 0.0001);
     W = el.clientWidth;
     H = el.clientHeight;
     if (!W || !H) return;
@@ -476,6 +478,7 @@
     sized = key;
     renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1) * scale);
     renderer.setSize(W, H, false);
+    if (atHome) Object.assign(cam,homeView());
     camera.aspect = W / H;
     camera.updateProjectionMatrix();
     request();
@@ -553,7 +556,13 @@
     return true;
   }
   // Narrow (portrait) map areas need a higher camera to keep Europe's width in view.
-  const homeView = () => ({ ...HOME, h: HOME.h * Math.max(1, 1.2 / Math.max(0.3, W / Math.max(1, H))) });
+  function homeView() {
+    if (document.body.classList.contains('phoneMap')) {
+      // Frame the monitored region between the filter rail and thumb controls.
+      return {lon:14, lat:48, tilt:24, h:Math.min(3.2, Math.max(1.35, 1.52 * H / W))};
+    }
+    return { ...HOME, h: HOME.h * Math.max(1, 1.2 / Math.max(0.3, W / Math.max(1, H))) };
+  }
   function home(animate = true) {
     flyTo(homeView(), animate ? 1300 : 0);
   }
@@ -764,7 +773,8 @@
       // Only cap the moving surface on software drivers. Labels are DOM
       // elements, so they remain native-resolution throughout a flight.
       const movingRatio = Math.min(ratio, Math.sqrt(112000 / Math.max(1,W*H)));
-      const target = !idle ? movingRatio : cam.h < .12 && W*H < 1800000 ? 1 : ratio;
+      const crisp = (cam.h < .12 && W*H < 1800000) || W*H < 360000;
+      const target = !idle ? movingRatio : crisp ? Math.max(1, ratio) : ratio;
       if (renderer.getPixelRatio() !== target) renderer.setPixelRatio(target);
     }
     const s = subsolar(new Date());
@@ -921,7 +931,7 @@
         void main(){
           vec2 p=(gl_PointCoord-.5)*(vs+2.); float r=vs*.5; float aa=1.;
           float d; vec4 col;
-          if(vsh<.5){ d=length(p); float body=1.-smoothstep(r-1.6-aa,r-1.6,d); float edge=1.-smoothstep(r-aa,r,d);
+          if(vsh<.5){ d=length(p); float inner=max(r-1.6,r*.67); float body=1.-smoothstep(inner-aa,inner,d); float edge=1.-smoothstep(r-aa,r,d);
             col=vec4(mix(vec3(.04,.05,.06),vc,body),edge); }
           else if(vsh<1.5){ d=length(p); float ring=1.-smoothstep(1.,1.+aa,abs(d-(r-2.2)));
             float halo=1.-smoothstep(1.8,1.8+aa,abs(d-(r-2.2)));

@@ -5783,3 +5783,244 @@ body:has(#lab[open] #fsMap) #app { content-visibility:hidden; contain-intrinsic-
 #lab #imLoupe #laQuick{pointer-events:auto;color:#98d8ff;min-height:26px;margin:2px 0 0;padding:2px 0;font-size:12px;background:transparent;border:none}
 #lab #imLoupe #laQuick:hover{color:#c3eaff;text-decoration:underline}
 #lab #imLoupe #laQuick[hidden]{display:none}
+
+/* Map-first phone layout. Keep the viewport stable under the sliding report sheet. */
+.phoneOnly, #phoneWork.phoneOnly {display:none}
+.phoneMap {
+  --grip: 86px;
+  --peek: calc(var(--grip) + env(safe-area-inset-bottom,0px));
+  --rail: 72px;
+  --edge: clamp(12px,4vw,22px);
+  --glass: rgba(15,24,34,.94);
+  --rim: 1px solid #354450;
+}
+.phoneMap #app {grid-template-rows:54px minmax(0,1fr)}
+.phoneMap #app>header {
+  height:auto; min-height:0; padding:0 var(--edge);gap:10px;
+  background:#0e161f;border-bottom:1px solid #222f3a
+}
+.phoneMap #app>header .brand {display:flex;align-items:center;gap:7px;letter-spacing:-.6px;font-size:19px;padding:0;order:-3}
+.phoneMap #app>header .brand svg {display:block;width:20px;height:20px;color:#8fd6ff}
+.phoneMap #app>header :is(.seg,.workNav,.status,#openK,#more svg,#sources span) {display:none}
+.phoneMap #app>header #more, .phoneMap #app>header #sources {
+  display:flex;align-items:center;gap:7px;height:44px;width:auto;min-width:0;
+  background:transparent;padding:0;border:0;border-radius:6px;color:#d9e7f2
+}
+.phoneMap #app>header #more {order:-1}
+.phoneMap #more:before {content:"";height:19px;border-left:1px solid #384451;margin-right:4px}
+.phoneMap #phoneView {display:block;font-size:14px;font-weight:550}
+.phoneMap #more:after,.phoneMap #phoneBar i,.phoneMap #phoneReports i {
+  content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.6px 1.6px 0;
+  transform:rotate(45deg);margin:-3px 3px 0;color:#a8bed0
+}
+.phoneMap #sources svg {width:17px;height:17px}
+.phoneMap #phoneStatus {display:block;font-size:12px;font-weight:550;color:#a2d8fa}
+.phoneMap #phoneStatus:is([data-state="Partial"],[data-state="Offline"]) {color:#ffd191}
+.phoneMap #phoneStatus[data-state="Current"] {color:#78e1be}
+.phoneMap #desk[data-page=menu] .tools {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.phoneMap #desk[data-page=menu] .tools button {min-height:46px}
+.phoneMap #desk #phoneWork {grid-template-columns:1fr;padding-top:16px;margin-top:16px;border-top:var(--rim)}
+.phoneMap #app main {position:relative;display:grid;grid-template-columns:100%;grid-template-rows:minmax(0,1fr);overflow:hidden}
+.phoneMap #app #map {grid-area:1/1;min-height:0;width:100%;height:auto;margin:0 0 calc(var(--peek) - 14px);background:#060d15}
+.phoneMap #app main {background:#060d15}
+.phoneMap #app #map #globe {top:var(--rail);bottom:14px;height:auto}
+.phoneMap #map #recordStats {
+  display:flex;position:absolute;inset:0 0 auto;z-index:5;align-items:center;
+  width:100%;max-width:none;min-width:0;height:var(--rail);border:none;box-shadow:none;
+  background:linear-gradient(#0e161f 56%,rgba(14,22,31,.94));border-radius:0;
+  padding:0 4px;gap:0;transform:none;overflow:hidden
+}
+.phoneMap #map #recordStats button[data-kind] {
+  flex:1 1 0;min-width:0;max-width:none;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:5px;height:100%;padding:0;border:0;background:none;position:relative
+}
+.phoneMap #map #recordStats button + button:before {
+  content:"";position:absolute;left:0;top:24%;height:52%;border-left:1px solid #2a3743
+}
+.phoneMap #map #recordStats button[aria-pressed=true] {
+  background:#1b2d3d;box-shadow:inset 0 -2px #8bd1ff
+}
+.phoneMap #map #recordStats button small {
+  position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden
+}
+.phoneMap #map #recordStats button b {font-weight:550;letter-spacing:-.7px;font-size:clamp(20px,5.6vw,24px);line-height:1.04;font-variant-numeric:tabular-nums;color:#f0f7ff}
+.phoneMap #recordStats .phoneOnly {display:flex;align-items:center;gap:4px;color:#c5d3df;font-size:clamp(11px,3vw,13px);line-height:16px}
+.phoneMap .phoneOnly svg {width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.phoneMap #recordStats svg {width:15px;height:15px;stroke-width:2}
+.phoneMap [data-kind=warning] svg {color:#ffdc66}
+.phoneMap [data-kind=quake] svg {color:#86c9ff}
+.phoneMap [data-kind=heat] svg {color:#ff9f60}
+.phoneMap [data-kind=civil] svg {color:#ff777d}
+.phoneMap [data-kind=station] svg {color:#64e3bb}
+
+/* Persistent thumb controls and mutually exclusive panels. */
+.phoneMap #map #phoneBar {
+  position:absolute;inset:auto var(--edge) 26px;display:flex;align-items:center;gap:8px;
+  z-index:8;pointer-events:none
+}
+.phoneMap #phoneBar button, .phoneMap #reportHandle :is(#phoneSearch,#phoneClear) {
+  display:flex;align-items:center;justify-content:center;gap:8px;pointer-events:auto;
+  height:44px;min-width:44px;border:var(--rim);border-radius:14px;
+  padding:0 12px;font-weight:550;font-size:13px;letter-spacing:0;background:var(--glass);
+  color:#e7f2fc;box-shadow:0 3px 12px #02070c42;touch-action:manipulation
+}
+.phoneMap #phoneBar #phoneTime {margin-right:auto}
+.phoneMap #phoneBar #phoneTime svg {color:#87d4ff}
+.phoneMap #phoneBar i {transform:rotate(225deg);margin-top:4px}
+.phoneMap #phoneBar #phoneTime[aria-expanded=true] i {transform:rotate(45deg);margin-top:-3px}
+.phoneMap #phoneBar button[aria-expanded=true] {border-color:#80c8f8;background:#20384a}
+.phoneMap #map[data-globe=on] #phoneMode svg:nth-child(2),
+.phoneMap #map:not([data-globe=on]) #phoneMode svg:first-child {display:none}
+.phoneMap #map :is(#readout,#mapMode), .phoneMap #globe :is(.gorbit,.gsmoke),
+.phoneMap #map>#world,
+.phoneMap:not([data-dock=tools]) #map #ctrl,
+.phoneMap:not([data-dock=time]) #map #externalTime {display:none}
+.phoneMap #map #ctrl, .phoneMap #map #externalTime {
+  position:absolute;z-index:9;inset:auto var(--edge) 80px;max-height:calc(100% - var(--rail) - 90px);
+  width:auto;max-width:none;min-width:0;padding:14px;border:var(--rim);border-radius:18px;
+  background:#111c27;box-shadow:0 8px 36px #0007;transform:none;overflow:auto;touch-action:pan-y;
+  overscroll-behavior:contain;pointer-events:auto;
+}
+.phoneMap[data-dock=tools] #map #ctrl {display:flex;flex-direction:row;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.phoneMap #map #ctrl .stack {display:flex;flex-direction:row;gap:2px;background:none;border:0;box-shadow:none}
+.phoneMap #map #ctrl :is(.ib,#observe,#worldBtn) {width:auto;min-width:44px;height:44px;padding:0 10px;border:var(--rim);border-radius:10px;background:#1a2936;gap:6px;font-size:13px}
+.phoneMap #map #ctrl .ib svg {width:18px;height:18px}
+.phoneMap #map #ctrl :is(#world,#worldMenu,#layers,#pitchBox,.gorbit,.gsmoke) {
+  position:static;order:5;flex:1 0 100%;width:100%;max-width:100%;max-height:none;min-width:0;
+  margin:0;overflow:visible;white-space:normal;visibility:visible;transform:none
+}
+.phoneMap #map #ctrl #world {display:flex;flex-flow:row wrap;gap:8px;justify-content:center}
+.phoneMap #map #ctrl .gsmoke {background:none;border:none;color:#ccd8e1;line-height:1.45}
+.phoneMap #map #ctrl .gorbit {background:#192733;padding:10px 12px}
+.phoneMap #map #ctrl .gorbit-h {padding:4px 0;align-items:center;min-height:32px}
+.phoneMap #map #externalTime .spans button {min-height:34px}
+.phoneMap #map #toasts {bottom:82px}
+.phoneMap #map #externalTime .pair {flex-wrap:wrap;row-gap:5px}
+
+/* Only the handle remains above the fold until the reader opens the list. */
+.phoneMap #app #panel {
+  position:absolute;inset:0 0 0;z-index:12;display:block;width:100%;height:auto;max-height:none;
+  min-height:0;overflow:hidden;background:#101922;border:0;border-top:1px solid #344352;
+  border-radius:21px 21px 0 0;box-shadow:0 -4px 24px #0003;transform:translateY(calc(100% - var(--peek)));
+}
+.phoneMap[data-sheet=full] #app #panel {transform:translateY(0)}
+.phoneMap #reportHandle {
+  position:relative;display:flex;align-items:center;gap:8px;padding:0 var(--edge);
+  height:calc(var(--grip) - 1px);box-sizing:border-box
+}
+.phoneMap #reportHandle:before {content:"";position:absolute;top:8px;left:50%;width:38px;height:4px;margin-left:-19px;background:#536372;border-radius:4px;pointer-events:none}
+.phoneMap #phoneReports {
+  display:grid;flex:1;align-items:center;grid-template-columns:auto auto 1fr;gap:4px 9px;
+  height:100%;align-content:center;padding:9px 0 0;text-align:left;touch-action:none;background:transparent;
+}
+.phoneMap #phoneReports strong {color:#f0f6fc;font-size:18px;line-height:24px;letter-spacing:-.45px}
+.phoneMap #phoneCount {color:#9edaff;font-size:12px;background:#1b3245;border-radius:7px;padding:3px 7px;font-variant-numeric:tabular-nums}
+.phoneMap #phoneChecked,.phoneMap #phoneEvent {grid-area:2/1/3/3;color:#b3c5d6;font-size:12px;line-height:18px}
+.phoneMap #phoneReports i {grid-area:1/3/3/4;justify-self:end;width:8px;height:8px;margin-right:12px;transform:rotate(225deg)}
+.phoneMap[data-sheet=full] #phoneReports i {transform:rotate(45deg)}
+.phoneMap #reportHandle :is(#phoneSearch,#phoneClear) {background:#1b2936;box-shadow:none}
+.phoneMap #reportHandle [hidden] {display:none}
+.phoneMap #app #panel #records {
+  position:absolute;inset:var(--grip) 0 0;height:auto;max-height:none;overflow:auto;
+  padding:0 var(--edge) calc(20px + env(safe-area-inset-bottom,0px));overscroll-behavior:contain
+}
+.phoneMap #panel #records .record-head>div:first-child h2 {display:none}
+.phoneMap #records .record-head>div:first-child {float:right}
+.phoneMap #records #match {font-size:16px;clear:both}
+.phoneMap #records .record-head {padding-top:0}
+@media (prefers-reduced-motion:no-preference) {
+  .phoneMap #app #panel {transition:transform .32s cubic-bezier(.22,.8,.25,1)}
+  .phoneMap[data-dock=tools] #ctrl,.phoneMap[data-dock=time] #externalTime {animation:phoneReveal .2s ease-out}
+  @keyframes phoneReveal {from {opacity:0;translate:0 8px}}
+}
+@media(max-width:359px) {
+  .phoneMap #phoneBar button {padding:0 9px;gap:6px;font-size:12px}
+  .phoneMap #app>header {gap:6px}
+  .phoneMap #recordStats .phoneOnly {gap:3px;font-size:10.5px}
+  .phoneMap #recordStats svg {width:12px}
+}
+@media(max-height:620px){
+  .phoneMap {--grip:76px;--rail:60px}
+  .phoneMap #app {grid-template-rows:46px minmax(0,1fr)}
+}
+.phoneMap #map #recordStats .trend, .phoneMap #globe .gplume {display:none}
+.phoneMap #map #globe {background:black}
+.phoneMap #app #map #globe:after {
+  content:"";position:absolute;inset:auto 0 0;height:88px;pointer-events:none;
+  background:linear-gradient(transparent,#060d15ba 80%,#060d15);
+}
+.phoneMap #map #globe .greplay {bottom:90px;max-width:92%}
+.phoneMap #map #globe .gcredit {bottom:78px}
+.phoneMap #map #globe:has(.greplay:not([hidden])) .gcredit {bottom:136px}
+.phoneMap #map #externalTime .trackLabels,
+.phoneMap #map #externalTime .trackGrid button {grid-template-rows:repeat(var(--lanes),20px);font-size:12px}
+.phoneMap #map #externalTime .trackLabels {width:50px}
+.phoneMap #map #externalTime .chrono {margin:12px 0}
+.phoneMap #map #externalTime .spans button,
+.phoneMap #map #externalTime .clockTools button {min-width:36px;min-height:36px;font-size:12px;padding:4px 7px}
+.phoneMap #map #externalTime #playReports {width:36px;height:36px}
+.phoneMap #map #externalTime #binLabel {font-size:12px;white-space:normal;line-height:1.35}
+.phoneMap #map #externalTime .binHead {max-width:100%;min-width:0}
+.phoneMap #map #externalTime .pair:nth-child(3) small {font-size:11px}
+.phoneMap #map #externalTime .pair:nth-child(3) {justify-content:start}
+.phoneMap #map #externalTime .pair:nth-child(3) small:first-of-type {margin-left:auto}
+.phoneMap #map #externalTime .trackNote {line-height:1.5}
+.phoneMap #map #externalTime .trackNote button {min-height:36px}
+.phoneMap #map #externalTime .spans {margin-left:auto}
+.phoneMap #map #externalTime #wxTicks {justify-content:space-between}
+.phoneMap #map #externalTime #wxTicks small:first-of-type {margin:0}
+.phoneMap #app #map #ctrl > #layers {max-height:unset}
+.phoneMap #app #map #ctrl #pitchBox {padding:8px;box-sizing:border-box}
+.phoneMap #map #ctrl .ib[aria-pressed=true],.phoneMap #map #ctrl .ib[aria-expanded=true] {border-color:#80c8f8;background:#20384a}
+.phoneMap #app #panel #records .record {min-height:62px}
+.phoneMap #app #panel #records .record b {font-size:15px}
+.phoneMap #app #panel #records .record small {font-size:13px}
+.phoneMap #reportHandle:has(#phoneSearch[hidden]) #phoneReports :is(strong,#phoneEvent) {max-width:calc(100vw - 150px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phoneMap #phoneReports[aria-expanded=true] small {display:none}
+.phoneMap[data-sheet=full] #reportHandle {height:68px}
+.phoneMap[data-sheet=full] #app #panel #records {top:68px}
+@media(min-width:560px){
+  .phoneMap #map #externalTime {right:auto;width:min(510px,calc(100% - var(--edge)*2))}
+  .phoneMap #map #ctrl {left:auto;width:360px}
+}
+@media(min-width:520px) and (max-height:500px){
+  .phoneMap {--grip:58px;--rail:0px;--edge:14px}
+  .phoneMap #app #map {margin-left:92px;width:calc(100% - 92px);overflow:visible}
+  .phoneMap #app #map #recordStats {inset:0 auto 0 -92px;width:92px;flex-direction:column;height:auto;padding:0 0 14px}
+  .phoneMap #map #recordStats button[data-kind] {width:100%;gap:2px}
+  .phoneMap #map #recordStats button + button:before {border:0;border-top:1px solid #2a3743;left:15%;width:70%;top:0}
+  .phoneMap #recordStats .phoneOnly {font-size:11px}
+  .phoneMap #map #recordStats button b {font-size:18px}
+  .phoneMap #phoneChecked {grid-area:1/3/2/4}
+  .phoneMap #phoneReports i {grid-area:1/4/2/5}
+  .phoneMap #phoneReports {padding-top:2px}
+  .phoneMap #reportHandle:before {display:none}
+  .phoneMap #map #phoneBar {bottom:20px}
+  .phoneMap #app #map #ctrl, .phoneMap #app #map #externalTime {bottom:70px;max-height:calc(100% - 78px)}
+}
+.phoneMap[data-view=weather] #map #phoneMode svg {display:none}
+.phoneMap[data-view=weather] #map #phoneTime svg {display:none}
+.phoneMap[data-view=weather] #map #phoneTime:before {content:"";width:28px;height:7px;border-radius:4px;background:var(--metric-ramp)}
+.phoneMap #app #map #ctrl #pitchBox:not([hidden]) {display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.phoneMap #map #ctrl #pitchBox label {width:100%;display:flex;justify-content:space-between;font-size:12px}
+.phoneMap #map #ctrl #pitchBox input {width:100%;margin:0;min-height:28px}
+.phoneMap #map #ctrl #pitchBox button {margin:0;min-height:36px;font-size:12px}
+.phoneMap #map #externalTime .clockTools {width:100%;margin-bottom:5px}
+.phoneMap #map #externalTime .clockTools button {flex-grow:1}
+.phoneMap #map #externalTime .pair:nth-child(3) small:first-of-type {margin-left:0}
+.phoneMap #map #externalTime .pair:nth-child(3):not(#wxTicks) small:last-of-type {margin-left:auto}
+.phoneMap #map #externalTime .pair:nth-child(3) #releaseBin {margin-left:auto}
+
+.phoneMap #map:has(#externalTime .ramp) {--metric-ramp:linear-gradient(to right, #91b6ff, #69c8eb, #6cdebb, #ffdc80, #f86452)}
+.phoneMap #map:has(#externalTime .ramp.wind) {--metric-ramp:linear-gradient(to right, #66cfd4, #99e4a0, #ecce60, #ff965c, #ff6363)}
+.phoneMap #map:has(#externalTime .ramp.rain) {--metric-ramp:linear-gradient(to right, #7c91a5, #67cdfc, #4198fc, #8879ff, #cd87ff)}
+.phoneMap #map.weatherField:has(#externalTime .ramp.temperature) {--metric-ramp:linear-gradient(90deg,#6757c6,#337bda,#1bc6c1,#f9c453,#f15c42)}
+.phoneMap #map.weatherField:has(#externalTime .ramp.wind) {--metric-ramp:linear-gradient(90deg,#284867,#32b9b8,#d3da65,#ff9550,#e34963)}
+.phoneMap #map.weatherField:has(#externalTime .ramp.rain) {--metric-ramp:linear-gradient(90deg,#28445f,#39bbdf,#4077eb,#9e65e7,#ef87d7)}
+.phoneMap #reportHandle :is(#phoneSearch,#phoneClear) {margin-top:7px}
+.phoneMap #phoneEvent {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.phoneMap #phoneReports[aria-expanded=false]:has(#phoneEvent:not([hidden])) {grid-template-columns:minmax(0,1fr) 0 32px}
+.phoneMap #phoneReports:has(#phoneEvent:not([hidden])) strong {grid-column:1/3}
+@media(min-width:520px) and (max-height:500px){
+  .phoneMap #reportHandle :is(#phoneSearch,#phoneClear) {margin:0}
+}
