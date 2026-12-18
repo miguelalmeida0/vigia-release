@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: vigia-europe
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeployTrigger: 'off'
+    healthCheckPath: /healthz
+    dockerfilePath: ./Dockerfile

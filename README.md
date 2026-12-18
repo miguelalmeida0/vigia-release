@@ -1,5 +1,9 @@
 # Vigia
 
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/miguelalmeida0/vigia-release) · [Hosting notes](HOSTING.md)
+
+For the first deployment, grant the Render GitHub App access to this private repository. Review the free Frankfurt web service and approve the deployment. Open the resulting public URL in any browser. For an existing service, use Manual Deploy from its dashboard to avoid creating a duplicate.
+
 **[Warm nights](http://127.0.0.1:3000/#forecast)** in Weather records three days of experimental forecasts across 41 stations in 30 European countries. Run `python3 serve.py` and keep the server running for automatic verification. See [methods and results](FORECAST.md) for forecast sources, limits and storage.
 
 **[Daily extremes](http://127.0.0.1:3000/#extremes)** is a retrospective Weather workspace for 12 Iberian stations. Run `python3 serve.py`, choose Weather and select Daily extremes. Widest overlap selects the most stations with a three-day warm or cold streak in the past year. Latest reading can have large gaps. Each result depends on local seasonal thresholds and requires consecutive quality-screened observations. NOAA records may be delayed or revised. Changes in how minima are sampled can affect close calls. Use the result for historical review only.
