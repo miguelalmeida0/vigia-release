@@ -7123,6 +7123,11 @@
         (met ? 'European weather' : heat ? 'Satellite heat & fires' : 'Current reports') +
         '</h2><button class="link" id="refreshNow">Refresh</button></div><div id="feedLine"></div><button id="gap" class="link"></button><input id="match" type="search" aria-label="Search current reports, or ask a question and press Enter" placeholder="Ask about a place or event · Press Enter" enterkeyhint="search"><div id="ask" hidden aria-live="polite"></div><div id="leadEvents"></div><div class="pair"><b id="resultcount"></b><button class="link" id="resetFilter">Clear filters</button></div></div><div id="results"></div>';
       $('#match').value = query;
+      if (!window.VigiaEngine) {
+        const input = $('#match');
+        input.placeholder = 'Search reports, places or sources';
+        input.setAttribute('aria-label', input.placeholder);
+      }
       $('#match').oninput = (e) => {
         pauseSweep();
         query = e.target.value;

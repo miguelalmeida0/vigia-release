@@ -466,7 +466,10 @@ class App(BaseHTTPRequestHandler):
         if path in FILES:
             f=BASE/FILES[path]
             if not f.is_file():return self.send_error(404)
-            return self.send_payload(f.read_bytes(),TYPES[f.suffix],f.name if f.name.startswith("Vigia.") else None)
+            body=f.read_bytes()
+            if HOSTED and f.name=="index.html":
+                body=body.replace(b'<script src="engine.js"></script>', b'')
+            return self.send_payload(body,TYPES[f.suffix],f.name if f.name.startswith("Vigia.") else None)
         try:
             sensor=re.fullmatch(r'/api/sensors/(fire|gnss|sky|radar|danger|flood|day[0-6])/(-?\d{1,2}\.\d{4}),(-?\d{1,2}\.\d{4})',path)
             if sensor:
