@@ -25,7 +25,7 @@ TYPES = {".mp4":"video/mp4",".png":"image/png",".html": "text/html; charset=utf-
          ".json": "application/json", ".zip": "application/zip"}
 FILES = {"/"+f: f for f in ['cyber.js','cyber.css','names.js', 'vector.js', 'streets.js','reach.js','coverage.js',"coverage.mp4","coverage-sample.json","blackout.mp4","drill.js","locations.js","cities.json","command.js","model.js","rhine.json","relief.png","earth.js","index.html","monitor.js","workspace.css","data.json","ipma.js","fires.js","Vigia.zip","Vigia.html","review.html","controls.js","analysis.js","three.min.js"]}
 TYPES[".jpg"]="image/jpeg"
-FILES.update({"/"+f:f for f in ["sensors.js","globe.js","orbits.js","smoke.js","quakes.js","engine.js","satellite.min.js","foresight.js","lens.js","earth-day.jpg","earth-night.jpg","earth-relief.png"]})
+FILES.update({"/"+f:f for f in ["home.js","sensors.js","globe.js","orbits.js","smoke.js","quakes.js","engine.js","satellite.min.js","foresight.js","lens.js","earth-day.jpg","earth-night.jpg","earth-relief.png"]})
 FILES["/"]="index.html"
 TYPES[".md"]="text/plain; charset=utf-8"
 for name in ("forecast.js","forecast.css","FORECAST.md","extremes.js","extremes.css","Intelligence-Audit.md","Intelligence-Audit.html","audit/results.json"):
@@ -445,7 +445,7 @@ if HOSTED:
 class App(BaseHTTPRequestHandler):
     def end_headers(self):
         origin=self.headers.get("Origin","") if self.headers else ""
-        if origin and origin in ALLOWED_ORIGINS and self.path.startswith(("/api/","/backend/")):
+        if origin and origin in ALLOWED_ORIGINS and self.path.startswith(("/api/","/backend/","/healthz")):
             self.send_header("Access-Control-Allow-Origin",origin)
             self.send_header("Vary","Origin")
         if HOSTED:

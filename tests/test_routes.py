@@ -31,6 +31,7 @@ def test_reports_exit(browser,base_url,width):
 
 def test_home_nested_and_history(browser,base_url):
  p=app(browser,base_url,'live')
+ p.locator('#moreNav').click()
  p.locator('#cyber').click()
  p.locator('[data-story]').last.click()
  p.locator('.inspectLab').click()
@@ -96,6 +97,7 @@ def test_access_layers(browser,base_url,width):
 
 def test_exit_then_back_does_not_repeat_page(browser,base_url):
  p=app(browser,base_url,'live')
+ p.locator('#moreNav').click()
  p.locator('#cyber').click()
  p.locator('[data-story]').last.click()
  p.locator('.inspectLab').click()

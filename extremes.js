@@ -144,6 +144,38 @@
     return `<svg viewBox="0 0 344 150" role="img" aria-label="Daily minimum in white against the local 10th to 90th percentile band">${paths}</svg>
       <div class="xEnds"><span>${label(index-points.length+1)}</span><span>${label(index)}</span></div><p>White line · Daily low &nbsp; / &nbsp; Shaded band · Typical range</p>`;
   }
+  // The three nights that decide a streak, each against its own thresholds. The smallest
+  // margin is the reading a revision would most easily overturn.
+  function proof(s){
+    const days=[index-2,index-1,index].map(j=>({j,r:at(s,j)})).filter(d=>d.r&&d.r[1]!=null&&d.r[0]!=null);
+    if(days.length<2)return '';
+    // Scale to each low and the threshold it is closest to, so a 0.1 °C margin is visible.
+    const near=r=>Math.abs(r[0]-r[3])<=Math.abs(r[0]-r[1])?r[3]:r[1];
+    const vals=days.flatMap(d=>[d.r[0],near(d.r)]), pad=Math.max(0.6,(Math.max(...vals)-Math.min(...vals))*0.35);
+    const hi=Math.max(...vals)+pad, lo=Math.min(...vals)-pad;
+    const y=v=>Math.max(14,Math.min(126,18+104*(hi-v)/(hi-lo))), cx=n=>58+(n*114);
+    const inside=v=>v<=hi&&v>=lo;
+    const margin=r=>r[0]>r[3]?r[0]-r[3]:r[0]<r[1]?r[0]-r[1]:null;
+    const beyond=days.filter(d=>margin(d.r)!=null);
+    const close=beyond.length?beyond.reduce((a,b)=>Math.abs(margin(a.r))<=Math.abs(margin(b.r))?a:b):null;
+    const cols=days.map((d,n)=>{
+      const r=d.r,m=margin(r),x=cx(n),warm=m>0,edge=m==null?null:warm?r[3]:r[1],tight=close&&close.j===d.j;
+      return `<g class="xp${tight?' xpTight':''}">
+        <rect x="${x-26}" y="${y(r[3])}" width="52" height="${Math.max(1,y(r[1])-y(r[3]))}" rx="3" fill="#1f3445"/>
+        ${inside(r[3])?`<line x1="${x-30}" x2="${x+30}" y1="${y(r[3])}" y2="${y(r[3])}" stroke="#ffad76" stroke-dasharray="3 3"/>`:''}
+        ${inside(r[1])?`<line x1="${x-30}" x2="${x+30}" y1="${y(r[1])}" y2="${y(r[1])}" stroke="#75c9ff" stroke-dasharray="3 3"/>`:''}
+        ${m!=null?`<line x1="${x}" x2="${x}" y1="${y(edge)}" y2="${y(r[0])}" stroke="${warm?'#ffad76':'#75c9ff'}" stroke-width="${tight?3:2}"/>`:''}
+        <circle cx="${x}" cy="${y(r[0])}" r="${tight?5.5:4.5}" fill="${m==null?'#e8f4ff':warm?'#ffad76':'#75c9ff'}" stroke="#0b1117" stroke-width="1.5"/>
+        <text x="${x+9}" y="${y(r[0])+4}" class="xpVal">${r[0].toFixed(1)}°</text>
+        ${m!=null?`<text x="${x}" y="${(warm?Math.min(y(edge),y(r[0])):Math.max(y(edge),y(r[0])))+(warm?-7:15)}" text-anchor="middle" class="xpMargin">${m>0?'+':'−'}${Math.abs(m).toFixed(1)}°</text>`:''}
+        <text x="${x}" y="144" text-anchor="middle" class="xpDay">${label(d.j)}</text></g>`;
+    }).join('');
+    const note=close&&Math.abs(margin(close.r))<0.5
+      ?`<p class="xpNote"><b>Closest call · ${label(close.j)}.</b> The low cleared its threshold by ${Math.abs(margin(close.r)).toFixed(1)} °C. A revision of that size to this one reading would ${Math.abs(run(s,index))>=3?'break the streak':'change the result'}.</p>`
+      :'';
+    return `<svg class="xProofChart" viewBox="0 0 344 152" role="img" aria-label="Daily low for each of the last three days against its warm and cold thresholds">${cols}</svg>
+      <div class="xpKey"><span><i style="background:#ffad76"></i>Warm threshold (P90)</span><span><i style="background:#75c9ff"></i>Cold threshold (P10)</span></div>${note}`;
+  }
   function inspect(){
     const s=station,r=at(s,index),k=r?.[6], warm=k>0;
     el('#xDetail').innerHTML=`<div class="xTag">${label(index,true)} &nbsp; / &nbsp; ${s.code.startsWith('PO')?'Portugal':'Spain'}</div>
@@ -152,7 +184,7 @@
       (Math.abs(k)>=3?'At least ':'')+Math.abs(k)+(Math.abs(k)===1?' day':' days')+(warm?' above the warm threshold':' below the cold threshold')}</strong>
       ${r?.[1]!=null?`<p>Typical lows for this date range from ${temp(r[1])} to ${temp(r[3])}. The median is ${temp(r[2])}.</p>`:''}
       ${s.rows?chart(s):''}
-      <h3>Last three days</h3>${[index-2,index-1,index].map(j=>{
+      <h3>Last three days</h3>${s.rows?proof(s):''}${[index-2,index-1,index].map(j=>{
         const a=at(s,j);
         return `<div class="xProof"><span>${label(j)}</span><b>${temp(a?.[0])}</b><span>${a?.[1]==null?'No comparison':a[0]>a[3]?'Above '+temp(a[3]):a[0]<a[1]?'Below '+temp(a[1]):'In range'}</span></div>`
       }).join('')}

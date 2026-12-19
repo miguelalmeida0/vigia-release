@@ -3630,15 +3630,15 @@
     if (page === 'menu')
       h +=
         '<div class="tools">' +
-        [
-          'live',
-          'cyber',
-          'thermal',
-          'weather',
-          'sources',
-          ...(view === 'monitor' ? ['watches'] : []),
-          'cases',
-        ]
+        ['live', 'weather']
+          .map((p) => '<button class="btn" data-page="' + p + '">' + titles[p] + '</button>')
+          .join('') +
+        '<button class="btn" data-launch="openCoverage">Care coverage</button></div><div class="over">More views</div><div class="tools">' +
+        ['thermal', 'cyber']
+          .map((p) => '<button class="btn" data-page="' + p + '">' + titles[p] + '</button>')
+          .join('') +
+        '<button class="btn" data-launch="analyze">Explore maps</button><button class="btn" data-launch="operations">Operations</button></div><div class="tools">' +
+        ['sources', ...(view === 'monitor' ? ['watches'] : []), 'cases']
           .map((p) => '<button class="btn" data-page="' + p + '">' + titles[p] + '</button>')
           .join('') +
         '</div>';
@@ -3744,9 +3744,6 @@
     if (page === 'core')
       h +=
         '<p>Read-only snapshots from the Portugal wildfire API. These records stay separate from the simulated map.</p><div class="acts"><button id="connect" class="btn">Read local API</button><label class="btn" for="file">Import snapshot</label></div><input hidden type="file" id="file" accept=".json,application/json"><div id="coreBody" aria-live="polite">Choose a VIGIA v10 events JSON file or connect to a local service.</div><button class="link" data-page="sources">Back to sources</button>';
-    if (page === 'menu') {
-      h += '<div class="tools phoneOnly" id="phoneWork"><button class="btn" data-launch="analyze">Explore maps</button><button class="btn" data-launch="openCoverage">Care coverage</button><button class="btn" data-launch="operations">Operations</button></div>';
-    }
     desk.innerHTML = '<div class="sheet">' + h + '</div>';
     desk.querySelectorAll('[data-launch]').forEach((item) => {
       item.onclick = () => {
@@ -5279,7 +5276,29 @@
   let liveSpan = 24,
     checking = false,
     refreshTimer = 0,
-    liveTimer = 0;
+    liveTimer = 0,
+    wake = null,
+    wakeTick = 0;
+  // A sleeping host (Render's free plan) answers nothing for about a minute. Tell that
+  // apart from failing providers by asking the server itself, and check again sooner.
+  // True only for a host that is there but not ready: no connection, a 5xx or a loading
+  // page in place of 'ok'. A 4xx means no Vigia server at all, which waiting cannot fix.
+  async function serverStarting() {
+    try {
+      const r = await fetch((window.VIGIA_API || '') + '/healthz', { cache: 'no-store', signal: AbortSignal.timeout(8000) });
+      if (r.status >= 500) return true;
+      if (!r.ok) return false;
+      return (await r.text()).trim() !== 'ok';
+    } catch {
+      return true;
+    }
+  }
+  function paintWake() {
+    const box = $('#wake');
+    window.VigiaHome?.waking(box, wake && { elapsed: Date.now() - wake.since, next: Math.max(0, wake.due - Date.now()) });
+    clearInterval(wakeTick);
+    if (wake && box) wakeTick = setInterval(paintWake, 1000);
+  }
   function mapPoint(lon, lat) {
     if (!Number.isFinite(lon) || !Number.isFinite(lat) || lon < -26 || lon > 61 || lat < 32 || lat > 73)
       return null;
@@ -6262,6 +6281,38 @@
       gaps: key === 'alerts' ? JSON.parse(result.body).missing : key==='models'?result.missing:undefined,
     };
   }
+  // One line under each count saying what the number rests on: live data, the last
+  // good copy, a backup, a confirmed empty feed or a failure.
+  function tileState(kind, keys, n) {
+    const states = keys.map(health);
+    const age = (k) => {
+      const f = feedState[k], at = Date.parse(f?.at) || f?.checked;
+      if (!at) return '';
+      const m = Math.max(0, Math.round((Date.now() - at) / 60000));
+      return m < 1 ? 'just now' : m < 60 ? m + ' min old' : Math.round(m / 60) + ' h old';
+    };
+    let s, text, title;
+    if (states.every((x) => x === 'Checking' || x === 'Not checked')) {
+      s = 'checking'; text = 'Checking…'; title = 'Waiting for the first response';
+    } else if (n == null) {
+      const bad = keys.find((k) => feedState[k]?.error) || keys[0];
+      s = 'off'; text = 'Unavailable';
+      title = (feedState[bad]?.reason || 'No response') + '. Vigia retries automatically. A dash is not zero.';
+    } else if (states.includes('Last good')) {
+      const k = keys.find((x) => health(x) === 'Last good');
+      s = 'kept'; text = 'Last good · ' + age(k); title = 'The latest refresh failed. Showing the last successful response.';
+    } else if (states.some((x) => x === 'Unavailable' || x === 'Stale' || x === 'Partial')) {
+      s = 'partial'; text = 'Partial'; title = keys.filter((k) => health(k) !== 'Received').length + ' of ' + keys.length + ' sources missing or incomplete';
+    } else if (states.includes('Backup')) {
+      s = 'backup'; text = kind === 'civil' ? 'Via Fogos.pt' : 'Backup source'; title = 'Primary source unavailable. Using the named backup.';
+    } else if (n === 0) {
+      s = 'zero'; text = 'None listed';
+      title = kind === 'civil' ? 'The feed answered with no active incidents. That is not an all-clear.' : 'The feed answered with no records in this window.';
+    } else {
+      s = 'live'; text = 'Live'; title = 'Checked ' + age(keys[0]);
+    }
+    return '<em class="tileState" data-state="' + s + '" title="' + esc(title) + '">' + esc(text) + '</em>';
+  }
   function feedStatus(key) {
     const f = feedState[key];
     if (!f) return checking ? 'Checking' : 'Not checked';
@@ -6997,7 +7048,9 @@
     bad.push(...keys.filter((k) => health(k) === 'Partial'), ...retained);
     const backup = keys.includes('civil') && feedStatus('civil') === 'Received' && feedState.civil?.backup;
 
-    $('#mode').textContent = checking
+    $('#mode').textContent = wake
+      ? 'Starting'
+      : checking
       ? 'Updating'
       : missing === keys.length
         ? 'Offline'
@@ -7045,12 +7098,11 @@
           k +
           '"></i>' +
           label +
-          (n && (n < group[k].length || (k === 'warning' && feedState.alerts?.gaps?.length))
-            ? ' · Partial'
-            : '') +
           '</small><b>' +
           (n ? count(k) : '—') +
-          '</b></button>'
+          '</b>' +
+          tileState(k, group[k], n ? count(k) : null) +
+          '</button>'
         );
       })
       .join('');
@@ -7146,8 +7198,10 @@
       recordBox.innerHTML =
         '<div class="record-head"><div class="pair"><h2>' +
         (met ? 'European weather' : heat ? 'Satellite heat & fires' : 'Current reports') +
-        '</h2><button class="link" id="refreshNow">Refresh</button></div><div id="feedLine"></div><button id="gap" class="link"></button><input id="match" type="search" aria-label="Search current reports, or ask a question and press Enter" placeholder="Ask about a place or event · Press Enter" enterkeyhint="search"><div id="ask" hidden aria-live="polite"></div><div id="leadEvents"></div><div class="pair"><b id="resultcount"></b><button class="link" id="resetFilter">Clear filters</button></div></div><div id="results"></div>';
+        '</h2><button class="link" id="refreshNow">Refresh</button></div><div id="feedLine"></div><button id="gap" class="link"></button><div id="wake" role="status" hidden></div>' + (view === 'live' ? '<div id="hero"></div>' : '') + '<input id="match" type="search" aria-label="Search current reports, or ask a question and press Enter" placeholder="Ask about a place or event · Press Enter" enterkeyhint="search"><div id="ask" hidden aria-live="polite"></div><div id="leadEvents"></div><div class="pair"><b id="resultcount"></b><button class="link" id="resetFilter">Clear filters</button></div></div><div id="results"></div>';
       $('#match').value = query;
+      window.VigiaHome?.hero($('#hero'));
+      paintWake();
       if (!window.VigiaEngine) {
         const input = $('#match');
         input.placeholder = 'Search reports, places or sources';
@@ -7177,7 +7231,9 @@
     $('#refreshNow').disabled = checking;
     $('#feedLine').textContent =
       (checking ? 'Checking sources…' : 'Checked ' + dateText(check)) + ' · Every 2 min';
-    $('#gap').textContent = bad.length
+    $('#gap').textContent = wake
+      ? ''
+      : bad.length
       ? (retained.length
           ? 'Showing last good data from ' + retained.length + ' feed' + (retained.length === 1 ? '' : 's')
           : missing === keys.length
@@ -7189,7 +7245,7 @@
         ' ›'
       : '';
     if (!bad.length && backup) $('#gap').textContent = 'Portugal fire reports via Fogos.pt ›';
-    $('#gap').hidden = !bad.length && !backup;
+    $('#gap').hidden = !!wake || (!bad.length && !backup);
     $('#gap').style.color = !bad.length && backup ? '#93caff' : '';
     if (met) {
       if (!$('#wxArea'))
@@ -7406,12 +7462,25 @@
       }),
     );
     checking = false;
-    if (Object.keys(feedUrls).some((k) => feedState[k]?.error || feedState[k]?.retained)) {
+    const failed = Object.keys(feedUrls).every((k) => feedState[k]?.error);
+    if (failed && location.protocol !== 'file:' && (await serverStarting())) {
+      // Retry every 10 s for the first four minutes of a wake-up, then fall back to once a minute.
+      const since = wake?.since || Date.now(), delay = Date.now() - since < 240000 ? 10000 : 60000;
+      wake = { since, due: Date.now() + delay };
       clearTimeout(refreshTimer);
       refreshTimer = setTimeout(() => {
         if (!document.hidden) refreshFeeds();
-      }, 60000);
+      }, delay);
+    } else {
+      wake = null;
+      if (Object.keys(feedUrls).some((k) => feedState[k]?.error || feedState[k]?.retained)) {
+        clearTimeout(refreshTimer);
+        refreshTimer = setTimeout(() => {
+          if (!document.hidden) refreshFeeds();
+        }, 60000);
+      }
     }
+    paintWake();
     paintFeeds();
     lab.sync();
     if (answer?.q === query && !selection) window.VigiaEngine?.push(allRows());

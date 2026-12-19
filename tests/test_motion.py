@@ -37,6 +37,7 @@ def test_time_depth_navigation(browser,base_url):
     expect(page.locator('.record')).to_have_count(1)
     expect(page.locator('[data-bin="44"]')).to_have_attribute('aria-pressed','true',timeout=3000)
     page.locator('#playReports').click()
+    page.locator('#moreNav').click()
     page.locator('#thermal').click()
     expect(page.locator('#heightKey')).to_contain_text('MW')
     page.locator('#weather').click()

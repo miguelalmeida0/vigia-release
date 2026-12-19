@@ -6024,3 +6024,64 @@ body:has(#lab[open] #fsMap) #app { content-visibility:hidden; contain-intrinsic-
 @media(min-width:520px) and (max-height:500px){
   .phoneMap #reportHandle :is(#phoneSearch,#phoneClear) {margin:0}
 }
+
+/* Main views plus a More menu for secondary workspaces. */
+#app>header .moreNav{position:relative;height:100%;display:flex;align-items:center}
+#app>header #moreNav{display:inline-flex;align-items:center;gap:5px}
+#app>header #moreNav svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;transition:transform .15s var(--ease)}
+#app>header #moreNav[aria-expanded=true] svg{transform:rotate(180deg)}
+#app>header #moreNav[aria-pressed=true]{color:#a7daff;font-weight:600}
+#app>header #moreNav[aria-pressed=true]:after{content:'';position:absolute;inset:auto 10px -9px;height:2px;background:#8dd3ff}
+#moreMenu{position:absolute;top:calc(100% - 6px);left:0;z-index:40;min-width:290px;padding:6px;background:#141c24;border:1px solid #2b3843;border-radius:10px;box-shadow:0 18px 40px rgba(0,0,0,.45);display:grid;gap:2px}
+#moreMenu[hidden]{display:none}
+#app>header #moreMenu button{height:auto;display:grid;gap:3px;text-align:left;padding:9px 12px;border-radius:7px;font-size:14px;color:#e6eef5}
+#app>header #moreMenu button small{font-size:12px;font-weight:400;color:#8fa2b2;white-space:normal}
+#app>header #moreMenu button:is(:hover,:focus-visible){background:#1f2b36;outline:none}
+#app>header #moreMenu button[aria-pressed=true]{color:#a7daff}
+#app>header #moreMenu button:after{content:none}
+@media(max-width:900px){#app>header .seg{display:flex}#app>header .seg>:is(#live,#weather){display:none}}
+
+/* What each count rests on. */
+.tileState{display:block;font-style:normal;font-size:11px;line-height:1.2;margin-top:3px;color:#8fa2b2;white-space:nowrap}
+.tileState:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px;vertical-align:1px;background:currentColor}
+.tileState[data-state=live]{color:#7fd6a4}
+.tileState[data-state=zero]{color:#a9bccb}
+.tileState[data-state=backup],.tileState[data-state=partial]{color:#9fd0ff}
+.tileState[data-state=kept]{color:#f2c66d}
+.tileState[data-state=off]{color:#ff9b7a}
+.tileState[data-state=checking]:before{animation:tilePulse 1.2s ease-in-out infinite}
+@keyframes tilePulse{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.tileState[data-state=checking]:before{animation:none}}
+.phoneMap #recordStats button[data-kind]{position:relative}
+.phoneMap .tileState{position:absolute;top:7px;right:9px;margin:0;font-size:0}
+.phoneMap .tileState:before{margin:0;width:7px;height:7px}
+
+/* Care coverage, the strongest computed result, leads the Monitor panel. */
+#hero:empty{display:none}
+.hero{margin:12px 0 14px;padding:14px 14px 12px;border:1px solid #2b3843;border-radius:12px;background:linear-gradient(180deg,#131c24,#10171e)}
+.heroTop{display:flex;justify-content:space-between;align-items:center}
+.heroTop small{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8dd3ff}
+.hero h3{margin:6px 0 4px;font-size:17px;line-height:1.25;font-weight:600;color:#f2f6fa}
+.hero p{margin:0 0 10px;font-size:13px;line-height:1.45;color:#b9c7d3}
+.hero p b{color:#e9f3fb;font-variant-numeric:tabular-nums}.hero p b.lost{color:#ff9b6b}
+.hero svg{display:block;width:100%;height:auto;background:#0b1117;border-radius:8px}
+.hc.gained{fill:#4fb3ff}.hc.lost{fill:#ff8a52}.hc.same{fill:#3d5263}.hc.outside{fill:#1b252e}
+.hs{fill:none;stroke-width:2}.hs.chosen{stroke:#fff;fill:#fff;fill-opacity:.25}.hs.near{stroke:#9aaab7;stroke-dasharray:2 2}
+.heroKey{display:flex;flex-wrap:wrap;gap:4px 12px;margin:8px 0 10px;font-size:11.5px;color:#a9bccb}
+.heroKey span{display:inline-flex;align-items:center;gap:5px}
+.heroKey i{display:inline-block;width:9px;height:9px;border-radius:2px}
+.heroKey i.hc.gained{background:#4fb3ff}.heroKey i.hc.lost{background:#ff8a52}.heroKey i.hc.same{background:#3d5263}
+.heroKey i.hs{border-radius:50%;border:2px solid}.heroKey i.hs.chosen{border-color:#fff;background:rgba(255,255,255,.25)}.heroKey i.hs.near{border-color:#9aaab7;border-style:dashed}
+.heroActs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.heroActs small{font-size:11px;color:#7f93a3}
+
+/* Server wake-up. */
+#wake{margin:10px 0 12px;padding:12px 14px;border:1px solid #2f4a5e;border-radius:10px;background:#0f1a23}
+#wake b{display:block;font-size:14px;color:#e9f3fb;margin-bottom:3px}
+#wake p{margin:0 0 6px;font-size:12.5px;line-height:1.45;color:#b9c7d3}
+#wake small{font-size:11.5px;color:#8dd3ff;font-variant-numeric:tabular-nums}
+.wakeBar{height:3px;border-radius:2px;background:#1d2d3a;overflow:hidden;margin-bottom:10px}
+.wakeBar i{display:block;height:100%;width:35%;background:#8dd3ff;border-radius:2px;animation:wakeSlide 1.6s ease-in-out infinite}
+@keyframes wakeSlide{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@media(prefers-reduced-motion:reduce){.wakeBar i{animation:none;width:100%;opacity:.5}}
+@media(min-width:701px){#map[data-globe="on"] .gorbit{top:118px}}

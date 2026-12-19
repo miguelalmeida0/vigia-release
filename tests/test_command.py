@@ -36,6 +36,7 @@ def test_command_flow(browser,base_url,tmp_path,monkeypatch):
         p.set_default_timeout(7000)
         p.route('**/api/**',api)
         p.goto(base_url)
+        p.locator('#moreNav').click()
         p.locator('#operations').click()
         expect(p.locator('.opWarn').first).to_contain_text('3 of 4')
         return p

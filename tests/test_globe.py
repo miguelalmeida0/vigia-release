@@ -378,6 +378,7 @@ def test_ambient_cpu_budget(browser, base_url):
 def test_globe_stops_when_hidden_or_other_view(browser, base_url):
     page = open_globe(browser, base_url)
     page.wait_for_timeout(1500)
+    page.locator("#moreNav").click()
     page.locator("#cyber").click()
     page.wait_for_timeout(400)
     a = page.evaluate("VigiaGlobe.probe().frames")

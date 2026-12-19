@@ -197,7 +197,7 @@ def test_catalogue_recovery(operator,base_url):
         r.fulfill(json=dict(at=now.isoformat(),body=body))
     p.route('**/api/source/record',story)
     c=start(p,base_url,'live')
-    c('#cyber','[data-slice]','#clearCy','[data-research="1"]')
+    c('#moreNav','#cyber','[data-slice]','#clearCy','[data-research="1"]')
     rows=[dict(cveID=f'CVE-2000-{i:04}',vendorProject='Example',product='Fixture',vulnerabilityName='Fixture',requiredAction='Review',knownRansomwareCampaignUse='Unknown',dateAdded=str(now.date()),dueDate=str(now.date())) for i in range(1,36)]
     p.route('**/api/defence',lambda r:r.fulfill(json=dict(at=now.isoformat(),release=now.isoformat(),items=rows)))
     c('#retryKev','#showMoreKev')
@@ -211,7 +211,7 @@ def test_catalogue_recovery(operator,base_url):
     c('.opBody article button')
     expect(p.locator('.opCheck').first).to_contain_text('Link as context')
     expect(p.locator('.opBody')).not_to_contain_text('Last service check')
-    c('.opX','#recordBack','#live','#analyze')
+    c('.opX','#recordBack','#live','#moreNav','#analyze')
     expect(p.locator('#lab')).to_be_visible()
 
 def test_training_and_core(operator,base_url):
