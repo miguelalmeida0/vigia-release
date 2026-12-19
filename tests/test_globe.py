@@ -436,6 +436,7 @@ def test_ambient_frame_rate_stays_capped(browser, base_url):
     page.context.close()
 
 
+@pytest.mark.usefixtures("release_build")
 def test_portable_build_includes_globe(browser):
     # Vigia.html is the single-file build from package_release.py; it must open on the globe from disk.
     import os

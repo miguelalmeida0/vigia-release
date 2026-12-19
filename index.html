@@ -2,6 +2,9 @@
 <html lang="en">
 <head><meta name="vigia-server" content="1"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23131a20'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%239ed4ff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%239ed4ff'/%3E%3C/svg%3E">
 <meta charset="utf-8">
+<meta name="vigia-api" content="">
+<script>/* Static hosting: when the page is served from a static host, send API calls to the Python server named here. Empty means same origin. */
+(function(){var m=document.querySelector('meta[name="vigia-api"]'),b=m&&m.content.replace(/\/+$/,"");if(!b)return;window.VIGIA_API=b;var f=window.fetch.bind(window);window.fetch=function(i,o){if(typeof i==="string"&&/^\/(api|backend)\//.test(i))i=b+i;return f(i,o)};})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vigia · Crisis monitor</title>
 <meta name="description" content="Monitor the latest seismic events, satellite heat detections and European weather warnings.">

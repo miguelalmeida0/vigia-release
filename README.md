@@ -1,8 +1,29 @@
 # Vigia
 
-[Deploy to Render](https://render.com/deploy?repo=https://github.com/miguelalmeida0/vigia-release) · [Hosting notes](HOSTING.md)
+Vigia is a crisis monitor for Europe built on public feeds. It shows earthquakes, satellite heat detections, weather warnings and Portuguese fire reports on a 3D globe, and it says exactly how fresh each source is and what is missing. Two results go beyond displaying supplier data:
 
-For the first deployment, grant the Render GitHub App access to this private repository. Review the free Frankfurt web service and approve the deployment. Open the resulting public URL in any browser. For an existing service, use Manual Deploy from its dashboard to avoid creating a duplicate.
+- **Care coverage** compares two candidate care sites by the residents each leaves within road distance. In the retained Kyiv sample, a net gain of 171,366 residents hides 128,635 people who fall out of range. Run `python3 verify_coverage.py coverage-sample.json` to recount it.
+- **Daily extremes** finds Iberian stations with three or more consecutive daily lows outside their local seasonal range, and says which stations are too incomplete to answer.
+
+Python standard-library server and vanilla JavaScript, no framework or build step.
+
+    python3 serve.py                    # http://127.0.0.1:3000
+    python3 -m pip install pytest playwright cryptography numpy pillow
+    python3 -m pytest -q tests          # browser tests use Chrome or Chromium
+
+Imagery engine tests also need `pip install -r engine/requirements.txt` (rasterio); without it they are skipped. The portable `Vigia.html` and `Vigia.zip` are built by `package_release.py`, and the tests build them when missing.
+
+## Hosting
+
+The free Render service ([Deploy to Render](https://render.com/deploy?repo=https://github.com/miguelalmeida0/vigia-release), [notes](HOSTING.md)) sleeps after 15 idle minutes and takes about a minute to wake. To make the public link open instantly, publish the static app separately and point it at the server:
+
+1. On Render, set `VIGIA_ALLOWED_ORIGINS=https://miguelalmeida0.github.io`.
+2. In GitHub, set the repository variable `VIGIA_API_URL` to the Render URL and choose Settings → Pages → Source: GitHub Actions. `.github/workflows/pages.yml` publishes on every push to `main`.
+3. To try it locally: `python3 build_static.py --api http://127.0.0.1:3000 --out site`, then serve `site/` and start the server with `VIGIA_ALLOWED_ORIGINS` set to that origin.
+
+The globe and saved views appear at once; live feeds fill in when the server is awake, through the client's normal retry.
+
+## Feeds and workspaces
 
 **[Warm nights](http://127.0.0.1:3000/#forecast)** in Weather records three days of experimental forecasts across 41 stations in 30 European countries. Run `python3 serve.py` and keep the server running for automatic verification. See [methods and results](FORECAST.md) for forecast sources, limits and storage.
 
@@ -86,7 +107,7 @@ In the exercise, use J and K to cycle hotspots, Escape to return, / or Command/C
 
 Edit index.html, workspace.css and monitor.js. Run python3 package_release.py to rebuild the portable app and ZIP. The core server uses the standard library. For the NOAA fallback, install [GDAL](https://gdal.org/) with gdal_translate on PATH and GRIB and ENVI driver support. The cloud preview has this installed. For example, on macOS run `brew install gdal`. On Debian or Ubuntu use `sudo apt install gdal-bin`. Without it, an Open-Meteo outage can leave the wind and cloud layers unavailable.
 
-    python3 -m pip install pytest playwright cryptography
+    python3 -m pip install pytest playwright cryptography numpy pillow
     python3 -m playwright install chromium
     python3 -m pytest -q tests
 

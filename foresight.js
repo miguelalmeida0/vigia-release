@@ -466,7 +466,7 @@
               // interactive overlay, selection and playback animation intact.
               if (--pending === 0 && !closed && base)buildBase(true);
             };
-            img.src = '/api/basemap/' + key;
+            img.src = (window.VIGIA_API || '') + '/api/basemap/' + key;
             tiles.set(key, { img, x, y, z });
           }
       }
@@ -978,7 +978,7 @@
                 img.onerror=()=>{entry.ok=false;images.delete(key);resolve();};
               });
               if(images.size>=128)images.delete(images.keys().next().value);
-              img.src = '/api/imagery/' + key;
+              img.src = (window.VIGIA_API || '') + '/api/imagery/' + key;
               images.set(key, entry);
             }
             list.push(images.get(key));

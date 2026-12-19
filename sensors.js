@@ -61,7 +61,7 @@ function geography(target,west,north,width,height,signal){
      if(v>=0&&v<1)ctx.drawImage(img,0,v*255,256,1,Math.floor((i-x0)*scale),row,Math.ceil(scale)+1,1);
     }
    };
-   img.src='/api/basemap/'+z+'/'+i+'/'+j
+   img.src=(window.VIGIA_API||'')+'/api/basemap/'+z+'/'+i+'/'+j
   }
  }
  const credit=document.createElement('a');

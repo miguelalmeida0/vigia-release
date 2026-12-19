@@ -1,5 +1,5 @@
 """Standard-library VIGIA server. Only fixed public data endpoints are enabled by default."""
-import gzip, subprocess, sys, signal, os
+import gzip, subprocess, sys, signal, os, logging
 import sensors, extremes, forecast
 import argparse, rooms, europe, gfs
 from europe import european
@@ -339,27 +339,35 @@ def fire_backup():
     feed = json.loads(receipt['body'])
     if not isinstance(feed,dict) or feed.get('success') is not True or not isinstance(feed.get('data'),list):
         raise ValueError('Invalid incident response')
-    rows = []
+    # One malformed incident used to reject the whole backup feed, so a single bad
+    # row upstream left Portugal blank. Keep every valid row and count the rest.
+    rows, skipped = [], 0
     for item in feed['data']:
-        if not isinstance(item,dict) or not (item.get('concelho') or item.get('district')):
-            raise ValueError('Missing incident fields')
-        nature=item.get('nature') or item.get('natureza')
-        if not isinstance(nature,str) or not nature.strip():
-            raise ValueError('Missing incident type')
-        start = None
-        if item.get('date') and item.get('hour'):
-            if re.fullmatch(r'\d{2}-\d{2}-\d{4}',item['date']):
-                start = datetime.strptime(item['date']+' '+item['hour'],'%d-%m-%Y %H:%M')
-            else:
-                start = datetime.fromisoformat(item['date']+'T'+item['hour'])
-            if not start.tzinfo:
-                start = start.replace(tzinfo=ZoneInfo('Europe/Lisbon'))
-            start = start.isoformat()
+        try:
+            if not isinstance(item,dict) or not (item.get('concelho') or item.get('district')):
+                raise ValueError('Missing incident fields')
+            nature=item.get('nature') or item.get('natureza')
+            if not isinstance(nature,str) or not nature.strip():
+                raise ValueError('Missing incident type')
+            start = None
+            if item.get('date') and item.get('hour'):
+                if re.fullmatch(r'\d{2}-\d{2}-\d{4}',item['date']):
+                    start = datetime.strptime(item['date']+' '+item['hour'],'%d-%m-%Y %H:%M')
+                else:
+                    start = datetime.fromisoformat(item['date']+'T'+item['hour'])
+                if not start.tzinfo:
+                    start = start.replace(tzinfo=ZoneInfo('Europe/Lisbon'))
+                start = start.isoformat()
+        except (ValueError,TypeError):
+            skipped += 1
+            continue
         rows.append(dict(id=item.get('id'),district=item.get('district'),municipality=item.get('concelho'),
                          nature=nature,status=item.get('status'),started_at=start,
                          lat=item.get('lat'),lng=item.get('lng')))
-    return {**receipt,'body':json.dumps(rows),'backup':'fogos',
-            'incomplete':(feed.get('paginator') or {}).get('totalPages',1)>1}
+    if feed['data'] and not rows:
+        raise ValueError('No valid incidents in backup response')
+    return {**receipt,'body':json.dumps(rows),'backup':'fogos','skipped':skipped,
+            'incomplete':skipped>0 or (feed.get('paginator') or {}).get('totalPages',1)>1}
 
 def read_feed(key):
     url=SOURCES[key]
@@ -392,9 +400,14 @@ def source_product(key):
                         raise ValueError('Provider returned HTML')
                     if key=='civil':
                         json.loads(data['body'])
-                except (ValueError,OSError):
+                except (ValueError,OSError) as primary:
                     if key!='civil':raise
-                    data = fire_backup()
+                    try:
+                        data = fire_backup()
+                    except (ValueError,OSError,TypeError,KeyError) as backup:
+                        logging.warning('Portugal fires: PTData failed (%s); Fogos.pt backup failed (%s)',primary,backup)
+                        raise
+                    logging.warning('Portugal fires: PTData failed (%s); serving Fogos.pt backup',primary)
         except (ValueError,OSError,TypeError,KeyError,IndexError):
             if previous and time.monotonic()-previous[0]<290:
                 return {**previous[1],'retained':True}
@@ -419,6 +432,11 @@ def care_product(lat,lon,radius):
         return dict(tile,items=sites,partial=True,sources=['OSM hospital tile · partial area'])
 
 HOSTED = os.getenv("VIGIA_HOSTED") == "1"
+# Origins of a static copy of the app (build_static.py) allowed to call this API,
+# e.g. VIGIA_ALLOWED_ORIGINS=https://miguelalmeida0.github.io
+ALLOWED_ORIGINS = {o.strip().rstrip("/") for o in os.getenv("VIGIA_ALLOWED_ORIGINS","").split(",") if o.strip()}
+STATIC_CACHE = {}
+COMPRESSIBLE = {".js",".css",".html",".json",".svg",".md"}
 if HOSTED:
     for artifact in ("/Vigia.zip", "/Vigia.html"):
         FILES.pop(artifact, None)
@@ -426,6 +444,10 @@ if HOSTED:
 
 class App(BaseHTTPRequestHandler):
     def end_headers(self):
+        origin=self.headers.get("Origin","") if self.headers else ""
+        if origin and origin in ALLOWED_ORIGINS and self.path.startswith(("/api/","/backend/")):
+            self.send_header("Access-Control-Allow-Origin",origin)
+            self.send_header("Vary","Origin")
         if HOSTED:
             self.send_header("Referrer-Policy","same-origin")
             self.send_header("X-Robots-Tag","noindex, nofollow")
@@ -466,10 +488,9 @@ class App(BaseHTTPRequestHandler):
         if path in FILES:
             f=BASE/FILES[path]
             if not f.is_file():return self.send_error(404)
+            if not f.name.startswith("Vigia."):return self.send_static(f)
             body=f.read_bytes()
-            if HOSTED and f.name=="index.html":
-                body=body.replace(b'<script src="engine.js"></script>', b'')
-            return self.send_payload(body,TYPES[f.suffix],f.name if f.name.startswith("Vigia.") else None)
+            return self.send_payload(body,TYPES[f.suffix],f.name)
         try:
             sensor=re.fullmatch(r'/api/sensors/(fire|gnss|sky|radar|danger|flood|day[0-6])/(-?\d{1,2}\.\d{4}),(-?\d{1,2}\.\d{4})',path)
             if sensor:
@@ -586,6 +607,15 @@ class App(BaseHTTPRequestHandler):
         self.send_header("Cache-Control","no-store")
         self.end_headers()
         self.wfile.write(data)
+    def do_OPTIONS(self):
+        # CORS preflight from an allowed static origin; everything else is refused.
+        if self.headers.get("Origin","") not in ALLOWED_ORIGINS or not self.path.startswith(("/api/","/backend/")):
+            return self.send_error(403)
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Methods","GET, POST, HEAD")
+        self.send_header("Access-Control-Allow-Headers","Content-Type")
+        self.send_header("Access-Control-Max-Age","600")
+        self.end_headers()
     def do_POST(self):
         if self.path=="/api/room":return rooms.respond(self)
         if not (self.headers.get("Content-Length") or "0").isdigit():
@@ -601,6 +631,42 @@ class App(BaseHTTPRequestHandler):
         self.send_header("Cache-Control","no-store")
         self.end_headers()
         self.wfile.write(body)
+    def send_static(self, f):
+        """App files: gzip text once per file version, revalidate with an ETag."""
+        st=f.stat()
+        entry=STATIC_CACHE.get(f)
+        if not entry or entry[0]!=(st.st_mtime_ns,st.st_size):
+            raw=f.read_bytes()
+            if HOSTED and f.name=="index.html":
+                raw=raw.replace(b'<script src="engine.js"></script>', b'')
+            packed=gzip.compress(raw,6,mtime=0) if f.suffix in COMPRESSIBLE and len(raw)>1024 else None
+            tag='W/"%x-%x-%d"'%(st.st_mtime_ns,st.st_size,HOSTED)
+            entry=STATIC_CACHE[f]=((st.st_mtime_ns,st.st_size),tag,raw,packed)
+        _,tag,raw,packed=entry
+        modified=self.date_time_string(int(entry[0][0]//1_000_000_000))
+        # This server answers HTTP/1.0, and Chrome ignores ETags on 1.0 responses, so
+        # Last-Modified is the validator browsers actually send back.
+        inm=self.headers.get("If-None-Match")
+        if (tag in [t.strip() for t in inm.split(",")]) if inm else self.headers.get("If-Modified-Since")==modified:
+            self.send_response(304)
+            self.send_header("ETag",tag)
+            self.send_header("Last-Modified",modified)
+            self.send_header("Cache-Control","no-cache")
+            self.end_headers()
+            return
+        gz=packed is not None and re.search(r"(?:^|,)\s*gzip\s*(?:;|,|$)",self.headers.get("Accept-Encoding",""),re.I)
+        body=packed if gz else raw
+        self.send_response(200)
+        self.send_header("Content-Type",TYPES[f.suffix])
+        self.send_header("Content-Length",str(len(body)))
+        self.send_header("ETag",tag)
+        self.send_header("Last-Modified",modified)
+        self.send_header("Cache-Control","public, max-age=604800" if f.name.startswith("earth-") else "no-cache")
+        self.send_header("Vary","Accept-Encoding")
+        self.send_header("X-Content-Type-Options","nosniff")
+        if gz:self.send_header("Content-Encoding","gzip")
+        self.end_headers()
+        if self.command!="HEAD":self.wfile.write(body)
     def send_payload(self, body, mime, filename=None):
         self.send_response(200)
         self.send_header("Content-Type",mime)

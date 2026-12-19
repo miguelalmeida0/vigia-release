@@ -1,12 +1,18 @@
-import json, threading
+import importlib.util, json, threading
 from http.server import ThreadingHTTPServer
 from urllib.request import Request, urlopen
 import pytest
+
+# The imagery engine needs rasterio (engine/requirements.txt). Without it, skip the
+# imagery tests by name instead of aborting the whole run at collection.
+HAS_RASTERIO = importlib.util.find_spec("rasterio") is not None
+collect_ignore = [] if HAS_RASTERIO else ["test_change.py", "test_chip_routes.py", "test_imagery.py"]
 
 
 @pytest.fixture
 def engine(tmp_path):
     """A running engine with deterministic stand-in encoders."""
+    pytest.importorskip("rasterio", reason="engine imagery needs rasterio: pip install -r engine/requirements.txt")
     from engine import encoders, server
     from datetime import datetime, timezone
     app = server.make_app(encoders.HashText(), encoders.HashImage(), tmp_path,

@@ -93,6 +93,23 @@ def test_fogos_variants():
             assert r['nature']=='Mato' and r['district']=='Porto'
 
 
+def test_fogos_keeps_valid_rows_when_one_is_malformed():
+    good={'natureza':'Mato','date':'17-12-2026','hour':'16:14','district':'Porto','concelho':'Porto'}
+    bad_type={**good,'natureza':''}
+    bad_date={**good,'date':'17/12/2026'}
+    response={'body':json.dumps({'success':True,'data':[good,bad_type,bad_date,'junk']})}
+    with patch.object(serve,'read_source',return_value=response):
+        r=serve.fire_backup()
+    assert len(json.loads(r['body']))==1 and r['skipped']==3 and r['incomplete'] is True
+
+
+def test_fogos_with_only_malformed_rows_still_fails():
+    import pytest
+    response={'body':json.dumps({'success':True,'data':[{'natureza':'Mato'}]})}
+    with patch.object(serve,'read_source',return_value=response), pytest.raises(ValueError):
+        serve.fire_backup()
+
+
 def test_city_forecast_origin_and_units():
     import europe
     import pytest

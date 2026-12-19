@@ -27,6 +27,20 @@ def base_url():
     yield f"http://127.0.0.1:{srv.server_address[1]}/index.html"
     srv.shutdown()
 
+RELEASE = [os.path.join(APP, n) for n in ("Vigia.html", "Vigia.zip")]
+
+@pytest.fixture(scope="session")
+def release_build():
+    """Build the portable release (git-ignored) when it is missing or older than the app."""
+    import subprocess, sys, glob
+    sources = [f for f in glob.glob(os.path.join(APP, "*")) if f.endswith((".js", ".css", ".html", ".py"))
+               and os.path.basename(f) != "Vigia.html"]
+    newest = max(os.path.getmtime(f) for f in sources)
+    if any(not os.path.exists(r) or os.path.getmtime(r) < newest for r in RELEASE):
+        subprocess.run([sys.executable, os.path.join(APP, "package_release.py")], cwd=APP, check=True,
+                       stdout=subprocess.DEVNULL)
+    return RELEASE
+
 @pytest.fixture(scope="session")
 def browser():
     with sync_playwright() as p:
