@@ -55,3 +55,33 @@ def test_each_tile_says_what_its_count_rests_on(browser, base_url):
                 assert tile.locator('.tileState').get_attribute('data-state') == 'off'
     finally:
         page.context.close()
+
+
+def test_menu_lists_places_and_filters_by_typing(browser, base_url):
+    page = open_globe(browser, base_url, hash='#live', reduced=True, wait=False)
+    try:
+        page.click('#more')
+        expect(page.locator('#desk[data-page=menu] .navRow')).to_have_count(9)
+        expect(page.locator('.navRow[aria-current=page]')).to_contain_text('Monitor')
+        page.fill('#navFind', 'cyb')
+        expect(page.locator('.navRow:visible')).to_have_count(1)
+        page.press('#navFind', 'Enter')
+        page.wait_for_function("document.body.dataset.view==='cyber'")
+        assert not page.errors
+    finally:
+        page.context.close()
+
+
+def test_phone_header_has_brand_and_one_menu_button(browser, base_url):
+    ctx = browser.new_context(viewport=dict(width=390, height=844), has_touch=True, reduced_motion='reduce')
+    page = ctx.new_page()
+    try:
+        page.goto(base_url + '#live')
+        page.wait_for_selector('#app[data-ready="1"]')
+        expect(page.locator('#more')).to_be_visible()
+        expect(page.locator('#sources')).to_be_hidden()
+        expect(page.locator('#phoneView')).to_be_hidden()
+        box = page.locator('#more').bounding_box()
+        assert box['x'] + box['width'] > 390 - 24
+    finally:
+        ctx.close()

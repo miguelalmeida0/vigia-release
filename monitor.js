@@ -3598,6 +3598,54 @@
     },
   });
   $('#analyze').onclick = () => lab.open(view === 'cyber' ? 'connections' : 'terrain');
+  // Navigation sheet: one list of places, each with what it is for and its live state.
+  function navMenu() {
+    const I = {
+      live: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18',
+      coverage: 'M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21zM12 7v5M9.5 9.5h5',
+      weather: 'M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 11.2 3.4 3.4 0 0 0 7 18z',
+      thermal: 'M12 22c-6.5 0-9.5-7.5-4.7-13.2 0 2.8 1.9 3.8 1.9 3.8s4.7-4.7 2.8-9.6C22.3 11.5 21.4 22 12 22z',
+      cyber: 'M12 3l7 3v6c0 4.5-3 7.6-7 9-4-1.4-7-4.5-7-9V6z',
+      analyze: 'M12 3l9 5-9 5-9-5zM3 13l9 5 9-5',
+      operations: 'M4 5h16v14H4zM4 9h16M10 9v10',
+      sources: 'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3',
+      watches: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+      cases: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',
+    };
+    const keys = Object.keys(feedUrls),
+      live = keys.filter((k) => feedStatus(k) === 'Received').length,
+      state = $('#mode').textContent || 'Connecting',
+      tone = { Current: 'ok', Partial: 'warn', Offline: 'bad', Starting: 'warn' }[state] || 'idle',
+      saved = current().items.length;
+    const row = (id, title, desc, meta, attr) =>
+      '<button class="navRow" ' + attr + (view === id ? ' aria-current="page"' : '') + ' data-text="' + esc((title + ' ' + desc).toLowerCase()) + '">' +
+      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + I[id] + '"/></svg>' +
+      '<span><b>' + esc(title) + '</b><small>' + esc(desc) + '</small></span>' +
+      '<em>' + (view === id ? 'Current' : meta ? esc(meta) : '') + '</em></button>';
+    const group = (label, rows) => '<section class="navGroup" aria-label="' + label + '"><h3>' + label + '</h3>' + rows.join('') + '</section>';
+    return (
+      '<button class="navStatus" data-page="sources" data-tone="' + tone + '"><i aria-hidden="true"></i><span><b>' + esc(state) + '</b> · ' + live + ' of ' + keys.length +
+      ' sources live</span><small>' + esc($('#clock').textContent || 'Not checked') + '</small></button>' +
+      '<label class="navFind"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="navFind" type="search" placeholder="Go to…" aria-label="Filter places" autocomplete="off" enterkeyhint="go"></label>' +
+      group('Views', [
+        row('live', 'Monitor', 'Quakes, heat, warnings and fires', '', 'data-page="live"'),
+        row('coverage', 'Care coverage', 'Who a choice of sites leaves in reach', '', 'data-launch="openCoverage"'),
+        row('weather', 'Weather', 'Observations, warm nights and extremes', '', 'data-page="weather"'),
+      ]) +
+      group('Analysis', [
+        row('thermal', 'Fire & heat', 'Satellite heat and Portuguese fire reports', '', 'data-page="thermal"'),
+        row('cyber', 'Cyber', 'Advisories, reports and measured activity', '', 'data-page="cyber"'),
+        row('analyze', 'Explore', 'Terrain, connections and time comparison', '', 'data-launch="analyze"'),
+        row('operations', 'Operations', 'Shared cases, drills and access decisions', '', 'data-launch="operations"'),
+      ]) +
+      group('Workspace', [
+        row('sources', 'Sources', 'Feed health, check times and provider links', live + '/' + keys.length, 'data-page="sources"'),
+        ...(view === 'monitor' ? [row('watches', 'Area watches', 'Alerts within 150 km of a saved report', '', 'data-page="watches"')] : []),
+        row('cases', 'Cases', 'Saved evidence and the case brief', saved ? saved + ' saved' : '', 'data-page="cases"'),
+      ]) +
+      '<p class="navFoot">Public feeds only · Not for emergency dispatch</p>'
+    );
+  }
   function openDesk(page) {
     pauseSweep();
     if (['live', 'cyber', 'thermal', 'monitor', 'fires', 'weather'].includes(page)) {
@@ -3615,7 +3663,7 @@
       monitor: 'Exercise · Simulation',
       fires: 'Fire replay · ICNF',
       weather: 'European weather',
-      menu: 'Workspace',
+      menu: 'Menu',
       cases: 'Cases',
       watches: 'Area watches',
       sources: 'Sources',
@@ -3627,21 +3675,7 @@
       '<div class="pair"><h2 id="deskTitle">' +
       titles[page] +
       '</h2><button class="close" aria-label="Close">×</button></div>';
-    if (page === 'menu')
-      h +=
-        '<div class="tools">' +
-        ['live', 'weather']
-          .map((p) => '<button class="btn" data-page="' + p + '">' + titles[p] + '</button>')
-          .join('') +
-        '<button class="btn" data-launch="openCoverage">Care coverage</button></div><div class="over">More views</div><div class="tools">' +
-        ['thermal', 'cyber']
-          .map((p) => '<button class="btn" data-page="' + p + '">' + titles[p] + '</button>')
-          .join('') +
-        '<button class="btn" data-launch="analyze">Explore maps</button><button class="btn" data-launch="operations">Operations</button></div><div class="tools">' +
-        ['sources', ...(view === 'monitor' ? ['watches'] : []), 'cases']
-          .map((p) => '<button class="btn" data-page="' + p + '">' + titles[p] + '</button>')
-          .join('') +
-        '</div>';
+    if (page === 'menu') h += navMenu();
     if (page === 'cases') {
       h += '<button class="link toOps" onclick="window.VigiaOps.open({attach:true})">Review case in Operations ↗</button>';
       h += '<button class="link" id="caseGraph">Explore case connections ↗</button>';
@@ -3745,6 +3779,18 @@
       h +=
         '<p>Read-only snapshots from the Portugal wildfire API. These records stay separate from the simulated map.</p><div class="acts"><button id="connect" class="btn">Read local API</button><label class="btn" for="file">Import snapshot</label></div><input hidden type="file" id="file" accept=".json,application/json"><div id="coreBody" aria-live="polite">Choose a VIGIA v10 events JSON file or connect to a local service.</div><button class="link" data-page="sources">Back to sources</button>';
     desk.innerHTML = '<div class="sheet">' + h + '</div>';
+    if (page === 'menu') {
+      const find = $('#navFind'), rows = [...desk.querySelectorAll('.navRow')];
+      find.oninput = () => {
+        const q = fold(find.value.trim());
+        rows.forEach((r) => (r.hidden = !!q && !fold(r.dataset.text).includes(q)));
+        desk.querySelectorAll('.navGroup').forEach((g) => (g.hidden = ![...g.querySelectorAll('.navRow')].some((r) => !r.hidden)));
+      };
+      find.onkeydown = (e) => {
+        if (e.key === 'Enter') rows.find((r) => !r.hidden)?.click();
+      };
+      if (matchMedia('(hover:hover) and (pointer:fine)').matches) setTimeout(() => find.focus({ preventScroll: true }), 60);
+    }
     desk.querySelectorAll('[data-launch]').forEach((item) => {
       item.onclick = () => {
         desk.close();
@@ -7691,7 +7737,7 @@
     active = enabled;
     body.classList.toggle('phoneMap', active);
     $('#phoneView').textContent = names[route] || '';
-    $('#more').setAttribute('aria-label',active ? names[route] + ', workspace menu' : 'Workspace menu');
+    $('#more').setAttribute('aria-label','Menu · ' + (names[route] || 'Vigia'));
     mode();
     health();
     detail = null;
@@ -7716,6 +7762,7 @@
     const label = $('#mode').textContent;
     $('#phoneStatus').textContent = label;
     $('#phoneStatus').dataset.state = label;
+    $('#more').dataset.tone = { Current: 'ok', Partial: 'warn', Offline: 'bad', Starting: 'warn' }[label] || 'idle';
     $('#sources').setAttribute('aria-label',active ? 'Sources, ' + label : 'Sources');
   }
   new MutationObserver(layout).observe(body,{attributes:true,attributeFilter:['data-view','class']});
